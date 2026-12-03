@@ -42,7 +42,7 @@ export async function sendPush(f: FormData) {
   const body_ar = str(f, "body_ar");
   const title_en = str(f, "title_en");
   const body_en = str(f, "body_en");
-  const audience = str(f, "audience") === "selected" ? "selected" : "all";
+  const audience = str(f, "audience") === "all" ? "all" : "selected"; // only an explicit "all" reaches everyone (BUG-004)
   const ids = [...new Set(f.getAll("user").map(String).filter((x) => UUID.test(x)))];
   if (!title_ar || !body_ar || title_ar.length > 100 || body_ar.length > 500 || title_en.length > 100 || body_en.length > 500) go("err=invalid");
   if (audience === "selected" && (ids.length === 0 || ids.length > MAX_SELECTED)) go("err=noRecipients");
