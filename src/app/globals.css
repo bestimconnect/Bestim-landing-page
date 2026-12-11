@@ -1,19 +1,18 @@
 @import "tailwindcss";
 
-/* Brand tokens: copied from ../assets/brand/tokens.json (light set).
-   Source of truth is bestim-app/src/lib/palette.js. */
+/* Brand tokens: the app's v2 light palette (bestim-app/src/lib/palette.js, decision 2026-12-11).
+   muted is one step darker than the app's #7a837e so small text passes WCAG AA on paper. */
 @theme {
   --color-lime: #d3f53d;
-  --color-ink: #222e29;
-  --color-teal: #08736f;
-  --color-paper: #f5f7f5;
-  --color-muted: #5b6860;
-  --color-line: #dee5df;
-  --color-coral: #f96a83;
-  --color-blush: #ffe5eb;
-  --color-sky: #ddebff;
-  --color-mint: #e4f3d9;
-  --color-amber: #fff0ce;
+  --color-ink: #171b19;
+  --color-paper: #ebebe8;
+  --color-card: #ffffff;
+  --color-muted: #5f6863;
+  --color-line: #e7e8e6;
+  --color-ok: #4c9a4a;
+  --color-soon: #e0a23a;
+  --color-late: #d6455f;
+  --color-panel: #222e29;
 
   --radius-field: 14px;
   --radius-item: 18px;
@@ -29,7 +28,6 @@
   --font-sans: "Poppins", "Tajawal", system-ui, sans-serif;
 
   --shadow-card: 0 1px 2px rgb(34 46 41 / 0.04), 0 12px 32px -12px rgb(34 46 41 / 0.14);
-  --shadow-float: 0 2px 4px rgb(34 46 41 / 0.05), 0 24px 48px -16px rgb(34 46 41 / 0.28);
   --shadow-glow: 0 10px 28px -10px rgb(211 245 61 / 0.9);
 
   --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -40,18 +38,11 @@
     }
   }
 
-  /* The timer line on the active "How it works" step. */
-  --animate-progress: progress 4.5s linear both;
+  /* The timer line on the active feature tab (FeatureTabs.tsx). */
+  --animate-progress: progress 6s linear both;
   @keyframes progress {
     from {
       transform: scaleX(0);
-    }
-  }
-
-  --animate-marquee: marquee 32s linear infinite;
-  @keyframes marquee {
-    to {
-      transform: translateX(calc(-50% * var(--dir, 1)));
     }
   }
 }
@@ -68,21 +59,22 @@ html {
     font-size: 90%;
   }
 }
-[dir="rtl"] {
-  --dir: -1;
-}
-
 body {
   background: var(--color-paper);
   color: var(--color-ink);
+}
+/* A clear focus ring on the public site (the dashboard has its own root layout). */
+.site :focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-marquee,
-  .animate-rise {
+  .animate-rise,
+  .animate-progress {
     animation: none;
   }
 }
