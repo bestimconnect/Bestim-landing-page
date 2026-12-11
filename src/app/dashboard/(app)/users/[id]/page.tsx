@@ -43,7 +43,7 @@ export default async function UserPage({ params, searchParams }: PageProps<"/das
   }
 
   const canPlan = canEditPlans(role);
-  const plans = canPlan ? (((await supabase.from("plans").select("id,name_ar,name_en,is_default").order("sort")).data ?? []) as Plan[]) : [];
+  const plans = canPlan ? (((await supabase.from("plans").select("id,name_ar,name_en,is_default,is_active").order("sort")).data ?? []) as Plan[]) : [];
   const planName = (pid: string | null) => {
     const p = plans.find((x) => x.id === pid);
     return p ? (lang === "ar" ? p.name_ar : p.name_en) : pid;
@@ -120,8 +120,8 @@ export default async function UserPage({ params, searchParams }: PageProps<"/das
               <Field label={t.user.planPick}>
                 <select name="plan" defaultValue={u.plan_id ?? ""} className={input}>
                   <option value="">{t.user.planDefaultOption}</option>
-                  {plans.map((p) => (
-                    <option key={p.id} value={p.id}>{lang === "ar" ? p.name_ar : p.name_en}</option>
+                  {plans.filter((p) => p.is_active || p.id === u.plan_id).map((p) => (
+                    <option key={p.id} value={p.id}>{lang === "ar" ? p.name_ar : p.name_en}{p.is_active ? "" : ` (${t.plans.hidden})`}</option>
                   ))}
                 </select>
               </Field>
