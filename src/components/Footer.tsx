@@ -20,6 +20,7 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       links: [
         [`/${lang}/privacy`, t.privacy],
         [`/${lang}/terms`, t.terms],
+        [`/${lang}/refund`, t.refund],
         [`/${lang}/support`, t.support],
         [`/${lang}/delete-account`, t.deleteAccount],
         [`/${lang}/about`, t.about],
