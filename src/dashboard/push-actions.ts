@@ -74,6 +74,8 @@ export async function sendPush(f: FormData) {
     const { error: e2 } = await service.from("announcement_users").insert(ids.map((user_id) => ({ announcement_id: announcementId, user_id })));
     if (e2) go("err=save");
   }
+  // Audit now, so every saved message has a row even when no phone gets a push (#113). Push counts live on the announcement.
+  await supabase.rpc("admin_log", { p_action: "send_push", p_target: announcementId, p_detail: { audience, users: audience === "selected" ? ids.length : null } });
 
   // Phones to notify: everyone's (or the chosen users') tokens, minus people who turned notifications off.
   const tokens: { token: string; lang: string }[] = [];
@@ -140,7 +142,6 @@ export async function sendPush(f: FormData) {
   if (ticketIds.length) await service.from("announcement_tickets").insert(ticketIds.map((ticket_id) => ({ ticket_id, announcement_id: announcementId })));
   if (dead.length) await service.from("push_tokens").delete().in("token", dead);
   await service.from("announcements").update({ push_sent: sent, push_failed: failed }).eq("id", announcementId);
-  await supabase.rpc("admin_log", { p_action: "send_push", p_target: announcementId, p_detail: { audience, users: audience === "selected" ? ids.length : null, sent, failed } });
   revalidatePath(HERE);
   go(`saved=1&sent=${sent}&failed=${failed}`);
 }
