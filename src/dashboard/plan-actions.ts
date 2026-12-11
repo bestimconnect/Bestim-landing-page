@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { canEditPlans, UUID } from "./catalog";
 import { ENTITLEMENTS, PLAN_ID } from "./plans";
@@ -148,5 +148,6 @@ export async function setUserPlan(f: FormData) {
     p_expires: plan && day ? `${day}T23:59:59Z` : null,
   });
   revalidatePath("/dashboard", "layout");
+  refresh(); // a repeat save redirects to the URL already open (plan=ok): re-render anyway (#115)
   redirect(`${back}${sep}plan=${error ? "err" : "ok"}`);
 }
