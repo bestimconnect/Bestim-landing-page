@@ -24,7 +24,7 @@ function Text({ children }: { children: string }) {
     <span key={i}>
       {part}
       {i < parts.length - 1 && (
-        <a href={`mailto:${site.email}`} dir="ltr" className="font-medium text-teal underline">
+        <a href={`mailto:${site.email}`} dir="ltr" className="font-medium text-ink underline">
           {site.email}
         </a>
       )}
@@ -56,7 +56,7 @@ export default async function LegalPage({ params }: PageProps<"/[lang]/[slug]">)
           <ul
             key={i}
             // Steps that already start with "1." don't get a bullet as well.
-            className={`mt-3 space-y-2 leading-8 text-muted marker:text-teal ${/^\d/.test(b.items![0]) ? "" : "list-disc ps-6"}`}
+            className={`mt-3 space-y-2 leading-8 text-muted marker:text-ok ${/^\d/.test(b.items![0]) ? "" : "list-disc ps-6"}`}
           >
             {b.items!.map((item) => (
               <li key={item}>

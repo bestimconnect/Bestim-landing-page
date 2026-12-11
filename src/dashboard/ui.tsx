@@ -195,17 +195,15 @@ export const VisibleBox = ({ on, label }: { on: boolean; label: string }) => (
   </label>
 );
 
-// Row actions as icons: a floating pill pinned to the end of the row, visible while the row is hovered or focused
-// (always visible on touch screens). The row needs className="group/row".
+// Row actions as icons, always visible (touch screens have no hover, #120), in a real column stuck to the row's end so a
+// narrow window scrolls the table instead of cutting the icons off.
 export const iconBtn = "inline-flex size-8 items-center justify-center rounded-full text-d-muted hover:bg-d-paper hover:text-d-ink";
 export const ActionsTh = ({ label }: { label: string }) => (
-  <th className={`${th} end-0 w-0 !bg-transparent p-0`}><span className="sr-only">{label}</span></th>
+  <th className={`${th} end-0`}><span className="sr-only">{label}</span></th>
 );
 export const ActionsTd = ({ children }: { children: ReactNode }) => (
-  <td className="sticky end-0 w-0 border-t border-d-line p-0">
-    <div className="pointer-events-none absolute end-2 top-1/2 z-10 flex -translate-y-1/2 items-center gap-0.5 rounded-full border border-d-line bg-d-card p-1 opacity-0 shadow-card transition-opacity focus-within:pointer-events-auto focus-within:opacity-100 group-hover/row:pointer-events-auto group-hover/row:opacity-100 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100">
-      {children}
-    </div>
+  <td className="sticky end-0 z-10 whitespace-nowrap border-t border-d-line bg-d-card px-2 py-1.5 group-hover/row:bg-d-paper">
+    <div className="flex items-center justify-end gap-0.5">{children}</div>
   </td>
 );
 

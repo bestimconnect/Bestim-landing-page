@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { canEditPlans, UUID } from "./catalog";
 import { ENTITLEMENTS, PLAN_ID } from "./plans";
@@ -10,6 +10,11 @@ const LIST = "/dashboard/plans";
 const SAFE = /^\/dashboard\/plans(\?[\w=&%.+-]*)?$/;
 const safe = (v: FormDataEntryValue | null) => (typeof v === "string" && SAFE.test(v) ? v : LIST);
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
+// Cairo's UTC offset on a given day ("+02:00" in winter, "+03:00" in summer): Egypt uses daylight saving, so never hard-code it.
+const cairoOffset = (day: string) =>
+  new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Cairo", timeZoneName: "longOffset" })
+    .formatToParts(new Date(`${day}T12:00:00Z`))
+    .find((p) => p.type === "timeZoneName")!.value.slice(3) || "Z";
 function fail(here: string, code: string): never {
   redirect(`${here}${here.includes("?") ? "&" : "?"}err=${code}`);
 }
@@ -145,8 +150,9 @@ export async function setUserPlan(f: FormData) {
   const { error } = await supabase.rpc("admin_set_user_plan", {
     p_user: user,
     p_plan: plan || null,
-    p_expires: plan && day ? `${day}T23:59:59Z` : null,
+    p_expires: plan && day ? `${day}T23:59:59${cairoOffset(day)}` : null, // end of that day in Cairo, not UTC (#117)
   });
   revalidatePath("/dashboard", "layout");
+  refresh(); // a repeat save redirects to the URL already open (plan=ok): re-render anyway (#115)
   redirect(`${back}${sep}plan=${error ? "err" : "ok"}`);
 }

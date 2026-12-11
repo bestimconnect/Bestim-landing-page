@@ -1,114 +1,65 @@
-import { Check, Droplet, Mic, TrendingUp } from "lucide-react";
-import type { ReactNode } from "react";
-import { Parallax } from "@/components/Motion";
+import { Check } from "lucide-react";
 import { Phone } from "@/components/Phone";
-import { screen } from "@/screens";
 import { StoreBadges } from "@/components/StoreBadges";
 import type { Dictionary, Locale } from "@/lib/i18n";
+import { screen } from "@/screens";
 
-// A small white card that floats beside the hero phone.
-function FloatCard({
-  icon,
-  tint,
-  title,
-  sub,
-}: {
-  icon: ReactNode;
-  tint: string;
-  title: string;
-  sub: string;
-}) {
-  return (
-    <div className="flex w-max max-w-64 items-center gap-3 rounded-metric bg-white p-3.5 pe-5 text-start shadow-float">
-      <span className={`grid size-11 shrink-0 place-items-center rounded-full ${tint}`}>{icon}</span>
-      <span>
-        <span className="block text-sm font-semibold">{title}</span>
-        <span className="block text-xs text-muted">{sub}</span>
-      </span>
-    </div>
-  );
-}
-
+// Text on one side, three phones on a lime stage on the other, then the facts row.
+// Enters with CSS (animate-rise), so it shows before any JavaScript loads.
 export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = dict.hero;
   return (
-    <section className="relative overflow-clip px-4 pt-28 pb-20 md:pt-32">
-      {/* Soft brand glow behind the phones */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-52 -z-10 mx-auto h-[760px] max-w-6xl rounded-full bg-[radial-gradient(closest-side,rgb(211_245_61/0.6),rgb(8_115_111/0.12)_62%,transparent)] blur-2xl"
-      />
+    <section className="px-4 pt-28 md:pt-32">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[1fr_1.05fr] md:gap-10">
+        <div className="animate-rise">
+          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-card py-1 ps-1 pe-4 text-sm text-muted">
+            <span className="rounded-full bg-lime px-3 py-0.5 text-xs font-bold text-ink">{dict.store.soon}</span>
+            {t.pill}
+          </p>
+          <h1 className="mt-5 text-balance text-[2.6rem] leading-[1.15] font-extrabold md:text-[4.25rem] rtl:leading-[1.3]">
+            {t.title} <mark className="bg-transparent text-ink shadow-[inset_0_-0.32em_0_var(--color-lime)]">{t.mark}</mark>
+            {t.end}
+          </h1>
+          <p className="mt-5 max-w-[24em] text-lg leading-8 text-muted md:text-xl md:leading-9">{t.body}</p>
+          <StoreBadges dict={dict} className="mt-10" />
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+            {t.meta.map((m) => (
+              <li key={m} className="flex items-center gap-1.5">
+                <Check className="size-4 text-ok" strokeWidth={3} aria-hidden />
+                {m}
+              </li>
+            ))}
+          </ul>
+        </div>
 
-      {/* The hero enters with a CSS animation (not Reveal) so it shows before any JavaScript loads. */}
-      <div className="mx-auto max-w-5xl animate-rise text-center">
-        <h1 className="text-balance text-[2.25rem] leading-[1.2] font-bold md:text-5xl lg:text-[3.5rem] rtl:leading-[1.45]">
-          <span className="block">{t.title1}</span>
-          <span className="block text-muted opacity-55">{t.title2}</span>
-        </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-muted">{t.body}</p>
-        <StoreBadges dict={dict} className="mt-8 justify-center" />
-      </div>
-
-      {/* Three phones, fanned: the home screen in front, expenses and the parts grid behind.
-          Positions use start/end and the tilt flips with rtl:, so the fan mirrors in Arabic. */}
-      <div className="relative isolate mx-auto mt-12 w-fit">
-        <Parallax distance={-24} className="absolute top-14 -start-44 -z-10 hidden md:block">
-          <Phone
-            src={screen(lang, "expenses")}
-            priority
-            className="w-64 -rotate-8 animate-rise [animation-delay:300ms] rtl:rotate-8"
-          />
-        </Parallax>
-        <Parallax distance={-24} className="absolute top-14 -end-44 -z-10 hidden md:block">
-          {/* Founder's pick (2026-11-02): the parts grid, same in both languages. */}
-          <Phone
-            src={screen(lang, "reminders")}
-            priority
-            className="w-64 rotate-8 animate-rise [animation-delay:400ms] rtl:-rotate-8"
-          />
-        </Parallax>
-        <Phone
-          src={screen(lang, "home")}
-          alt={t.phoneAlt}
-          priority
-          className="w-72 animate-rise [animation-delay:150ms] md:w-[22rem]"
-        />
-
-        {/* Floating cards. Phones and tablets: two cards on the front phone's edges.
-            Computers: all four, out on the edges of the side phones. */}
-        <Parallax distance={-50} className="absolute top-8 -start-6 z-10 scale-90 lg:top-6 lg:-start-[21rem] lg:scale-100">
-          <FloatCard
-            tint="bg-amber"
-            icon={<Droplet className="size-5 text-ink" />}
-            title={t.reminderTitle}
-            sub={t.reminderSub}
-          />
-        </Parallax>
-        <Parallax distance={-90} className="absolute top-2 -end-[21rem] z-10 hidden lg:block">
-          <FloatCard
-            tint="bg-sky"
-            icon={<TrendingUp className="size-5 text-ink" />}
-            title={t.expenseValue}
-            sub={t.expenseLabel}
-          />
-        </Parallax>
-        <Parallax distance={-70} className="absolute -end-6 -bottom-6 z-10 scale-90 lg:bottom-36 lg:end-auto lg:-start-[20rem] lg:scale-100">
-          <FloatCard
-            tint="bg-lime"
-            icon={<Check className="size-5 text-ink" strokeWidth={2.5} />}
-            title={t.savedTitle}
-            sub={t.savedSub}
-          />
-        </Parallax>
-        <Parallax distance={-40} className="absolute bottom-24 -end-[23rem] z-10 hidden lg:block">
-          <div className="flex max-w-64 items-start gap-3 rounded-metric bg-ink p-4 text-start text-paper shadow-float">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-lime">
-              <Mic className="size-4 text-ink" />
-            </span>
-            <span className="text-sm leading-6 font-medium">{t.voice}</span>
+        {/* The stage: home in front, voice and reminders tilted behind. start/end + rtl: mirror it in Arabic. */}
+        <div className="relative h-[29rem] animate-rise overflow-hidden rounded-[2rem] bg-lime [animation-delay:150ms] md:h-[40rem] md:rounded-[2.5rem]">
+          {/* Phone is position:relative itself, so each one sits in an absolute wrapper. */}
+          <div className="absolute start-[2%] -bottom-28 w-40 rotate-[-5deg] md:w-56 rtl:rotate-[5deg]">
+            <Phone src={screen(lang, "voice")} priority />
           </div>
-        </Parallax>
+          <div className="absolute end-[2%] -bottom-28 w-40 rotate-[5deg] md:w-56 rtl:rotate-[-5deg]">
+            <Phone src={screen(lang, "reminders")} priority />
+          </div>
+          <div className="absolute inset-x-0 -bottom-14 z-10 mx-auto w-56 md:-bottom-16 md:w-72">
+            <Phone src={screen(lang, "home")} alt={t.phoneAlt} priority />
+          </div>
+        </div>
       </div>
+
+      <dl className="mx-auto mt-8 grid max-w-6xl grid-cols-2 overflow-hidden rounded-nav border border-line bg-card md:grid-cols-4">
+        {dict.facts.map((f, i) => (
+          <div
+            key={f.label}
+            className={`flex flex-col-reverse p-5 md:p-7 ${i % 2 ? "border-s border-line" : ""} ${i > 1 ? "border-t border-line md:border-t-0" : ""} ${i === 2 ? "md:border-s" : ""}`}
+          >
+            <dt className="mt-1.5 text-sm text-muted">{f.label}</dt>
+            <dd className="text-[2rem] leading-none font-light md:text-[2.5rem]">
+              <span dir="ltr" className="inline-block">{f.n}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

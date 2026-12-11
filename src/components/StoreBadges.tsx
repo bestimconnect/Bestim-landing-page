@@ -23,21 +23,12 @@ const GalleryIcon = (
 
 // App Store + Google Play + AppGallery buttons. A store without a link in site.ts shows
 // "Coming soon" and is not clickable.
-export function StoreBadges({
-  dict,
-  onDark,
-  className = "",
-}: {
-  dict: Dictionary;
-  onDark?: boolean;
-  className?: string;
-}) {
+export function StoreBadges({ dict, className = "" }: { dict: Dictionary; className?: string }) {
   const stores = [
     { name: "App Store", top: dict.store.appStoreTop, icon: AppleIcon, url: site.appStoreUrl },
     { name: "Google Play", top: dict.store.playTop, icon: PlayIcon, url: site.playStoreUrl },
     { name: "AppGallery", top: dict.store.galleryTop, icon: GalleryIcon, url: site.appGalleryUrl },
   ];
-  const skin = onDark ? "bg-paper text-ink" : "bg-ink text-paper";
   return (
     <div className={`flex flex-wrap items-center gap-x-3 gap-y-6 ${className}`}>
       {stores.map(({ name, top, icon, url }) => {
@@ -46,7 +37,7 @@ export function StoreBadges({
           <Tag
             key={name}
             {...(url ? { href: url } : { "aria-label": `${name}: ${dict.store.soon}` })}
-            className={`relative flex h-14 min-w-44 items-center gap-3 rounded-item px-5 ${skin} ${
+            className={`relative flex h-14 min-w-40 items-center gap-3 rounded-item bg-panel px-5 text-paper ${
               url ? "transition-transform hover:-translate-y-0.5" : ""
             }`}
           >
@@ -59,7 +50,7 @@ export function StoreBadges({
             </span>
             {/* The label sits on the top edge, clear of the text inside the button. */}
             {!url && (
-              <span className="absolute -top-5 end-3 rounded-full bg-lime px-2.5 py-0.5 text-[11px] font-bold text-ink shadow-glow">
+              <span className="absolute -top-5 end-3 rounded-full bg-lime px-2.5 py-0.5 text-[11px] font-bold text-ink ring-2 ring-paper">
                 {dict.store.soon}
               </span>
             )}

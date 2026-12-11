@@ -34,7 +34,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const dict = await getDictionary(lang);
   return (
     <html lang={lang} dir={dirOf(lang)} className={`${poppins.variable} ${tajawal.variable} antialiased`}>
-      <body className="font-sans">
+      <body className="site font-sans">
         <MotionProvider>
           <Header lang={lang} dict={dict} />
           <main>{children}</main>

@@ -35,7 +35,7 @@ export default async function ReceivePage({ params }: PageProps<"/[lang]/receive
 
       <section className="mt-12">
         <h2 className="text-2xl font-semibold">{t.stepsTitle}</h2>
-        <ol className="mt-3 list-decimal space-y-2 ps-6 leading-8 text-muted marker:text-teal">
+        <ol className="mt-3 list-decimal space-y-2 ps-6 leading-8 text-muted marker:text-ok">
           {t.steps.map((step) => (
             <li key={step}>{step}</li>
           ))}
