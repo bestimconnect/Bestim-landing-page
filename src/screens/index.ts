@@ -1,27 +1,31 @@
-// The app screenshots. Imported (not read from /public) so every file gets a
-// content-based address: replace a PNG and the new one shows at once, no stale cache.
+// The app screenshots (v2, light). Imported (not read from /public) so every file gets a
+// content-based address: replace a file and the new one shows at once, no stale cache.
+// home/voice/add/expenses/passport: store captures (assets/store/new-1.1.0/source/shots).
+// reminders/health/deleted/share: the v2 design captures (design-v2/landing/screens, frame cropped off).
 import type { StaticImageData } from "next/image";
 
-import arHome from "./ar/home.png";
-import arVoice from "./ar/voice.png";
-import arReview from "./ar/review.png";
-import arReminders from "./ar/reminders.png";
-import arExpenses from "./ar/expenses.png";
-import arRecord from "./ar/record.png";
-import arShare from "./ar/share.png";
-import arVehicles from "./ar/vehicles.png";
-import enHome from "./en/home.png";
-import enVoice from "./en/voice.png";
-import enReview from "./en/review.png";
-import enReminders from "./en/reminders.png";
-import enExpenses from "./en/expenses.png";
-import enRecord from "./en/record.png";
-import enShare from "./en/share.png";
-import enVehicles from "./en/vehicles.png";
+import arHome from "./ar/home.webp";
+import arVoice from "./ar/voice.webp";
+import arAdd from "./ar/add.webp";
+import arExpenses from "./ar/expenses.webp";
+import arPassport from "./ar/passport.webp";
+import arReminders from "./ar/reminders.webp";
+import arHealth from "./ar/health.webp";
+import arDeleted from "./ar/deleted.webp";
+import arShare from "./ar/share.webp";
+import enHome from "./en/home.webp";
+import enVoice from "./en/voice.webp";
+import enAdd from "./en/add.webp";
+import enExpenses from "./en/expenses.webp";
+import enPassport from "./en/passport.webp";
+import enReminders from "./en/reminders.webp";
+import enHealth from "./en/health.webp";
+import enDeleted from "./en/deleted.webp";
+import enShare from "./en/share.webp";
 
 const screens = {
-  ar: { home: arHome, voice: arVoice, review: arReview, reminders: arReminders, expenses: arExpenses, record: arRecord, share: arShare, vehicles: arVehicles },
-  en: { home: enHome, voice: enVoice, review: enReview, reminders: enReminders, expenses: enExpenses, record: enRecord, share: enShare, vehicles: enVehicles },
+  ar: { home: arHome, voice: arVoice, add: arAdd, expenses: arExpenses, passport: arPassport, reminders: arReminders, health: arHealth, deleted: arDeleted, share: arShare },
+  en: { home: enHome, voice: enVoice, add: enAdd, expenses: enExpenses, passport: enPassport, reminders: enReminders, health: enHealth, deleted: enDeleted, share: enShare },
 };
 
 export type ScreenName = keyof (typeof screens)["ar"];

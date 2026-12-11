@@ -1,37 +1,31 @@
-// Eyebrow pill + two-tone heading (dark line, then a muted line) used by every section.
+// Eyebrow (a green dot + label) and a big heading, used by every home section.
 export function SectionHeading({
   eyebrow,
-  title1,
-  title2,
+  title,
   body,
-  onDark,
-  className = "text-center",
+  className = "",
 }: {
   eyebrow?: string;
-  title1: string;
-  title2: string;
+  title: string;
   body?: string;
-  onDark?: boolean;
   className?: string;
 }) {
   return (
     <div className={className}>
-      {eyebrow && (
-        <p
-          className={`inline-block rounded-full border px-4 py-1.5 text-sm ${
-            onDark ? "border-white/15 text-lime" : "border-line bg-white text-teal"
-          }`}
-        >
-          {eyebrow}
-        </p>
-      )}
-      <h2 className="mt-5 text-balance text-3xl leading-[1.25] font-bold md:text-[2.75rem] rtl:leading-[1.45]">
-        <span className="block">{title1}</span>
-        <span className={`block ${onDark ? "text-paper opacity-45" : "text-muted opacity-55"}`}>{title2}</span>
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+      <h2 className="mt-3 max-w-[15em] text-balance text-[2rem] leading-[1.2] font-extrabold md:text-[3.25rem] rtl:leading-[1.35]">
+        {title}
       </h2>
-      {body && (
-        <p className={`mt-4 text-lg leading-8 ${onDark ? "text-paper opacity-70" : "text-muted"}`}>{body}</p>
-      )}
+      {body && <p className="mt-4 max-w-[30em] text-lg leading-8 text-muted md:text-xl">{body}</p>}
     </div>
+  );
+}
+
+export function Eyebrow({ children }: { children: string }) {
+  return (
+    <p className="flex items-center gap-2 text-sm font-bold">
+      <span aria-hidden className="size-2 rounded-full bg-ok" />
+      {children}
+    </p>
   );
 }

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Bestim: your car's maintenance history, trusted and effortless",
-    "description": "Log your car's maintenance by voice or by hand, follow reminders and expenses, and keep a history you can trust and share when you sell."
+    "title": "Bestim: your car's service log, by voice",
+    "description": "Say what you did to your car. Bestim logs it with the date and odometer, reminds you what's next and tracks your costs. Share the history when you sell."
   },
   "nav": {
     "features": "Features",
@@ -34,145 +34,119 @@
     "invalid": "This link is incomplete. Ask the sender to share it with you again."
   },
   "hero": {
-    "title1": "Log maintenance by voice.",
-    "title2": "Keep a history you can trust.",
-    "body": "Every service saved, every reminder on time, every expense in one place. Ready to share when you sell.",
-    "phoneAlt": "A vehicle in the Bestim app: odometer, this year's expenses and the parts that need attention",
-    "reminderTitle": "Oil change approaching",
-    "reminderSub": "450 km left",
-    "savedTitle": "Record saved",
-    "savedSub": "Every step has a date",
-    "expenseLabel": "Total expenses 2026",
-    "expenseValue": "EGP 52,380",
-    "voice": "“Changed engine oil at 134,550 and paid 1,200 EGP”"
+    "pill": "On the App Store, Google Play and AppGallery",
+    "title": "Your car’s service log,",
+    "mark": "by voice",
+    "end": ".",
+    "body": "Say what you did to your car. Bestim logs it with the date and odometer, reminds you what’s next and tracks your costs. No paper, nothing forgotten.",
+    "meta": [
+      "Free to start",
+      "Works offline",
+      "Cars only"
+    ],
+    "phoneAlt": "Bestim home screen: the car, the next service, odometer and oil life"
   },
-  "strip": [
-    "Sedan",
-    "Hatchback",
-    "SUV",
-    "Pickup",
-    "Van",
-    "Every brand sold in Egypt"
+  "facts": [
+    {
+      "n": "2,000+",
+      "label": "parts and jobs to search"
+    },
+    {
+      "n": "3",
+      "label": "taps to log an oil change"
+    },
+    {
+      "n": "30",
+      "label": "days to restore anything deleted"
+    },
+    {
+      "n": "2",
+      "label": "languages: Arabic and English"
+    }
   ],
   "features": {
-    "eyebrow": "Why Bestim",
-    "title1": "Everything your car needs,",
-    "title2": "in one app.",
-    "body": "From the first oil change to the day you sell.",
-    "items": [
+    "eyebrow": "Features",
+    "title": "Everything your car needs, in one app.",
+    "tabs": [
       {
-        "title": "Voice logging",
-        "body": "Say what you did the way you'd tell a friend. We sort out the service, odometer and cost, and you review before saving."
+        "title": "Log by voice",
+        "body": "Tap the voice button and say what happened in plain words. Bestim picks out the job, odometer and cost. You review and save.",
+        "alt": "Bestim voice logging screen"
       },
       {
-        "title": "Clear reminders",
-        "body": "We work out the next service by distance and time, and remind you ahead of it. Snooze when you need to."
+        "title": "Or type it",
+        "body": "Search in plain words, “gasket” or “oil”. Date and odometer are filled in, and you’re done in 3 taps.",
+        "alt": "Add service screen: search and the parts list"
       },
       {
-        "title": "Expenses at a glance",
-        "body": "A yearly total, monthly bars, and categories that show where your car's money goes."
+        "title": "Health of every part",
+        "body": "Oil, brakes, tyres and battery, each with a health level, and a reminder before it fails.",
+        "alt": "Parts health screen with a level for each part"
       },
       {
-        "title": "Corrections keep the original",
-        "body": "You can change a record freely during its first 24 hours. After that, a change needs a short reason, and the original stays visible beside it. That keeps the history trustworthy."
-      },
-      {
-        "title": "Export and share",
-        "body": "Export the history as PDF or CSV, or share it by QR code or link with the new owner."
-      },
-      {
-        "title": "Works offline",
-        "body": "Log anywhere. We keep the record on your phone and upload it when you're back online."
+        "title": "Where your money goes",
+        "body": "Yearly total, monthly bars and categories show where your car’s money goes.",
+        "alt": "Expenses screen: yearly total and monthly bars"
       }
     ]
   },
   "how": {
     "eyebrow": "How it works",
-    "title1": "Three steps,",
-    "title2": "and your car's history is safe.",
-    "stepLabel": "Step",
+    "title": "Three steps and you’re done.",
     "steps": [
       {
-        "title": "Say it or type it",
-        "body": "Tap the log button and say what you did: “Changed the oil at 125k and paid 1,200 pounds.” Or enter it by hand.",
-        "alt": "The voice logging screen"
+        "title": "Say it or search",
+        "body": "By voice or by typing. “I changed the oil” is enough."
       },
       {
         "title": "Review and save",
-        "body": "We show the details sorted out: service type, odometer reading, cost. Edit anything and attach a photo of the receipt.",
-        "alt": "The review before save screen"
+        "body": "Job, odometer and cost are filled in. Edit if you like and tap save."
       },
       {
-        "title": "Get reminded on time",
-        "body": "We work out the next service and notify you ahead of it, so nothing slips.",
-        "alt": "The maintenance schedule screen"
+        "title": "Bestim reminds you",
+        "body": "We track each part’s health and tell you before it’s due."
       }
     ]
   },
   "bento": {
-    "eyebrow": "Everyday benefits",
-    "title1": "Small comforts,",
-    "title2": "every day.",
-    "expenses": {
-      "title": "Know where your money goes",
-      "body": "A clear total for each year, and a monthly breakdown for every vehicle.",
-      "totalLabel": "Total expenses 2026",
-      "currency": "Egyptian pounds"
+    "eyebrow": "Trust",
+    "title": "A history you can rely on.",
+    "fix": {
+      "title": "Corrections never erase the original",
+      "body": "Edit freely for 24 hours. After that a short reason is needed, and the original stays visible next to the edit.",
+      "before": "Original",
+      "after": "After correction",
+      "beforeValue": "124,000 km",
+      "afterValue": "125,000 km"
     },
-    "reminders": {
-      "title": "Never miss a service",
-      "body": "Parts that need your attention show up first.",
-      "items": [
-        {
-          "name": "Front brake pads",
-          "sub": "Overdue by 800 km"
-        },
-        {
-          "name": "Engine oil",
-          "sub": "450 km left"
-        },
-        {
-          "name": "Air filter",
-          "sub": "900 km left"
-        }
-      ]
-    },
-    "vehicles": {
-      "title": "All your vehicles, one account",
-      "body": "Pick your brand and model from the list: sedan, SUV, pickup, van and more.",
-      "alt": "The Bestim app home screen"
+    "deleted": {
+      "title": "Safe delete",
+      "body": "Anything you delete comes back from “Recently deleted” within 30 days, even your account.",
+      "alt": "Recently deleted screen with the restore button"
     },
     "share": {
-      "title": "Share it by QR code",
-      "body": "The buyer scans the code and receives a copy of the car's history.",
-      "alt": "The share vehicle history screen",
-      "scanTitle": "Scan to receive the history",
-      "scanSub": "Valid for 7 days"
+      "title": "Share it when you sell",
+      "body": "By QR code or link, and you choose what the buyer sees.",
+      "alt": "Share the car’s history with a buyer screen"
     },
-    "account": {
-      "title": "Your account in a minute",
-      "body": "Sign up with email and password, or with Google, and start."
+    "passport": {
+      "title": "Your car’s passport",
+      "body": "All its details and history on one page.",
+      "alt": "Car passport screen"
+    },
+    "offline": {
+      "title": "Works offline",
+      "body": "Search and logging work, and records upload when you’re back online.",
+      "chips": [
+        "Search",
+        "Log",
+        "Auto upload"
+      ]
     }
-  },
-  "trust": {
-    "eyebrow": "A history you can trust",
-    "title1": "Selling your car?",
-    "title2": "Let its history speak.",
-    "body": "A complete, dated service history reassures the buyer and makes selling easier. Share it by QR code or link, and choose what it shows.",
-    "points": [
-      "After the first day, the original and the correction both stay visible",
-      "Suspicious odometer readings are flagged for review",
-      "You choose what to share: costs, receipts, notes"
-    ],
-    "alt": "A record details screen with a correction",
-    "chipTitle": "Its history goes with it",
-    "chipSub": "12 maintenance records · 5 reminders"
   },
   "plans": {
     "eyebrow": "Plans",
-    "title1": "Start free.",
-    "title2": "Grow when your garage does.",
-    "body": "Every plan keeps your maintenance history safe. Pick the one that fits your cars.",
+    "body": "Every plan keeps your records safe, and your history stays yours.",
     "free": "Free",
     "perMonth": "EGP / month",
     "perYear": "EGP / year",
@@ -180,7 +154,6 @@
     "everything": "Everything in {plan}, plus",
     "includes": "What's included",
     "unlimited": "Unlimited",
-    "note": "Your history stays yours on every plan.",
     "limit": {
       "max_cars": "Cars",
       "max_logs": "Records",
@@ -196,67 +169,54 @@
     "monthly": "Monthly",
     "yearly": "Yearly",
     "save": "Save {n}%",
-    "same": "Same features as {plan}"
+    "same": "Same features as {plan}",
+    "title": "Start free. Grow with your garage."
   },
   "connect": {
-    "title1": "Run a workshop or a fleet?",
-    "title2": "Bestim Connect is for you.",
-    "body": "A dashboard for workshops and fleet owners: records verified in your workshop's name, and every vehicle followed in one place.",
-    "points": [
-      {
-        "title": "Workshop-verified records",
-        "body": "Log the service on your customer's car so it appears in its history, verified by your workshop."
-      },
-      {
-        "title": "A whole fleet on one screen",
-        "body": "Vehicles, drivers and the cost of each vehicle, without scattered spreadsheets."
-      },
-      {
-        "title": "Reminders for the entire fleet",
-        "body": "Maintenance alerts for every vehicle, ahead of time."
-      }
-    ],
-    "cta": "Discover Bestim Connect"
+    "eyebrow": "Bestim Connect",
+    "title": "Running a workshop or a fleet? Bestim Connect is for you.",
+    "body": "A dashboard for workshops and fleet owners: records verified under the workshop’s name, and every car in one place.",
+    "cta": "Meet Bestim Connect"
   },
   "faq": {
-    "title1": "Common",
-    "title2": "questions",
+    "eyebrow": "FAQ",
+    "title": "Frequently asked questions",
+    "more": "Another question? Email us at",
     "items": [
       {
         "q": "What is Bestim?",
-        "a": "An app that keeps your vehicle's maintenance history, reminds you of upcoming services and tracks your expenses. In Arabic and English."
+        "a": "An app for your car’s service history: log by voice or by hand, get reminders and track costs. In Arabic and English."
+      },
+      {
+        "q": "How does voice logging work?",
+        "a": "Tap the voice button and say what you did, like “changed the oil at 125,000 and paid 1,200”. Bestim turns it into a tidy record, and you review it before it’s saved."
       },
       {
         "q": "Does it work offline?",
-        "a": "Yes. You can log maintenance without a connection, and the record uploads automatically when you're back online."
+        "a": "Yes. Search and logging work, and records upload by themselves when you’re back online."
       },
       {
         "q": "Which vehicles are supported?",
-        "a": "Cars of every kind: sedans, hatchbacks, SUVs, coupes, pickups and vans. Pick your brand and model from the list, and add more than one car."
+        "a": "Cars only, every make sold in Egypt. You can add more than one car."
       },
       {
         "q": "Is my data private?",
         "a": "Yes. Nobody sees your records and receipts unless you share them. You can delete your account and all your data at any time from inside the app."
       },
       {
-        "q": "How do I share my car's history when I sell?",
-        "a": "From the vehicle page choose Share. You get a QR code or a link that is valid for 7 days. The receiver gets a copy of the history."
+        "q": "What if I delete something by mistake?",
+        "a": "It comes back from “Recently deleted” within 30 days, and so does your account."
       },
       {
-        "q": "Do I need an account to use the app?",
-        "a": "Yes. Create an account with email and password, or with Google, to keep your records and find them on any phone."
-      },
-      {
-        "q": "When will the app be available?",
+        "q": "When is the app available?",
         "a": "Soon on the App Store, Google Play and AppGallery."
       }
     ]
   },
   "cta": {
-    "eyebrow": "Coming soon to the App Store, Google Play and AppGallery",
-    "title1": "Your car's history",
-    "title2": "starts with the first log.",
-    "alt": "The expenses screen in the Bestim app"
+    "title": "Start your car’s log today.",
+    "body": "Download Bestim and log your first service by voice.",
+    "alt": "Bestim home screen"
   },
   "footer": {
     "tagline": "Your car's history, trusted and effortless.",
@@ -269,6 +229,8 @@
     "deleteAccount": "Delete account and data",
     "rights": "All rights reserved",
     "updated": "Last updated",
-    "about": "About Bestim"
+    "about": "About Bestim",
+    "address": "Obour City, Cairo",
+    "contact": "Contact"
   }
 }
