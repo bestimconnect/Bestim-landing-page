@@ -2,7 +2,7 @@
 export const site = {
   url: "https://bestim-eg.com",
   connectUrl: "https://bestim-connect.com",
-  email: "bestim.connect@gmail.com",
+  email: "info@bestim-eg.com",
   // Public by design (Row-Level Security decides what they can do); the same values as the app and bestim-connect.
   supabaseUrl: "https://wlepubflnjcguosicuak.supabase.co",
   supabaseKey: "sb_publishable_s_xwZlnjDKNFuIz6zdwbXQ_xnd7BYAw",
