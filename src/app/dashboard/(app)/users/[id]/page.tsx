@@ -126,7 +126,7 @@ export default async function UserPage({ params, searchParams }: PageProps<"/das
                 </select>
               </Field>
               <Field label={t.user.planExpires}>
-                <input name="expires" type="date" dir="ltr" defaultValue={u.plan_expires_at?.slice(0, 10) ?? ""} className={input} />
+                <input name="expires" type="date" dir="ltr" defaultValue={u.plan_expires_at ? new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date(u.plan_expires_at)) : ""} className={input} />
               </Field>
               <SubmitButton className={btnLime}>{t.catalog.save}</SubmitButton>
             </form>
