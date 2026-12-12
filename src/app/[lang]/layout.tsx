@@ -33,10 +33,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   return (
-    <html lang={lang} dir={dirOf(lang)} className={`${poppins.variable} ${tajawal.variable} antialiased`}>
+    <html data-scroll-behavior="smooth" lang={lang} dir={dirOf(lang)} className={`${poppins.variable} ${tajawal.variable} antialiased`}>
       <body className="site font-sans">
         <MotionProvider>
-          <Header lang={lang} dict={dict} />
+          <Header lang={lang} nav={dict.nav} />
           <main>{children}</main>
           <Footer lang={lang} dict={dict} />
         </MotionProvider>

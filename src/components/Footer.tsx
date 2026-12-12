@@ -18,7 +18,7 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     { title: t.legal, links: [[`/${lang}/privacy`, t.privacy], [`/${lang}/terms`, t.terms], [`/${lang}/refund`, t.refund], [`/${lang}/support`, t.support], [`/${lang}/delete-account`, t.deleteAccount], [`/${lang}/about`, t.about]] },
   ];
   return (
-    <footer id="download" className="px-3 pt-24 pb-3 md:pt-32">
+    <footer id="download" className="scroll-mt-4 px-3 pt-24 pb-3 md:pt-32">
       <div className="dots overflow-hidden rounded-[2.5rem] border border-line px-5 py-12 md:px-16">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col justify-between gap-12 md:flex-row">

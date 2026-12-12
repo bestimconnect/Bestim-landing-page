@@ -58,7 +58,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
 }
 /* The whole site at 90% on tablets and computers (founder request). Every size
    is in rem, so this one line scales text, spacing and phones together.

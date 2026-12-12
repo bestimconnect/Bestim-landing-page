@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PageHead } from "@/components/PageHead";
 import { ReceiveOpen } from "@/components/ReceiveOpen";
 import { StoreBadges } from "@/components/StoreBadges";
 import { alternates, getDictionary, hasLocale } from "@/lib/i18n";
@@ -24,8 +25,9 @@ export default async function ReceivePage({ params }: PageProps<"/[lang]/receive
   const dict = await getDictionary(lang);
   const t = dict.receive;
   return (
-    <article className="mx-auto max-w-3xl px-4 pt-36 pb-16 md:pt-44">
-      <h1 className="text-4xl leading-[1.25] font-bold md:text-5xl">{t.title}</h1>
+    <>
+      <PageHead title={t.title} body={null} />
+      <article className="mx-auto max-w-3xl px-4">
       <ReceiveOpen body={t.body} open={t.open} invalid={t.invalid} />
 
       <section className="mt-12">
@@ -41,6 +43,7 @@ export default async function ReceivePage({ params }: PageProps<"/[lang]/receive
           ))}
         </ol>
       </section>
-    </article>
+      </article>
+    </>
   );
 }
