@@ -1,4 +1,5 @@
 import { Art } from "@/components/art/Art";
+import { Pattern } from "@/components/art/Pattern";
 import { StoreBadges } from "@/components/StoreBadges";
 import type { Dictionary } from "@/lib/i18n";
 
@@ -7,7 +8,8 @@ import type { Dictionary } from "@/lib/i18n";
 export function Hero({ dict }: { dict: Dictionary }) {
   const t = dict.hero;
   return (
-    <section className="overflow-hidden px-4 pt-32 md:pt-40">
+    <section className="relative isolate overflow-hidden px-4 pt-32 md:pt-40">
+      <Pattern kind="grid" className="text-ink/[0.06] [mask-image:linear-gradient(to_bottom,black_50%,transparent)]" />
       <div className="mx-auto grid max-w-6xl items-end gap-10 md:grid-cols-[1.2fr_0.8fr]">
         <div className="animate-rise pb-4 md:pb-20">
           <h1 className="text-balance text-[2.75rem] leading-[1.15] font-extrabold md:text-[5rem] rtl:leading-[1.3]">

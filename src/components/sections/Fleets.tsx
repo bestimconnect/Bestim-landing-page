@@ -1,5 +1,5 @@
 import { ArrowUpLeft, ArrowUpRight, Check } from "lucide-react";
-import { Art } from "@/components/art/Art";
+import { Pattern } from "@/components/art/Pattern";
 import { Reveal } from "@/components/Motion";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
@@ -10,7 +10,8 @@ export function Fleets({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const Arrow = lang === "ar" ? ArrowUpLeft : ArrowUpRight;
   return (
     <section id="business" className="scroll-mt-28 px-4 pt-20 md:pt-32">
-      <Reveal className="mx-auto grid max-w-6xl gap-10 rounded-[2rem] bg-panel p-8 text-onpanel md:grid-cols-[1.2fr_1fr] md:gap-16 md:rounded-[2.75rem] md:p-16">
+      <Reveal className="relative isolate mx-auto grid max-w-6xl overflow-hidden gap-10 rounded-[2rem] bg-panel p-8 text-paper md:grid-cols-[1.2fr_1fr] md:gap-16 md:rounded-[2.75rem] md:p-16">
+        <Pattern kind="rings" className="text-paper/10" />
         <div>
           <p className="text-sm font-bold text-lime">{c.eyebrow}</p>
           <h2 className="mt-3 text-balance text-[2rem] leading-[1.2] font-extrabold md:text-[3rem] rtl:leading-[1.35]">{c.title}</h2>
@@ -33,7 +34,6 @@ export function Fleets({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             </li>
           ))}
         </ul>
-        <Art name="fleets" className="aspect-[16/5] w-full border-paper/30 text-paper md:col-span-2" />
       </Reveal>
     </section>
   );

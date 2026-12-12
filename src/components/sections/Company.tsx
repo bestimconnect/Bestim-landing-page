@@ -1,3 +1,4 @@
+import { Pattern } from "@/components/art/Pattern";
 import { Ticks } from "@/components/art/Ticks";
 import { Reveal } from "@/components/Motion";
 import { Eyebrow } from "@/components/SectionHeading";
@@ -7,7 +8,8 @@ import type { Dictionary } from "@/lib/i18n";
 export function Company({ dict }: { dict: Dictionary }) {
   const t = dict.company;
   return (
-    <section id="company" className="scroll-mt-28 px-4 pt-20 md:pt-32">
+    <section id="company" className="relative isolate scroll-mt-28 px-4 pt-20 md:pt-32">
+      <Pattern kind="dots" className="text-ink/[0.07] [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]" />
       <div className="mx-auto max-w-6xl">
         <Ticks className="mb-12 text-line" />
         <Reveal className="grid gap-10 md:grid-cols-[1fr_1fr] md:gap-20">
@@ -21,6 +23,14 @@ export function Company({ dict }: { dict: Dictionary }) {
             ))}
           </div>
         </Reveal>
+        <ul className="mt-14 grid gap-4 md:grid-cols-3">
+          {t.pillars.map((x) => (
+            <li key={x.title} className="rounded-[2rem] bg-card p-7">
+              <h3 className="text-xl font-extrabold">{x.title}</h3>
+              <p className="mt-2 leading-7 text-muted">{x.body}</p>
+            </li>
+          ))}
+        </ul>
         <dl className="mt-14 grid grid-cols-3 gap-6 border-t border-line pt-8">
           {t.facts.map((f) => (
             <div key={f.label} className="flex flex-col-reverse">

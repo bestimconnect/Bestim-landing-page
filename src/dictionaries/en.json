@@ -172,11 +172,25 @@
         "n": "2",
         "label": "languages: Arabic and English"
       }
+    ],
+    "pillars": [
+      {
+        "title": "What we do",
+        "body": "An app that keeps a car’s service history in one place, by voice or by hand."
+      },
+      {
+        "title": "Who we serve",
+        "body": "Car owners, plus workshops and fleet owners through Bestim Connect."
+      },
+      {
+        "title": "How we work",
+        "body": "Arabic first, simple, and your data stays yours: you decide who sees it."
+      }
     ]
   },
   "story": {
     "eyebrow": "Problems we fix",
-    "title": "Five problems every car owner knows.",
+    "title": "Six problems every car owner knows.",
     "solution": "The fix",
     "items": [
       {
@@ -205,13 +219,40 @@
       }
     ]
   },
-  "trust": {
-    "title": "Your record is yours.",
-    "items": [
-      "Private: only you see it unless you share it",
-      "Arabic first, English too",
-      "Works offline",
-      "Anything deleted comes back within 30 days"
-    ]
+  "bento": {
+    "eyebrow": "Trust",
+    "title": "A history you can rely on.",
+    "fix": {
+      "title": "Corrections never erase the original",
+      "body": "Edit freely for 24 hours. After that a short reason is needed, and the original stays visible next to the edit.",
+      "before": "Original",
+      "after": "After correction",
+      "beforeValue": "124,000 km",
+      "afterValue": "125,000 km"
+    },
+    "deleted": {
+      "title": "Safe delete",
+      "body": "Anything you delete comes back from “Recently deleted” within 30 days, even your account.",
+      "alt": "Recently deleted screen with the restore button"
+    },
+    "share": {
+      "title": "Share it when you sell",
+      "body": "By QR code or link, and you choose what the buyer sees.",
+      "alt": "Share the car’s history with a buyer screen"
+    },
+    "passport": {
+      "title": "Your car’s passport",
+      "body": "All its details and history on one page.",
+      "alt": "Car passport screen"
+    },
+    "offline": {
+      "title": "Works offline",
+      "body": "Search and logging work, and records upload when you’re back online.",
+      "chips": [
+        "Search",
+        "Log",
+        "Auto upload"
+      ]
+    }
   }
 }
