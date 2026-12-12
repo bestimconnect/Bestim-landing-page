@@ -17,7 +17,7 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = dict.hero;
   return (
     <section className="px-3">
-      <div className="dots relative flex h-svh min-h-[46rem] flex-col overflow-hidden rounded-b-[2.5rem] border border-t-0 border-line px-2 pt-24 text-center md:min-h-[36rem] md:px-4 md:pt-32">
+      <div className="dots relative flex h-svh min-h-[50rem] flex-col overflow-hidden rounded-b-[2.5rem] border border-t-0 border-line px-2 pt-24 text-center md:min-h-[36rem] md:px-4 md:pt-32">
         <div className="shrink-0 animate-rise">
           <h1 className="mx-auto max-w-[18em] text-balance text-[clamp(2rem,min(10vw,6svh),2.6rem)] leading-[1.15] font-bold md:text-[clamp(2.25rem,min(4.6vw,6.8svh),3.5rem)] rtl:leading-[1.35]">
             {t.title} <span className="block text-[#8a928e]">{t.accent}</span>
