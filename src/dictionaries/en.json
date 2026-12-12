@@ -41,7 +41,6 @@
     "next": "Next change at 91,420"
   },
   "plans": {
-    "eyebrow": "Plans",
     "body": "Every plan keeps your records safe, and your history stays yours.",
     "free": "Free",
     "perMonth": "EGP / month",
@@ -69,7 +68,6 @@
     "title": "Start free. Grow with your garage."
   },
   "connect": {
-    "eyebrow": "For workshops and fleets",
     "title": "More than one car? Bestim Connect.",
     "body": "A dashboard for workshop and fleet owners, built on the same record.",
     "points": [
@@ -80,7 +78,6 @@
     "cta": "Meet Bestim Connect"
   },
   "faq": {
-    "eyebrow": "FAQ",
     "title": "Frequently asked questions",
     "more": "Another question? Email us at",
     "items": [
@@ -130,7 +127,6 @@
     "contact": "Contact"
   },
   "company": {
-    "eyebrow": "About Bestim",
     "body": [
       "Bestim is an Egyptian company building one app for one goal: every car owner should have a correct service record, without paper and without relying on memory.",
       "We write Arabic first, the app works offline, and your record stays yours: you decide who sees it."
@@ -180,7 +176,6 @@
     ]
   },
   "serve": {
-    "eyebrow": "Who we serve",
     "title": "Owners, workshops and fleets.",
     "items": [
       {
@@ -308,7 +303,6 @@
     "oil": "Oil change"
   },
   "solve": {
-    "eyebrow": "Solutions",
     "title": "A car owner’s biggest headaches, solved",
     "items": [
       "Remembers everything: each service with its date, odometer and receipt.",
@@ -317,7 +311,6 @@
     ]
   },
   "keep": {
-    "eyebrow": "Features",
     "title": "Everything in one place",
     "body": "No paper, and no relying on memory.",
     "more": "and a lot more",

@@ -11,7 +11,7 @@ export function Solve({ dict }: { dict: Dictionary }) {
   return (
     <section className="px-4 pt-24 md:pt-32">
       <div className="mx-auto max-w-5xl">
-        <Reveal><SectionHeading eyebrow={t.eyebrow} title={t.title} /></Reveal>
+        <Reveal><SectionHeading title={t.title} /></Reveal>
         <ul className="mt-12 grid border-y border-line md:grid-cols-3">
           {t.items.map((x, i) => {
             const Icon = icons[i];

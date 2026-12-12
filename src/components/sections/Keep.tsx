@@ -11,7 +11,7 @@ export function Keep({ dict }: { dict: Dictionary }) {
   return (
     <section className="px-3 pt-24 md:pt-32">
       <div className="mx-auto max-w-6xl rounded-[2.5rem] border border-line bg-[#fbfbfa] px-4 py-16 md:px-10">
-        <Reveal><SectionHeading eyebrow={t.eyebrow} title={t.title} body={t.body} /></Reveal>
+        <Reveal><SectionHeading title={t.title} body={t.body} /></Reveal>
         <ul className="mt-12 grid gap-4 md:grid-cols-5">
           {t.items.map((x, i) => (
             <li key={x.title} className={`min-w-0 ${spans[i]}`}>

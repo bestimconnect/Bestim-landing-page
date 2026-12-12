@@ -13,7 +13,7 @@ export function Company({ dict }: { dict: Dictionary }) {
   return (
     <section id="about" className="scroll-mt-28 px-4 pt-24 md:pt-32">
       <div className="mx-auto max-w-5xl">
-        <Reveal><SectionHeading eyebrow={t.eyebrow} title={dict.serve.title} body={t.body[0]} /></Reveal>
+        <Reveal><SectionHeading title={dict.serve.title} body={t.body[0]} /></Reveal>
         <ul className="mt-12 grid gap-4 md:grid-cols-3">
           {dict.serve.items.map((x, i) => {
             const Icon = icons[i];

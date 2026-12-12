@@ -30,7 +30,7 @@ export async function Plans({ lang, dict, bare }: { lang: Locale; dict: Dictiona
           <>
             {!bare && (
               <Reveal>
-                <SectionHeading eyebrow={t.eyebrow} title={t.title} body={t.body} />
+                <SectionHeading title={t.title} body={t.body} />
               </Reveal>
             )}
             <PlansCards cards={cards} href={`/${lang}#download`} l={l} />

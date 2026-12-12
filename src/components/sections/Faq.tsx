@@ -11,7 +11,7 @@ export function Faq({ dict, items }: { dict: Dictionary; items?: { q: string; a:
     <section id="faq" className="px-4 pt-20 md:pt-32">
       <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
         <Reveal>
-          <SectionHeading eyebrow={t.eyebrow} title={t.title} />
+          <SectionHeading title={t.title} />
           <p className="mt-5 leading-7 text-muted">
             {t.more}{" "}
             <a href={`mailto:${site.email}`} dir="ltr" className="inline-block font-semibold text-ink underline underline-offset-4">
