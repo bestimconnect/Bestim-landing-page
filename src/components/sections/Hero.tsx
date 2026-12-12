@@ -27,12 +27,15 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         </div>
 
         <div className="relative mx-auto mt-[min(4rem,6svh)] min-h-0 w-full max-w-5xl flex-1">
-          <div aria-hidden className="absolute inset-0 flex items-start justify-center overflow-hidden pt-4">
+          {/* The phones start low enough that the panel's edge always cuts them: about three quarters of the middle one shows. */}
+          <div aria-hidden className="absolute inset-0 overflow-hidden [container-type:size] [--phone:min(11rem,25svh)] md:[--phone:min(13.5rem,26.5svh)]">
+          <div className="flex items-start justify-center pt-[max(1rem,calc(100cqh-var(--phone)*1.75))]">
             {fan.map(({ name, className }) => (
               <div key={name} className={`shrink-0 overflow-hidden rounded-[2.25rem] border-[7px] border-ink bg-card shadow-float ${className}`}>
                 <Image src={screen(lang, name)} alt="" priority className="block h-auto w-full" sizes="(max-width: 768px) 190px, 260px" />
               </div>
             ))}
+          </div>
           </div>
           <p className={`${card} start-0 top-0 md:start-8 md:top-[30%]`}>
             <span className="block text-muted">{t.saidLabel}</span>
