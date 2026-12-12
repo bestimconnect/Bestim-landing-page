@@ -441,7 +441,7 @@
     "gallery": "AppGallery link",
     "storeSave": "Save links",
     "storeSaved": "Links saved.",
-    "storeError": "Not saved. Check that every link starts with https://",
+    "storeError": "Not saved. Check the links and try again. Error:",
     "updTitle": "App update message",
     "updHint": "Versions older than this number see an “update the app” message. From the force date the message can’t be closed. 0.0.0 means nobody is asked. Make sure the version is in the stores before saving.",
     "minVersion": "Oldest allowed version",
