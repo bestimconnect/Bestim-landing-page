@@ -24,9 +24,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
         <div aria-hidden className="relative mx-auto h-72 w-full max-w-sm animate-rise [animation-delay:150ms] md:mb-20 md:h-[30rem]">
           <Part name="engine" priority className="absolute inset-x-0 top-[22%] mx-auto w-[74%] animate-float" />
           <Part name="brakeDisc" priority className="absolute start-0 top-[2%] w-[34%] animate-float [animation-delay:-2s]" />
-          <Part name="sparkPlug" priority className="absolute end-[2%] top-[0%] w-[26%] animate-float [animation-delay:-4s]" />
           <Part name="shock" priority className="absolute start-[4%] bottom-[2%] w-[28%] animate-float [animation-delay:-6s]" />
-          <Part name="tyre" priority className="absolute end-0 bottom-[4%] w-[36%] animate-float [animation-delay:-3s]" />
         </div>
       </div>
     </section>
