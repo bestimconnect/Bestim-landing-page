@@ -5,7 +5,7 @@ import type { Dictionary } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 // Native <details>: opens and closes without any JavaScript.
-export function Faq({ dict }: { dict: Dictionary }) {
+export function Faq({ dict, items }: { dict: Dictionary; items?: { q: string; a: string }[] }) {
   const t = dict.faq;
   return (
     <section id="faq" className="px-4 pt-20 md:pt-32">
@@ -20,7 +20,7 @@ export function Faq({ dict }: { dict: Dictionary }) {
           </p>
         </Reveal>
         <Reveal delay={0.1}>
-          {t.items.map((item) => (
+          {(items ?? t.items).map((item) => (
             <details key={item.q} className="group border-b border-line">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-bold [&::-webkit-details-marker]:hidden">
                 {item.q}

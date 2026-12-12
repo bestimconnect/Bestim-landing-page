@@ -6,7 +6,7 @@ import { PlansCards, type PlanCard } from "./PlansCards";
 
 // Plan cards (decisions Q121). Names, prices, the badge and every line come from the plans table, so the dashboard controls them.
 // A paid plan without a price says "Coming soon" (the store-badge wording); price 0 = free.
-export async function Plans({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+export async function Plans({ lang, dict, bare }: { lang: Locale; dict: Dictionary; bare?: boolean }) {
   const plans = await getPlans();
   const t = dict.plans;
   const ar = lang === "ar";
@@ -23,14 +23,16 @@ export async function Plans({ lang, dict }: { lang: Locale; dict: Dictionary }) 
   const l = { free: t.free, perMonth: t.perMonth, perYear: t.perYear, popular: t.popular, monthly: t.monthly, yearly: t.yearly, save: t.save, soon: dict.store.soon, cta: dict.nav.download };
 
   return (
-    <section id="plans" className="px-4 pt-20 md:pt-32">
+    <section id="plans" className={`px-4 ${bare ? "" : "pt-20 md:pt-32"}`}>
       <div className="mx-auto max-w-6xl">
         {/* No plans (table empty or unreachable): the section shows nothing. */}
         {plans.length > 0 && (
           <>
-            <Reveal>
-              <SectionHeading eyebrow={t.eyebrow} title={t.title} body={t.body} />
-            </Reveal>
+            {!bare && (
+              <Reveal>
+                <SectionHeading eyebrow={t.eyebrow} title={t.title} body={t.body} />
+              </Reveal>
+            )}
             <PlansCards cards={cards} href={`/${lang}#download`} l={l} />
           </>
         )}

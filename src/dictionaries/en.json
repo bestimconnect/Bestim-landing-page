@@ -4,13 +4,12 @@
     "description": "Bestim is an Egyptian app that keeps your car’s service history in one place: log it by voice, get reminded what’s next, and share it with a buyer when you sell."
   },
   "nav": {
-    "features": "Problems we fix",
-    "how": "How it works",
-    "business": "For business",
-    "faq": "FAQ",
     "download": "Get the app",
     "home": "Bestim, home page",
-    "plans": "Plans"
+    "plans": "Plans",
+    "homeLink": "Home",
+    "solutions": "Solutions",
+    "app": "Inside the app"
   },
   "store": {
     "soon": "Coming soon",
@@ -38,7 +37,8 @@
     "mark": "trusted",
     "end": " record of your car.",
     "body": "Bestim is an Egyptian app that keeps your car’s service history in one place: log it by voice, get reminded what’s next, and prove it’s real to a buyer.",
-    "phoneAlt": "Bestim home screen: the car, the next service, odometer and oil life"
+    "phoneAlt": "Bestim home screen: the car, the next service, odometer and oil life",
+    "more": "See how it works"
   },
   "how": {
     "eyebrow": "How it works",
@@ -56,7 +56,8 @@
         "title": "Bestim reminds you",
         "body": "We track each part’s health and tell you before it’s due."
       }
-    ]
+    ],
+    "more": "See inside the app"
   },
   "plans": {
     "eyebrow": "Plans",
@@ -135,7 +136,8 @@
   "cta": {
     "title": "Start your car’s log today.",
     "body": "Download Bestim and log your first service by voice.",
-    "alt": "Bestim home screen"
+    "alt": "Bestim home screen",
+    "note": "Coming soon on the App Store, Google Play and AppGallery"
   },
   "footer": {
     "tagline": "Your car's history, trusted and effortless.",
@@ -154,7 +156,6 @@
   },
   "company": {
     "eyebrow": "About Bestim",
-    "title": "We fix a problem every car owner knows.",
     "body": [
       "Bestim is an Egyptian company building one app for one goal: every car owner should have a correct service record, without paper and without relying on memory.",
       "We write Arabic first, the app works offline, and your record stays yours: you decide who sees it."
@@ -171,20 +172,6 @@
       {
         "n": "2",
         "label": "languages: Arabic and English"
-      }
-    ],
-    "pillars": [
-      {
-        "title": "What we do",
-        "body": "An app that keeps a car’s service history in one place, by voice or by hand."
-      },
-      {
-        "title": "Who we serve",
-        "body": "Car owners, plus workshops and fleet owners through Bestim Connect."
-      },
-      {
-        "title": "How we work",
-        "body": "Arabic first, simple, and your data stays yours: you decide who sees it."
       }
     ]
   },
@@ -217,42 +204,168 @@
         "problem": "No internet at the workshop, and logging has to wait.",
         "solution": "Logging and search work offline, and the record uploads by itself when the internet is back."
       }
+    ],
+    "all": "See all solutions"
+  },
+  "what": {
+    "eyebrow": "What we do",
+    "title": "Four things, done right.",
+    "items": [
+      {
+        "title": "Log",
+        "body": "Say what you did and Bestim records it with the date and odometer."
+      },
+      {
+        "title": "Remind",
+        "body": "We track each part’s health and warn you before it’s due."
+      },
+      {
+        "title": "Count",
+        "body": "Yearly and monthly costs by category, on one screen."
+      },
+      {
+        "title": "Share",
+        "body": "A trusted record you hand to the buyer by QR code or link."
+      }
     ]
   },
-  "bento": {
-    "eyebrow": "Trust",
-    "title": "A history you can rely on.",
-    "fix": {
-      "title": "Corrections never erase the original",
-      "body": "Edit freely for 24 hours. After that a short reason is needed, and the original stays visible next to the edit.",
-      "before": "Original",
-      "after": "After correction",
-      "beforeValue": "124,000 km",
-      "afterValue": "125,000 km"
+  "values": {
+    "eyebrow": "Our values",
+    "title": "What we stand by.",
+    "items": [
+      {
+        "title": "Arabic first",
+        "body": "Every word in the app is written Arabic first, and English too."
+      },
+      {
+        "title": "Your record is yours",
+        "body": "Nobody sees your records but you, unless you share them."
+      },
+      {
+        "title": "Simple",
+        "body": "Log in seconds, with no paper and no complexity."
+      }
+    ]
+  },
+  "serve": {
+    "eyebrow": "Who we serve",
+    "title": "Owners, workshops and fleets.",
+    "items": [
+      {
+        "title": "Car owners",
+        "body": "One service record for your car, by voice or by hand, with a reminder before every due date."
+      },
+      {
+        "title": "Workshops",
+        "body": "Records verified under the workshop’s name, shown in the car’s history for the customer.",
+        "chips": [
+          "Verified",
+          "Under the workshop’s name"
+        ]
+      },
+      {
+        "title": "Fleets",
+        "body": "Every vehicle on one dashboard, with no device installed in the vehicle."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contact us",
+    "address": "Address",
+    "email": "Email"
+  },
+  "pages": {
+    "solutions": {
+      "eyebrow": "Solutions",
+      "title": "Six problems every car owner knows.",
+      "body": "Every problem has a clear fix inside the app: no paper, and no relying on memory."
     },
-    "deleted": {
-      "title": "Safe delete",
-      "body": "Anything you delete comes back from “Recently deleted” within 30 days, even your account.",
-      "alt": "Recently deleted screen with the restore button"
+    "app": {
+      "eyebrow": "Inside the app",
+      "title": "What’s inside Bestim?",
+      "body": "Every tool for your car’s upkeep in one app, in Arabic and English."
     },
-    "share": {
-      "title": "Share it when you sell",
-      "body": "By QR code or link, and you choose what the buyer sees.",
-      "alt": "Share the car’s history with a buyer screen"
-    },
-    "passport": {
-      "title": "Your car’s passport",
-      "body": "All its details and history on one page.",
-      "alt": "Car passport screen"
-    },
-    "offline": {
-      "title": "Works offline",
-      "body": "Search and logging work, and records upload when you’re back online.",
-      "chips": [
-        "Search",
-        "Log",
-        "Auto upload"
-      ]
+    "pricing": {
+      "eyebrow": "Plans",
+      "title": "Start free, grow with your garage.",
+      "body": "Every plan keeps your record safe, and your record stays yours."
     }
+  },
+  "appPage": {
+    "shots": [
+      "Voice log",
+      "Type it",
+      "Part health",
+      "Reminders",
+      "Expenses",
+      "Share"
+    ],
+    "features": [
+      {
+        "title": "Log by voice",
+        "body": "Say “I changed the oil” and Bestim records the date, odometer and cost. You review and save."
+      },
+      {
+        "title": "Or type it",
+        "body": "Search plain words, with the date and odometer already filled in. Done in 3 taps."
+      },
+      {
+        "title": "Every part’s health",
+        "body": "Oil, brakes, tyres and battery, each with a health percentage, before anything fails."
+      },
+      {
+        "title": "Reminders before it’s due",
+        "body": "By kilometres or by days, so you’re warned before something fails."
+      },
+      {
+        "title": "Clear expenses",
+        "body": "Yearly total, a bar for every month and a category for every expense."
+      },
+      {
+        "title": "Share when you sell",
+        "body": "By QR code or link, and you choose what the buyer sees. The car passport is one page."
+      },
+      {
+        "title": "Safe delete",
+        "body": "Anything deleted comes back from Deleted within 30 days."
+      },
+      {
+        "title": "Works offline",
+        "body": "Logging and search work, and records upload when you’re back online."
+      }
+    ]
+  },
+  "pricingFaq": {
+    "items": [
+      {
+        "q": "What happens when my subscription ends?",
+        "a": "You keep the plan until the last day you paid for. Then you return to the Basic plan, and your whole record stays saved."
+      },
+      {
+        "q": "What if I have more than one car and my plan ends?",
+        "a": "The Basic plan includes one car. You choose the car to keep, the others are locked with their data saved, and they open again when you subscribe."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Yes. A full refund during the free trial, and after subscribing within 24 hours if you haven’t used voice logging."
+      },
+      {
+        "q": "What are the prices?",
+        "a": "We’ll announce prices before subscriptions open. Paid plans say “Coming soon” until then."
+      }
+    ]
+  },
+  "refund": {
+    "title": "A clear refund policy",
+    "body": "A full refund during the free trial, and after subscribing within 24 hours if you haven’t used voice logging.",
+    "link": "Read the policy"
+  },
+  "solutionsPage": {
+    "problem": "The problem",
+    "chips": [
+      "Receipt",
+      "Date",
+      "Restore"
+    ]
   }
 }

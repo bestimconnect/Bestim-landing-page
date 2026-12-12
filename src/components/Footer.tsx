@@ -11,10 +11,10 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     {
       title: t.product,
       links: [
-        [`/${lang}#problems`, dict.nav.features],
-        [`/${lang}#how`, dict.nav.how],
-        [`/${lang}#business`, dict.nav.business],
-        [`/${lang}#faq`, dict.nav.faq],
+        [`/${lang}`, dict.nav.homeLink],
+        [`/${lang}/solutions`, dict.nav.solutions],
+        [`/${lang}/app`, dict.nav.app],
+        [`/${lang}/pricing`, dict.nav.plans],
       ],
     },
     {

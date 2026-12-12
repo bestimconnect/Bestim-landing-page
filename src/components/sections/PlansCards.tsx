@@ -36,7 +36,7 @@ export function PlansCards({ cards, href, l }: { cards: PlanCard[]; href: string
   return (
     <>
       {canSwitch && (
-        <div className="mt-8 flex items-center gap-4 text-[15px] font-medium">
+        <div className="mt-0 flex items-center gap-4 text-[15px] font-medium">
           <span className={on ? "text-muted" : "text-ink"}>{l.monthly}</span>
           <button
             type="button"
@@ -54,12 +54,12 @@ export function PlansCards({ cards, href, l }: { cards: PlanCard[]; href: string
           <span className={on ? "text-ink" : "text-muted"}>{l.yearly}</span>
         </div>
       )}
-      <div className="mt-10 grid items-stretch gap-4 md:grid-cols-3">
+      <div className="mt-8 grid items-stretch gap-4 md:grid-cols-3">
         {cards.map((c, i) => {
           const dark = c.popular;
           return (
             <Reveal key={c.id} delay={i * 0.08} className="h-full">
-              <article className={`relative flex h-full flex-col gap-6 rounded-[2rem] p-8 ${dark ? "bg-panel text-paper" : "border border-line bg-card"}`}>
+              <article className={`relative flex h-full flex-col gap-6 rounded-[1.75rem] p-8 ${dark ? "bg-panel text-paper" : "border border-line bg-card"}`}>
                 {dark && <span className="absolute end-6 top-6 rounded-full bg-lime px-3 py-1 text-xs font-semibold text-ink">{l.popular}</span>}
                 <h3 className="pe-28 text-2xl font-extrabold">{c.name}</h3>
                 <p className={`min-h-12 text-[15px] leading-6 ${dark ? "opacity-70" : "text-muted"}`}>{c.desc}</p>
