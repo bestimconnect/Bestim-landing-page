@@ -334,6 +334,23 @@
     ]
   },
   "card": {
-    "save": "Save contact"
+    "pageTitle": "Business card",
+    "contact": "Contact",
+    "about": "About",
+    "links": "Links",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "message": "Message",
+    "email": "Email",
+    "website": "Website",
+    "theApp": "The Bestim app",
+    "save": "Save contact",
+    "share": "Share card",
+    "flip": "Flip the card",
+    "tap": "Tap a phone on the card",
+    "getApp": "Get the app",
+    "qr": "Show QR code",
+    "close": "Close",
+    "otherLanguage": "العربية"
   }
 }

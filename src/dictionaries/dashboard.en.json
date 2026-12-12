@@ -17,7 +17,8 @@
     "plans": "Plans",
     "pages": "Pages",
     "ai": "AI costs",
-    "notifications": "Notifications"
+    "notifications": "Notifications",
+    "card": "Business card"
   },
   "login": {
     "title": "Welcome to the Bestim dashboard",
@@ -248,7 +249,8 @@
     "store_links_update": "Changed the store links",
     "app_update_change": "Changed the app update message",
     "tbl_plans": "Plan",
-    "tbl_plan_features": "Plan feature"
+    "tbl_plan_features": "Plan feature",
+    "business_card_update": "Changed the business card"
   },
   "catalog": {
     "save": "Save",
@@ -783,5 +785,37 @@
       "reason": "Reason"
     },
     "resend": "Resend"
+  },
+  "card": {
+    "title": "Business card",
+    "sub": "The page that opens when someone taps an NFC card.",
+    "info": "An empty field is hidden on the card. Write the NFC cards with: bestim-eg.com/card",
+    "open": "Open the card",
+    "openAr": "Open in Arabic",
+    "saved": "Saved. The card shows it now.",
+    "errSave": "Couldn’t save. Try again.",
+    "errPicture": "The picture must be PNG, JPG or WebP, under 2 MB.",
+    "person": "Person",
+    "name": "Name",
+    "job": "Job title",
+    "about": "About",
+    "appLine": "Line under the app name",
+    "contact": "Contact",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp (with country code, numbers only)",
+    "email": "Email",
+    "website": "Website",
+    "more": "More links",
+    "linkName": "Link name",
+    "linkUrl": "Link address",
+    "pictures": "Pictures",
+    "picturesHint": "Leave empty to keep the Bestim pictures.",
+    "logo": "Logo on the front",
+    "logo_back": "Logo on the back",
+    "photo": "Picture in About",
+    "useDefault": "Use the Bestim picture",
+    "save": "Save card",
+    "en": "English",
+    "ar": "Arabic"
   }
 }

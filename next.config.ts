@@ -8,8 +8,6 @@ const nextConfig: NextConfig = {
     { source: "/", destination: "/en", permanent: false },
     // Shared-vehicle links have no language in them. Next.js keeps the ?token=… part.
     { source: "/receive", destination: "/en/receive", permanent: false },
-    // Printed on the NFC business cards.
-    { source: "/card", destination: "/en/card", permanent: false },
   ],
 };
 
