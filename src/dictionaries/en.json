@@ -31,15 +31,14 @@
     "invalid": "This link is incomplete. Ask the sender to share it with you again."
   },
   "hero": {
-    "title": "Your car’s upkeep,",
-    "body": "Bestim is an Egyptian app that keeps your car’s service history in one place: log it by voice, get reminded what’s next, and prove it’s real to a buyer.",
-    "more": "See how it works",
-    "accent": "all in one place",
-    "points": [
-      "Arabic and English",
-      "Works offline",
-      "Your record stays yours"
-    ]
+    "title": "Say what you did to the car.",
+    "accent": "We write it down.",
+    "body": "Bestim keeps your car’s service history in one place, reminds you what’s next, and proves it to a buyer.",
+    "saidLabel": "You said",
+    "said": "“Changed oil and filter, 1,200”",
+    "wroteLabel": "Written down",
+    "wrote": "Oil + filter · 86,420 km",
+    "next": "Next change at 91,420"
   },
   "plans": {
     "eyebrow": "Plans",
@@ -297,12 +296,6 @@
     ]
   },
   "ui": {
-    "note": "Changed the oil at 125,000 and paid EGP 1,200.",
-    "reminders": "Reminders",
-    "oil": "Oil change",
-    "left": "800 km left",
-    "tyres": "Tyres",
-    "month": "In 3 months",
     "expenses": "This year",
     "total": "14,144",
     "health": "Part health",
@@ -311,7 +304,8 @@
     "voice": "Listening…",
     "said": "“I changed the oil”",
     "share": "Trusted record",
-    "shareSub": "Scan to see the history"
+    "shareSub": "Scan to see the history",
+    "oil": "Oil change"
   },
   "solve": {
     "eyebrow": "Solutions",

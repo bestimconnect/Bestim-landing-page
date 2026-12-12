@@ -10,39 +10,6 @@ export function Tile({ children, className = "" }: { children: ReactNode; classN
 }
 
 const card = "rounded-3xl bg-card p-4 text-start shadow-float";
-const bar = (w: string, c: string) => (
-  <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-paper">
-    <span className={`block h-full rounded-full ${c}`} style={{ width: w }} />
-  </span>
-);
-
-export function Note({ dict }: { dict: Dictionary }) {
-  return (
-    <div className="relative w-52 -rotate-3 bg-[#fff08a] p-5 pt-7 text-start text-lg leading-8 font-medium shadow-float">
-      <span aria-hidden className="absolute start-1/2 -top-2 size-4 rounded-full bg-late shadow-md" />
-      {dict.ui.note}
-    </div>
-  );
-}
-
-export function Reminders({ dict }: { dict: Dictionary }) {
-  const t = dict.ui;
-  return (
-    <div className={`${card} w-64`}>
-      <p className="font-bold">{t.reminders}</p>
-      {[[t.oil, t.left, "80%", "bg-soon"], [t.tyres, t.month, "35%", "bg-ok"]].map(([a, b, w, c]) => (
-        <div key={a} className="mt-3 rounded-2xl border border-line p-3">
-          <p className="flex justify-between gap-2 text-sm">
-            <span className="font-semibold">{a}</span>
-            <span className="text-muted">{b}</span>
-          </p>
-          {bar(w, c)}
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export function Expenses({ dict }: { dict: Dictionary }) {
   return (
     <div className={`${card} w-60 max-w-full`}>
