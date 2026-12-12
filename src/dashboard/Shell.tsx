@@ -11,7 +11,7 @@ import { Avatar } from "./ui";
 
 const hideWhenCollapsed = "md:group-data-[collapsed=true]:hidden";
 
-// Dark sidebar on computers (on the start side, collapsible to an icon rail), a top bar on phones.
+// White floating sidebar on computers (on the start side, collapsible to an icon rail), a top bar on phones.
 export async function Shell({ email, role, children }: { email: string; role: string; children: ReactNode }) {
   const { lang, t } = await getDash();
   const collapsed = (await cookies()).get("dash_nav")?.value === "collapsed";
@@ -39,17 +39,17 @@ export async function Shell({ email, role, children }: { email: string; role: st
   const roleLabel = (t.roles as Record<string, string>)[role] ?? role;
   const otherLang = lang === "ar" ? "en" : "ar";
   const row =
-    "flex w-full items-center gap-3 rounded-full px-4 py-2.5 text-sm text-[#c9d3cd] transition-colors hover:bg-white/10 hover:text-white md:group-data-[collapsed=true]:justify-center md:group-data-[collapsed=true]:px-0";
+    "flex w-full items-center gap-3 rounded-full px-4 py-2.5 text-sm text-d-muted transition-colors hover:bg-d-paper hover:text-d-ink md:group-data-[collapsed=true]:justify-center md:group-data-[collapsed=true]:px-0";
   return (
     <div className="min-h-[125dvh] md:flex">
       <aside
         data-collapsed={collapsed}
-        className="group flex shrink-0 flex-col gap-3 bg-d-panel p-4 text-[#f5f7f5] transition-[width] duration-200 md:sticky md:top-0 md:h-[125dvh] md:w-65 md:gap-6 md:overflow-y-auto md:px-5 md:py-7 md:data-[collapsed=true]:w-21 md:data-[collapsed=true]:px-3"
+        className="group flex shrink-0 flex-col gap-3 border-d-line bg-d-card p-4 shadow-card transition-[width] duration-200 max-md:border-b md:sticky md:top-3 md:m-3 md:me-0 md:h-[calc(125dvh-1.5rem)] md:rounded-[1.75rem] md:border md:w-65 md:gap-6 md:overflow-y-auto md:px-5 md:py-7 md:data-[collapsed=true]:w-21 md:data-[collapsed=true]:px-3"
       >
         <div className="flex items-center justify-between gap-2 md:group-data-[collapsed=true]:flex-col md:group-data-[collapsed=true]:gap-4">
-          <Image src="/brand/logo-word-inverse.png" alt="Bestim" width={900} height={198} priority className={`h-6 w-auto md:ms-2 md:h-7 ${hideWhenCollapsed}`} />
+          <Image src="/brand/logo-word.png" alt="Bestim" width={900} height={194} priority className={`h-6 w-auto md:ms-2 md:h-7 ${hideWhenCollapsed}`} />
           <Image
-            src="/brand/logo-mark-inverse.png"
+            src="/brand/logo-mark.png"
             alt="Bestim"
             width={512}
             height={401}
@@ -61,16 +61,16 @@ export async function Shell({ email, role, children }: { email: string; role: st
 
         <Nav items={items} />
 
-        <div className="flex flex-wrap items-center gap-x-1 gap-y-2 md:mt-auto md:flex-col md:items-stretch md:gap-1 md:border-t md:border-white/10 md:pt-5">
+        <div className="flex flex-wrap items-center gap-x-1 gap-y-2 md:mt-auto md:flex-col md:items-stretch md:gap-1 md:border-t md:border-d-line md:pt-5">
           <div
             title={`${email} · ${roleLabel}`}
-            className="flex min-w-0 items-center gap-3 rounded-2xl bg-[#2c3a32] p-2.5 md:mb-2 md:group-data-[collapsed=true]:justify-center md:group-data-[collapsed=true]:bg-transparent md:group-data-[collapsed=true]:p-0"
+            className="flex min-w-0 items-center gap-3 rounded-2xl bg-d-paper p-2.5 md:mb-2 md:group-data-[collapsed=true]:justify-center md:group-data-[collapsed=true]:bg-transparent md:group-data-[collapsed=true]:p-0"
           >
             <Avatar text={email} className="size-11 bg-lime text-lg text-ink" />
             <div className={`min-w-0 ${hideWhenCollapsed}`}>
               <p className="truncate text-sm font-bold">{name}</p>
-              <p dir="ltr" className="truncate text-xs text-[#b9c4be] rtl:text-end">{email}</p>
-              <span className="mt-1 inline-block rounded-full bg-d-panel px-2.5 py-0.5 text-[11px] font-semibold text-lime">{roleLabel}</span>
+              <p dir="ltr" className="truncate text-xs text-d-muted rtl:text-end">{email}</p>
+              <span className="mt-1 inline-block rounded-full bg-lime px-2.5 py-0.5 text-[11px] font-semibold text-ink">{roleLabel}</span>
             </div>
           </div>
           <form action={setLang}>

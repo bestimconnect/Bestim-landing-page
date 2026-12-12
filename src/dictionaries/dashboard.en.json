@@ -187,7 +187,9 @@
       "admin": "From the dashboard",
       "store": "From the store",
       "paymob": "Online payment"
-    }
+    },
+    "locked": "Locked",
+    "deletionRequested": "Asked to delete the account on"
   },
   "leads": {
     "title": "Demo requests",
@@ -242,7 +244,9 @@
     "tbl_car_makes": "Brand",
     "tbl_car_models": "Model",
     "tbl_service_types": "Part",
-    "tbl_vehicle_types": "Car type"
+    "tbl_vehicle_types": "Car type",
+    "store_links_update": "Changed the store links",
+    "app_update_change": "Changed the app update message"
   },
   "catalog": {
     "save": "Save",
@@ -433,7 +437,15 @@
     "gallery": "AppGallery link",
     "storeSave": "Save links",
     "storeSaved": "Links saved.",
-    "storeError": "Not saved. Check that every link starts with https://"
+    "storeError": "Not saved. Check that every link starts with https://",
+    "updTitle": "App update message",
+    "updHint": "Versions older than this number see an “update the app” message. From the force date the message can’t be closed. 0.0.0 means nobody is asked. Make sure the version is in the stores before saving.",
+    "minVersion": "Oldest allowed version",
+    "requiredAfter": "Force the update from (optional)",
+    "confirmStores": "I checked this version is in the stores",
+    "updSave": "Save update message",
+    "updSaved": "Saved.",
+    "updError": "Not saved. Write the number like 1.2.0 and tick the check."
   },
   "team": {
     "nav": {

@@ -2,7 +2,7 @@ import { Pager, pageOf, sizeOf } from "@/dashboard/pager";
 import { canEdit, link, one } from "@/dashboard/catalog";
 import { fmtDate, getDash } from "@/dashboard/i18n";
 import { Modal } from "@/dashboard/Modal";
-import { savePage, saveStoreLinks } from "@/dashboard/page-actions";
+import { savePage, saveAppUpdate, saveStoreLinks } from "@/dashboard/page-actions";
 import { PendingLink, SubmitButton } from "@/dashboard/Pending";
 import { requireAdmin } from "@/dashboard/session";
 import type { SitePage } from "@/dashboard/types";
@@ -28,6 +28,8 @@ export default async function PagesPage({ searchParams }: PageProps<"/dashboard/
   const { data: config } = await supabase.from("app_config").select("value").eq("key", "app_update").maybeSingle();
   const links = (config?.value ?? {}) as Record<string, string | null>;
   const stores = one(sp.stores);
+  const update = one(sp.update);
+  const canForce = role === "owner" || role === "admin";
 
   return (
     <>
@@ -69,6 +71,24 @@ export default async function PagesPage({ searchParams }: PageProps<"/dashboard/
         {stores && <p role="status" className={`text-sm font-semibold ${stores === "saved" ? "text-d-teal" : "text-d-danger"}`}>{stores === "saved" ? t.pages.storeSaved : t.pages.storeError}</p>}
         {edit && <SubmitButton className={`${btnLime} justify-self-start`}>{t.pages.storeSave}</SubmitButton>}
       </form>
+
+      {canForce && (
+        <form action={saveAppUpdate} className="mt-6 grid gap-3 rounded-3xl border border-d-line bg-d-card p-5">
+          <h2 className="text-lg font-bold">{t.pages.updTitle}</h2>
+          <p className="text-xs leading-5 text-d-muted">{t.pages.updHint}</p>
+          <Field label={t.pages.minVersion}>
+            <input name="min_version" dir="ltr" required pattern="[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}" defaultValue={links.min_version ?? "0.0.0"} className={input} />
+          </Field>
+          <Field label={t.pages.requiredAfter}>
+            <input name="required_after" type="date" dir="ltr" defaultValue={links.required_after ?? ""} className={input} />
+          </Field>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" name="confirm" value="1" /> {t.pages.confirmStores}
+          </label>
+          {update && <p role="status" className={`text-sm font-semibold ${update === "saved" ? "text-d-teal" : "text-d-danger"}`}>{update === "saved" ? t.pages.updSaved : t.pages.updError}</p>}
+          <SubmitButton className={`${btnLime} justify-self-start`}>{t.pages.updSave}</SubmitButton>
+        </form>
+      )}
 
       {page && (
         <Modal title={`${t.pages.modalEdit}: ${lang === "ar" ? page.title_ar : page.title_en}`} closeHref={PATH} closeLabel={t.catalog.close}>

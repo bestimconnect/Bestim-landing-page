@@ -40,3 +40,13 @@ export async function saveStoreLinks(f: FormData) {
   revalidatePath("/", "layout");
   redirect(`${LIST}?stores=saved`);
 }
+
+// "Please update" message in the app. Owner and admin only (the database checks again).
+export async function saveAppUpdate(f: FormData) {
+  const { supabase } = await requireAdmin();
+  const version = str(f, "min_version");
+  const { error } = str(f, "confirm") || version === "0.0.0"
+    ? await supabase.rpc("set_app_update", { min_version: version, required_after: str(f, "required_after") || null })
+    : { error: true };
+  redirect(`${LIST}?update=${error ? "error" : "saved"}`);
+}
