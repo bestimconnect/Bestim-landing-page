@@ -18,10 +18,10 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     <section className="px-3">
       <div className="dots relative overflow-hidden rounded-b-[2.5rem] border border-t-0 border-line px-4 pt-32 text-center">
         <div className="animate-rise">
-          <h1 className="mx-auto max-w-[13em] text-balance text-[2.4rem] leading-[1.15] font-bold md:text-[4.5rem] rtl:leading-[1.35]">
+          <h1 className="mx-auto max-w-[18em] text-balance text-[2.4rem] leading-[1.15] font-bold md:text-[4.5rem] rtl:leading-[1.35]">
             {t.title} <span className="block text-[#8a928e]">{t.accent}</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-[30em] text-lg leading-8 text-muted">{t.body}</p>
+          <p className="mx-auto mt-6 max-w-[62em] text-balance text-lg leading-8 text-muted">{t.body}</p>
           <StoreBadges className="mt-9 justify-center" />
         </div>
 
