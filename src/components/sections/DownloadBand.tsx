@@ -13,7 +13,6 @@ export function DownloadBand({ dict }: { dict: Dictionary }) {
         <Pattern kind="rings" className="text-ink/10" />
         <Part name="rim" className="pointer-events-none absolute -end-10 -bottom-10 -z-10 w-64 md:w-[24rem]" />
         <Part name="battery" className="pointer-events-none absolute end-[30%] top-[10%] -z-10 hidden w-28 animate-float md:block" />
-        <Part name="oilFilter" className="pointer-events-none absolute end-[44%] bottom-[8%] -z-10 hidden w-24 md:block" />
         <h2 className="max-w-[14em] text-balance text-[2.25rem] leading-[1.15] font-extrabold md:text-[4rem] rtl:leading-[1.3]">{t.title}</h2>
         <p className="mt-5 max-w-[26em] text-lg leading-8 md:text-2xl md:leading-10">{t.body}</p>
         <StoreBadges dict={dict} className="mt-10" />
