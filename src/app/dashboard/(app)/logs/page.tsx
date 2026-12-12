@@ -5,6 +5,10 @@ import { Pager, pageOf, sizeOf } from "@/dashboard/pager";
 import { PendingLink } from "@/dashboard/Pending";
 import { Chip, EmptyState, PageTitle, TabNav, Table, td, th } from "@/dashboard/ui";
 
+// Actions whose target is a user: the log links to their page.
+const USER_ACTIONS = ["view_user", "create_user", "create_admin", "edit_user", "change_email", "suspend_user", "unsuspend_user", "set_user_plan", "set_admin_role", "remove_admin"];
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 type Audit = { id: number; created_at: string; action: string; target: string | null; detail: { admin_email?: string; name?: string } | null };
 type Ai = { id: number; created_at: string; user_id: string | null; kind: "voice" | "scan"; ok: boolean; ms: number | null };
 
@@ -53,7 +57,7 @@ export default async function LogsPage({ searchParams }: PageProps<"/dashboard/l
                   <Chip tone="sky">{(t.logs as Record<string, string>)[r.action] ?? r.action}</Chip>
                 </td>
                 <td className={td} dir="ltr">
-                  {r.action === "view_user" && r.target ? (
+                  {USER_ACTIONS.includes(r.action) && r.target && UUID.test(r.target) ? (
                     <PendingLink spinner={false} href={`/dashboard/users/${r.target}`} className="font-medium text-d-teal underline-offset-4 hover:underline">{r.target.slice(0, 8)}</PendingLink>
                   ) : r.action.startsWith("catalog_") && r.target ? (
                     <span dir="auto">
@@ -61,7 +65,7 @@ export default async function LogsPage({ searchParams }: PageProps<"/dashboard/l
                       {r.detail?.name ? ` ${r.detail.name}` : ""} <span className="text-d-muted" dir="ltr">{r.target.split(":")[1]?.slice(0, 8)}</span>
                     </span>
                   ) : (
-                    r.target ?? "—"
+                    (r.target && UUID.test(r.target) ? r.target.slice(0, 8) : r.target?.startsWith("app_config") ? "—" : r.target) ?? "—"
                   )}
                 </td>
               </tr>

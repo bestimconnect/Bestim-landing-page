@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PageHead } from "@/components/PageHead";
 import { alternates, getDictionary, hasLocale } from "@/lib/i18n";
 import { getPage, parseBody } from "@/lib/pages";
 import { site } from "@/lib/site";
@@ -40,11 +41,9 @@ export default async function LegalPage({ params }: PageProps<"/[lang]/[slug]">)
   const dict = await getDictionary(lang);
   const blocks = parseBody(page.body);
   return (
-    <article className="mx-auto max-w-3xl px-4 pt-36 pb-16 md:pt-44">
-      <h1 className="text-4xl leading-[1.25] font-bold md:text-5xl">{page.title}</h1>
-      <p className="mt-3 text-sm text-muted">
-        {dict.footer.updated}: <span dir="ltr">{page.updated}</span>
-      </p>
+    <>
+      <PageHead title={page.title} body={<>{dict.footer.updated}: <span dir="ltr">{page.updated}</span></>} />
+      <article className="mx-auto max-w-3xl px-4">
       {blocks.map((b, i) =>
         b.type === "h" ? (
           <h2 key={i} className="mt-10 text-2xl font-semibold">{b.text}</h2>
@@ -66,6 +65,7 @@ export default async function LegalPage({ params }: PageProps<"/[lang]/[slug]">)
           </ul>
         ),
       )}
-    </article>
+      </article>
+    </>
   );
 }

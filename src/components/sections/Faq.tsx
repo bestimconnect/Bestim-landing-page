@@ -5,13 +5,13 @@ import type { Dictionary } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 // Native <details>: opens and closes without any JavaScript.
-export function Faq({ dict }: { dict: Dictionary }) {
+export function Faq({ dict, items }: { dict: Dictionary; items?: { q: string; a: string }[] }) {
   const t = dict.faq;
   return (
     <section id="faq" className="px-4 pt-20 md:pt-32">
       <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
         <Reveal>
-          <SectionHeading eyebrow={t.eyebrow} title={t.title} />
+          <SectionHeading title={t.title} />
           <p className="mt-5 leading-7 text-muted">
             {t.more}{" "}
             <a href={`mailto:${site.email}`} dir="ltr" className="inline-block font-semibold text-ink underline underline-offset-4">
@@ -20,7 +20,7 @@ export function Faq({ dict }: { dict: Dictionary }) {
           </p>
         </Reveal>
         <Reveal delay={0.1}>
-          {t.items.map((item) => (
+          {(items ?? t.items).map((item) => (
             <details key={item.q} className="group border-b border-line">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-bold [&::-webkit-details-marker]:hidden">
                 {item.q}

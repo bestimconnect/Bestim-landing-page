@@ -5,7 +5,7 @@
 @theme {
   --color-lime: #d3f53d;
   --color-ink: #171b19;
-  --color-paper: #ebebe8;
+  --color-paper: #f4f4f2;
   --color-card: #ffffff;
   --color-muted: #5f6863;
   --color-line: #e7e8e6;
@@ -28,6 +28,7 @@
   --font-sans: "Poppins", "Tajawal", system-ui, sans-serif;
 
   --shadow-card: 0 1px 2px rgb(34 46 41 / 0.04), 0 12px 32px -12px rgb(34 46 41 / 0.14);
+  --shadow-float: 0 2px 4px rgb(23 27 25 / 0.04), 0 28px 50px -20px rgb(23 27 25 / 0.25);
   --shadow-glow: 0 10px 28px -10px rgb(211 245 61 / 0.9);
 
   --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -35,6 +36,14 @@
     from {
       opacity: 0;
       transform: translateY(28px);
+    }
+  }
+
+  /* Floating cards and icon tiles (art/Ui.tsx). */
+  --animate-float: float 7s ease-in-out infinite;
+  @keyframes float {
+    50% {
+      transform: translateY(-16px);
     }
   }
 
@@ -49,19 +58,22 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
 }
-/* The whole site at 90% on tablets and computers (founder request). Every size
-   is in rem, so this one line scales text, spacing and phones together.
-   Phones keep 100% so text stays readable. */
+/* The dashboard runs at 90% on tablets and computers; the public site is at full size (founder, 2026-12-12). */
 @media (min-width: 768px) {
-  html {
+  html:has(body.dash) {
     font-size: 90%;
   }
 }
 body {
   background: var(--color-paper);
   color: var(--color-ink);
+}
+/* The dotted paper behind heroes and the footer. */
+.dots {
+  background-color: #fbfbfa;
+  background-image: radial-gradient(rgb(23 27 25 / 0.09) 1px, transparent 1.5px);
+  background-size: 14px 14px;
 }
 /* A clear focus ring on the public site (the dashboard has its own root layout). */
 .site :focus-visible {
@@ -74,6 +86,7 @@ body {
     scroll-behavior: auto;
   }
   .animate-rise,
+  .animate-float,
   .animate-progress {
     animation: none;
   }
@@ -97,12 +110,12 @@ body {
 }
 .dash {
   color-scheme: light; /* the admin portal is light only (founder, 2026-10-22) */
-  --d-paper: #f5f7f5;
+  --d-paper: #f4f4f2; /* same tokens as the public site (2026-12-12 design) */
   --d-card: #ffffff;
-  --d-ink: #222e29;
-  --d-muted: #5b6860;
-  --d-line: #dee5df;
-  --d-panel: #222e29;
+  --d-ink: #171b19;
+  --d-muted: #5f6863;
+  --d-line: #e7e8e6;
+  --d-panel: #171b19;
   --d-teal: #08736f;
   --d-danger: #ac2846;
   /* Tinted tiles (same pastels as the brand mint / sky / amber / blush). */

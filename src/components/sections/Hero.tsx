@@ -1,65 +1,52 @@
-import { Check } from "lucide-react";
-import { Phone } from "@/components/Phone";
+import Image from "next/image";
 import { StoreBadges } from "@/components/StoreBadges";
+import { screen, type ScreenName } from "@/screens";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { screen } from "@/screens";
 
-// Text on one side, three phones on a lime stage on the other, then the facts row.
-// Enters with CSS (animate-rise), so it shows before any JavaScript loads.
+// Dotted panel from the very top (the notch hangs into it), exactly one screen tall: three app screens with two
+// cards (what was said, what got written), then the message and the store badges under them.
+// The phones take whatever height the text leaves and are always cut at the bottom, fading into the panel.
+const fan: { name: ScreenName; className: string }[] = [
+  { name: "add", className: "mt-[5cqh] -me-2 w-[calc(var(--phone)*.9)] -rotate-6 rtl:rotate-6 md:me-4" },
+  { name: "voice", className: "relative z-10 w-(--phone)" },
+  { name: "home", className: "mt-[5cqh] -ms-2 w-[calc(var(--phone)*.9)] rotate-6 rtl:-rotate-6 md:ms-4" },
+];
+const card = "absolute z-20 rounded-2xl bg-card px-5 py-3 text-start text-sm shadow-float";
+
 export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = dict.hero;
   return (
-    <section className="px-4 pt-28 md:pt-32">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[1fr_1.05fr] md:gap-10">
-        <div className="animate-rise">
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-card py-1 ps-1 pe-4 text-sm text-muted">
-            <span className="rounded-full bg-lime px-3 py-0.5 text-xs font-bold text-ink">{dict.store.soon}</span>
-            {t.pill}
+    <section className="px-3">
+      <div className="dots relative flex h-svh min-h-[50rem] flex-col overflow-hidden rounded-b-[2.5rem] border border-t-0 border-line px-2 pt-22 text-center md:min-h-[36rem] md:px-4 md:pt-26">
+        <div className="relative mx-auto min-h-0 w-full max-w-5xl flex-1">
+          <div aria-hidden className="absolute inset-0 overflow-hidden [container-type:size] [mask-image:linear-gradient(to_bottom,black_75%,transparent)]">
+            <div className="flex items-start justify-center pt-4 [--phone:min(62cqh,11rem)] md:[--phone:min(62cqh,18rem)]">
+              {fan.map(({ name, className }) => (
+                <div key={name} className={`shrink-0 overflow-hidden rounded-[2.25rem] border-[7px] border-ink bg-card shadow-float ${className}`}>
+                  <Image src={screen(lang, name)} alt="" priority className="block h-auto w-full" sizes="(max-width: 768px) 190px, 260px" />
+                </div>
+              ))}
+            </div>
+          </div>
+          <p className={`${card} start-0 top-[12%] md:start-8 md:top-[28%]`}>
+            <span className="block text-muted">{t.saidLabel}</span>
+            <b className="block text-base">{t.said}</b>
           </p>
-          <h1 className="mt-5 text-balance text-[2.6rem] leading-[1.15] font-extrabold md:text-[4.25rem] rtl:leading-[1.3]">
-            {t.title} <mark className="bg-transparent text-ink shadow-[inset_0_-0.32em_0_var(--color-lime)]">{t.mark}</mark>
-            {t.end}
-          </h1>
-          <p className="mt-5 max-w-[24em] text-lg leading-8 text-muted md:text-xl md:leading-9">{t.body}</p>
-          <StoreBadges dict={dict} className="mt-10" />
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-            {t.meta.map((m) => (
-              <li key={m} className="flex items-center gap-1.5">
-                <Check className="size-4 text-ok" strokeWidth={3} aria-hidden />
-                {m}
-              </li>
-            ))}
-          </ul>
+          <p className={`${card} end-0 bottom-2 md:end-8 md:bottom-[18%]`}>
+            <span className="block text-muted">{t.wroteLabel}</span>
+            <b className="block text-base">{t.wrote}</b>
+            <span className="block text-ok">{t.next}</span>
+          </p>
         </div>
 
-        {/* The stage: home in front, voice and reminders tilted behind. start/end + rtl: mirror it in Arabic. */}
-        <div className="relative h-[29rem] animate-rise overflow-hidden rounded-[2rem] bg-lime [animation-delay:150ms] md:h-[40rem] md:rounded-[2.5rem]">
-          {/* Phone is position:relative itself, so each one sits in an absolute wrapper. */}
-          <div className="absolute start-[2%] -bottom-28 w-40 rotate-[-5deg] md:w-56 rtl:rotate-[5deg]">
-            <Phone src={screen(lang, "voice")} priority />
-          </div>
-          <div className="absolute end-[2%] -bottom-28 w-40 rotate-[5deg] md:w-56 rtl:rotate-[-5deg]">
-            <Phone src={screen(lang, "reminders")} priority />
-          </div>
-          <div className="absolute inset-x-0 -bottom-14 z-10 mx-auto w-56 md:-bottom-16 md:w-72">
-            <Phone src={screen(lang, "home")} alt={t.phoneAlt} priority />
-          </div>
+        <div className="shrink-0 animate-rise pt-[min(1.5rem,2svh)] pb-[min(3rem,5svh)]">
+          <h1 className="mx-auto max-w-[18em] text-balance text-[clamp(2rem,min(10vw,6svh),2.6rem)] leading-[1.15] font-bold md:text-[clamp(2.25rem,min(4.6vw,6.8svh),3.5rem)] rtl:leading-[1.35]">
+            {t.title} <span className="block text-[#8a928e]">{t.accent}</span>
+          </h1>
+          <p className="mx-auto mt-[min(1.25rem,2svh)] max-w-[62em] text-balance text-base leading-7 text-muted">{t.body}</p>
+          <StoreBadges className="mt-[min(1.75rem,3svh)] justify-center" />
         </div>
       </div>
-
-      <dl className="mx-auto mt-8 grid max-w-6xl grid-cols-2 overflow-hidden rounded-nav border border-line bg-card md:grid-cols-4">
-        {dict.facts.map((f, i) => (
-          <div
-            key={f.label}
-            className={`flex flex-col-reverse p-5 md:p-7 ${i % 2 ? "border-s border-line" : ""} ${i > 1 ? "border-t border-line md:border-t-0" : ""} ${i === 2 ? "md:border-s" : ""}`}
-          >
-            <dt className="mt-1.5 text-sm text-muted">{f.label}</dt>
-            <dd className="text-[2rem] leading-none font-light md:text-[2.5rem]">
-              <span dir="ltr" className="inline-block">{f.n}</span>
-            </dd>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 }

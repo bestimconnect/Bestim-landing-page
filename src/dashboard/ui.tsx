@@ -66,8 +66,8 @@ export const Table = ({ children, title, height, footer }: { children: ReactNode
     {footer}
   </>
 );
-export const th = "sticky top-0 z-20 whitespace-nowrap bg-d-paper px-5 py-3.5 text-start text-[13px] font-semibold text-d-muted";
-export const td = "whitespace-nowrap border-t border-d-line px-5 py-3.5";
+export const th = "sticky top-0 z-20 whitespace-nowrap bg-d-paper px-3.5 py-3.5 text-start text-[13px] font-semibold text-d-muted";
+export const td = "whitespace-nowrap border-t border-d-line px-3.5 py-3.5";
 
 // Switches Arabic <-> English without any JavaScript (a form + a server action).
 export function LangToggle({ lang, className = "" }: { lang: DashLang; className?: string }) {

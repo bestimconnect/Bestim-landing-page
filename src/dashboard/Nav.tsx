@@ -13,7 +13,7 @@ export function Nav({ items }: { items: NavItem[] }) {
       {items.map((item) => {
         if ("heading" in item) {
           return (
-            <li key={item.heading} className="px-4 pb-1 pt-3 text-xs font-semibold text-[#93a39a] max-md:hidden md:group-data-[collapsed=true]:mx-3 md:group-data-[collapsed=true]:mt-2 md:group-data-[collapsed=true]:border-t md:group-data-[collapsed=true]:border-white/10 md:group-data-[collapsed=true]:p-0">
+            <li key={item.heading} className="px-4 pb-1 pt-3 text-xs font-semibold text-d-muted max-md:hidden md:group-data-[collapsed=true]:mx-3 md:group-data-[collapsed=true]:mt-2 md:group-data-[collapsed=true]:border-t md:group-data-[collapsed=true]:border-d-line md:group-data-[collapsed=true]:p-0">
               <span className="md:group-data-[collapsed=true]:hidden">{item.heading}</span>
             </li>
           );
@@ -27,7 +27,7 @@ export function Nav({ items }: { items: NavItem[] }) {
               aria-current={active ? "page" : undefined}
               title={label}
               className={`flex items-center gap-3 whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] transition-colors md:py-3 md:group-data-[collapsed=true]:justify-center md:group-data-[collapsed=true]:px-0 ${
-                active ? "bg-lime font-bold text-ink" : "font-medium text-[#c9d3cd] hover:text-white"
+                active ? "bg-lime font-bold text-ink" : "font-medium text-d-muted hover:bg-d-paper hover:text-d-ink"
               }`}
             >
               <span className="max-md:hidden">{icon}</span>

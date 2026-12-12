@@ -1,5 +1,4 @@
 import { Info } from "lucide-react";
-import Image from "next/image";
 import { canEditPlans } from "@/dashboard/catalog";
 import { PendingLink, SubmitButton } from "@/dashboard/Pending";
 import { setUserPlan } from "@/dashboard/plan-actions";
@@ -64,35 +63,30 @@ export default async function UserPage({ params, searchParams }: PageProps<"/das
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[21rem_minmax(0,1fr)]">
-      <aside className="relative flex flex-col gap-5 overflow-hidden rounded-screen bg-d-panel p-7 text-[#f5f7f5]">
-        <Image
-          src="/brand/logo-mark-inverse.png"
-          alt=""
-          width={512}
-          height={401}
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-14 -end-16 h-auto w-72 opacity-8"
-        />
-        <PendingLink href="/dashboard/users" className="relative text-sm font-medium text-lime">
+      <aside className="relative flex flex-col gap-5 overflow-hidden rounded-screen border border-d-line bg-d-card p-7 shadow-card">
+        <PendingLink href="/dashboard/users" className="relative text-sm font-medium text-d-teal">
           ← {t.user.back}
         </PendingLink>
         <div className="relative flex flex-col items-center gap-2.5 text-center">
           <Avatar text={name} className="size-24 bg-lime text-[40px] text-ink" />
           <h1 className="text-2xl font-extrabold">{name}</h1>
-          <p dir="ltr" className="max-w-full truncate text-sm text-[#b9c4be]">{u.email}</p>
+          <p dir="ltr" className="max-w-full truncate text-sm text-d-muted">{u.email}</p>
+          {u.deletion_requested_at && (
+            <p className="rounded-full bg-d-blush px-3 py-1 text-xs font-semibold text-d-danger">{t.user.deletionRequested} {fmtDate(lang, u.deletion_requested_at)}</p>
+          )}
         </div>
         <div className="relative grid grid-cols-3 gap-2 text-center">
           {counters.map(([label, n]) => (
-            <div key={label} className="rounded-2xl bg-white/10 px-1 py-3.5">
+            <div key={label} className="rounded-2xl bg-d-paper px-1 py-3.5">
               <p className="text-[22px] font-bold">{fmtNum(n)}</p>
-              <p className="text-xs text-[#b9c4be]">{label}</p>
+              <p className="text-xs text-d-muted">{label}</p>
             </div>
           ))}
         </div>
         <dl className="relative text-sm">
           {facts.map(([label, value]) => (
-            <div key={label} className="flex justify-between gap-3 border-t border-white/10 py-3">
-              <dt className="text-[#b9c4be]">{label}</dt>
+            <div key={label} className="flex justify-between gap-3 border-t border-d-line py-3">
+              <dt className="text-d-muted">{label}</dt>
               <dd className="font-semibold">{value}</dd>
             </div>
           ))}
@@ -143,6 +137,7 @@ export default async function UserPage({ params, searchParams }: PageProps<"/das
                 <article key={i} className={`rounded-3xl p-6 ${tint(i)}`}>
                   <div className="flex items-center justify-between gap-3">
                     <b className="text-lg">{v.make} {v.model} {v.year ?? ""}</b>
+                    {v.locked && <span className="rounded-full bg-d-card px-3 py-1 text-xs font-semibold text-d-danger">{t.user.locked}</span>}
                     {v.primary && (
                       <span className="rounded-full bg-d-card px-3 py-1 text-xs font-semibold">{t.user.primary}</span>
                     )}

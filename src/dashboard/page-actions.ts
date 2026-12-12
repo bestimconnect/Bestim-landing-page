@@ -30,3 +30,23 @@ export async function savePage(f: FormData) {
   revalidatePath("/dashboard", "layout");
   redirect(LIST);
 }
+
+// Store links: the database function checks the role and the https:// rule, and logs the change.
+export async function saveStoreLinks(f: FormData) {
+  const { supabase, role } = await requireAdmin();
+  if (!canEdit(role)) fail(LIST, "forbidden");
+  const { error } = await supabase.rpc("set_store_links", { ios: str(f, "ios"), android: str(f, "android"), gallery: str(f, "gallery") });
+  if (error) redirect(`${LIST}?stores=error`);
+  revalidatePath("/", "layout");
+  redirect(`${LIST}?stores=saved`);
+}
+
+// "Please update" message in the app. Owner and admin only (the database checks again).
+export async function saveAppUpdate(f: FormData) {
+  const { supabase } = await requireAdmin();
+  const version = str(f, "min_version");
+  const { error } = str(f, "confirm") || version === "0.0.0"
+    ? await supabase.rpc("set_app_update", { min_version: version, required_after: str(f, "required_after") || null })
+    : { error: true };
+  redirect(`${LIST}?update=${error ? "error" : "saved"}`);
+}

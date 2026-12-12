@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Bento } from "@/components/sections/Bento";
-import { DownloadBand } from "@/components/sections/DownloadBand";
-import { Faq } from "@/components/sections/Faq";
-import { FeatureTabs } from "@/components/sections/FeatureTabs";
+import { Company } from "@/components/sections/Company";
 import { Hero } from "@/components/sections/Hero";
+import { Keep } from "@/components/sections/Keep";
 import { Plans } from "@/components/sections/Plans";
-import { Steps } from "@/components/sections/Steps";
+import { Solve } from "@/components/sections/Solve";
 import { alternates, getDictionary, hasLocale } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
@@ -21,12 +19,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <Hero lang={lang} dict={dict} />
-      <FeatureTabs lang={lang} dict={dict} />
-      <Bento lang={lang} dict={dict} />
-      <Steps dict={dict} />
+      <Solve dict={dict} />
+      <Keep dict={dict} />
+      <Company dict={dict} />
       <Plans lang={lang} dict={dict} />
-      <Faq dict={dict} />
-      <DownloadBand lang={lang} dict={dict} />
     </>
   );
 }

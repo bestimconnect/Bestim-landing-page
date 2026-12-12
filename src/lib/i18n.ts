@@ -8,7 +8,7 @@ const dictionaries = {
 export type Locale = keyof typeof dictionaries;
 export type Dictionary = Awaited<ReturnType<(typeof dictionaries)["ar"]>>;
 
-// Arabic first: it is the default language everywhere.
+// Text is written Arabic first; the website opens in English (founder, 2026-12-12).
 export const locales = Object.keys(dictionaries) as Locale[];
 export const hasLocale = (l: string): l is Locale => l in dictionaries;
 export const getDictionary = (l: Locale): Promise<Dictionary> => dictionaries[l]();
@@ -20,6 +20,6 @@ export const alternates = (lang: Locale, path = "") => ({
   languages: {
     ar: `${site.url}/ar${path}`,
     en: `${site.url}/en${path}`,
-    "x-default": `${site.url}/ar${path}`,
+    "x-default": `${site.url}/en${path}`,
   },
 });
