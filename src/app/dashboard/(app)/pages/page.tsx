@@ -35,7 +35,7 @@ export default async function PagesPage({ searchParams }: PageProps<"/dashboard/
     <>
       <PageTitle sub={t.pages.sub}>{t.pages.title}</PageTitle>
       <InfoBanner>{t.pages.info}</InfoBanner>
-      <Table footer={<Pager size={size} page={pg} total={count ?? pages.length} base={PATH} />}>
+      <Table height="max-h-[28rem]" footer={<Pager size={size} page={pg} total={count ?? pages.length} base={PATH} />}>
         <thead>
           <tr>
             <th className={th}>{t.pages.page}</th>

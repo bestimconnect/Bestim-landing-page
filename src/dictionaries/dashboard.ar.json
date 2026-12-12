@@ -246,7 +246,9 @@
     "tbl_service_types": "قطعة",
     "tbl_vehicle_types": "نوع سيارة",
     "store_links_update": "غيّر روابط المتاجر",
-    "app_update_change": "غيّر رسالة تحديث التطبيق"
+    "app_update_change": "غيّر رسالة تحديث التطبيق",
+    "tbl_plans": "الباقة",
+    "tbl_plan_features": "خاصية في الباقة"
   },
   "catalog": {
     "save": "حفظ",

@@ -246,7 +246,9 @@
     "tbl_service_types": "Part",
     "tbl_vehicle_types": "Car type",
     "store_links_update": "Changed the store links",
-    "app_update_change": "Changed the app update message"
+    "app_update_change": "Changed the app update message",
+    "tbl_plans": "Plan",
+    "tbl_plan_features": "Plan feature"
   },
   "catalog": {
     "save": "Save",

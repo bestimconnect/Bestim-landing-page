@@ -1,5 +1,4 @@
 import { Info } from "lucide-react";
-import Image from "next/image";
 import { canEditPlans } from "@/dashboard/catalog";
 import { PendingLink, SubmitButton } from "@/dashboard/Pending";
 import { setUserPlan } from "@/dashboard/plan-actions";
@@ -65,14 +64,6 @@ export default async function UserPage({ params, searchParams }: PageProps<"/das
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[21rem_minmax(0,1fr)]">
       <aside className="relative flex flex-col gap-5 overflow-hidden rounded-screen border border-d-line bg-d-card p-7 shadow-card">
-        <Image
-          src="/brand/logo-mark.png"
-          alt=""
-          width={512}
-          height={401}
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-14 -end-16 h-auto w-72 opacity-8"
-        />
         <PendingLink href="/dashboard/users" className="relative text-sm font-medium text-d-teal">
           ← {t.user.back}
         </PendingLink>
