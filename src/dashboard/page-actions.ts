@@ -31,12 +31,21 @@ export async function savePage(f: FormData) {
   redirect(LIST);
 }
 
+// A link as people paste it: spaces and invisible direction marks removed, https:// added or upgraded.
+const storeLink = (f: FormData, k: string) => {
+  const v = str(f, k).replace(/[\s\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, "");
+  return v && `https://${v.replace(/^https?:\/\//i, "")}`;
+};
+
 // Store links: the database function checks the role and the https:// rule, and logs the change.
 export async function saveStoreLinks(f: FormData) {
   const { supabase, role } = await requireAdmin();
   if (!canEdit(role)) fail(LIST, "forbidden");
-  const { error } = await supabase.rpc("set_store_links", { ios: str(f, "ios"), android: str(f, "android"), gallery: str(f, "gallery") });
-  if (error) redirect(`${LIST}?stores=error`);
+  const { error } = await supabase.rpc("set_store_links", { ios: storeLink(f, "ios"), android: storeLink(f, "android"), gallery: storeLink(f, "gallery") });
+  if (error) {
+    console.error("set_store_links", error.code, error.message);
+    redirect(`${LIST}?stores=error&why=${encodeURIComponent(error.code ?? "")}`);
+  }
   revalidatePath("/", "layout");
   redirect(`${LIST}?stores=saved`);
 }

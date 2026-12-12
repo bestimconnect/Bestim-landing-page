@@ -65,10 +65,10 @@ export default async function PagesPage({ searchParams }: PageProps<"/dashboard/
         <p className="text-xs leading-5 text-d-muted">{t.pages.storeHint}</p>
         {([["ios", "ios_url", t.pages.ios], ["android", "android_url", t.pages.android], ["gallery", "gallery_url", t.pages.gallery]] as const).map(([name, key, label]) => (
           <Field key={name} label={label}>
-            <input name={name} type="url" dir="ltr" maxLength={300} placeholder="https://" defaultValue={links[key] ?? ""} disabled={!edit} className={input} />
+            <input name={name} type="text" inputMode="url" dir="ltr" maxLength={300} placeholder="https://" defaultValue={links[key] ?? ""} disabled={!edit} className={input} />
           </Field>
         ))}
-        {stores && <p role="status" className={`text-sm font-semibold ${stores === "saved" ? "text-d-teal" : "text-d-danger"}`}>{stores === "saved" ? t.pages.storeSaved : t.pages.storeError}</p>}
+        {stores && <p role="status" className={`text-sm font-semibold ${stores === "saved" ? "text-d-teal" : "text-d-danger"}`}>{stores === "saved" ? t.pages.storeSaved : `${t.pages.storeError} ${one(sp.why)}`}</p>}
         {edit && <SubmitButton className={`${btnLime} justify-self-start`}>{t.pages.storeSave}</SubmitButton>}
       </form>
 
