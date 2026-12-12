@@ -59,11 +59,9 @@
 html {
   scroll-behavior: smooth;
 }
-/* The whole site at 90% on tablets and computers (founder request). Every size
-   is in rem, so this one line scales text, spacing and phones together.
-   Phones keep 100% so text stays readable. */
+/* The dashboard runs at 90% on tablets and computers; the public site is at full size (founder, 2026-12-12). */
 @media (min-width: 768px) {
-  html {
+  html:has(body.dash) {
     font-size: 90%;
   }
 }

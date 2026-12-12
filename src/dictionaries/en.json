@@ -37,7 +37,13 @@
     "title": "Your car’s upkeep,",
     "body": "Bestim is an Egyptian app that keeps your car’s service history in one place: log it by voice, get reminded what’s next, and prove it’s real to a buyer.",
     "more": "See how it works",
-    "accent": "all in one place"
+    "accent": "all in one place",
+    "badge": "An Egyptian app for car owners",
+    "points": [
+      "Arabic and English",
+      "Works offline",
+      "Your record stays yours"
+    ]
   },
   "plans": {
     "eyebrow": "Plans",

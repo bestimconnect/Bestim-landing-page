@@ -45,7 +45,7 @@ export function Reminders({ dict }: { dict: Dictionary }) {
 
 export function Expenses({ dict }: { dict: Dictionary }) {
   return (
-    <div className={`${card} w-60`}>
+    <div className={`${card} w-60 max-w-full`}>
       <p className="text-sm text-muted">{dict.ui.expenses}</p>
       <p dir="ltr" className="text-start text-3xl font-semibold rtl:text-end">{dict.ui.total}</p>
       <div className="mt-3 flex h-20 items-end gap-2">
@@ -60,7 +60,7 @@ export function Expenses({ dict }: { dict: Dictionary }) {
 export function Health({ dict }: { dict: Dictionary }) {
   const t = dict.ui;
   return (
-    <div className={`${card} flex w-72 justify-between gap-3`}>
+    <div className={`${card} flex w-72 max-w-full justify-between gap-2`}>
       {[[t.oil, 40, "var(--color-soon)"], [t.brakes, 85, "var(--color-ok)"], [t.battery, 65, "var(--color-ok)"]].map(([name, n, c]) => (
         <div key={name} className="flex flex-col items-center gap-2">
           <span className="grid size-16 place-items-center rounded-full" style={{ background: `conic-gradient(${c} ${n}%, var(--color-paper) 0)` }}>
@@ -75,7 +75,7 @@ export function Health({ dict }: { dict: Dictionary }) {
 
 export function Voice({ dict }: { dict: Dictionary }) {
   return (
-    <div className={`${card} flex w-64 flex-col items-center gap-3 text-center`}>
+    <div className={`${card} flex w-64 max-w-full flex-col items-center gap-3 text-center`}>
       <p className="rounded-full bg-paper px-4 py-1.5 text-sm font-semibold">{dict.ui.said}</p>
       <div aria-hidden className="flex h-10 items-center gap-1">
         {[30, 55, 90, 45, 100, 70, 35, 80, 50, 25].map((h, i) => (
@@ -90,7 +90,7 @@ export function Voice({ dict }: { dict: Dictionary }) {
 
 export function Share({ dict }: { dict: Dictionary }) {
   return (
-    <div className={`${card} flex w-64 items-center gap-4`}>
+    <div className={`${card} flex w-64 max-w-full items-center gap-4`}>
       <div aria-hidden className="grid size-20 shrink-0 grid-cols-4 gap-1">
         {[1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1].map((c, i) => <i key={i} className={`rounded-sm ${c ? "bg-ink" : "bg-paper"}`} />)}
       </div>

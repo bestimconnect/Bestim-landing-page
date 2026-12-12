@@ -14,9 +14,9 @@ export function Keep({ dict }: { dict: Dictionary }) {
         <Reveal><SectionHeading eyebrow={t.eyebrow} title={t.title} body={t.body} /></Reveal>
         <ul className="mt-12 grid gap-4 md:grid-cols-5">
           {t.items.map((x, i) => (
-            <li key={x.title} className={spans[i]}>
+            <li key={x.title} className={`min-w-0 ${spans[i]}`}>
               <Reveal delay={(i % 2) * 0.08} className="flex h-full flex-col items-center rounded-[2rem] border border-line bg-card px-6 pt-8 pb-8 text-center">
-                <div aria-hidden className="flex min-h-56 flex-1 items-center justify-center">{art[i]}</div>
+                <div aria-hidden className="flex min-h-56 w-full flex-1 items-center justify-center">{art[i]}</div>
                 <h3 className="mt-6 text-2xl font-bold">{x.title}</h3>
                 <p className="mt-2 leading-7 text-muted">{x.body}</p>
               </Reveal>
