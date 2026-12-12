@@ -4,6 +4,7 @@ Read `../CLAUDE.md` first (shared briefing), then `README.md` here (where things
 
 ## Conventions
 - Every string lives in `src/dictionaries/{ar,en}.json` (Arabic written first). `npm run check` must pass.
+- The website opens in English (`/` → `/en`, founder 2026-12-12). The app stays Arabic-first.
 - RTL-first: use logical classes (`ms-`, `pe-`, `start-`, `end-`, `text-start`), never `left`/`right`/`ml`/`pr`.
 - No letter-spacing (`tracking-*`) on text: it breaks Arabic joining.
 - No see-through text colours (`text-muted/55`): joined Arabic letters overlap and show dark blotches. Use a solid colour plus `opacity-55` on the element.
