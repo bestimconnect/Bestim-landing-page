@@ -25,7 +25,7 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             <div>
               <Image src="/brand/logo-word.png" alt="Bestim" width={900} height={194} className="h-7 w-auto" />
               <p className="mt-6 max-w-[11em] text-[2.25rem] leading-[1.25] font-bold md:text-[3rem] rtl:leading-[1.45]">{dict.foot.title}</p>
-              <StoreBadges dict={dict} className="mt-8" />
+              <StoreBadges className="mt-8" />
             </div>
             <div className="flex gap-12 md:gap-16">
               {columns.map((col) => (

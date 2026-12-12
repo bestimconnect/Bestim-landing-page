@@ -30,3 +30,13 @@ export async function savePage(f: FormData) {
   revalidatePath("/dashboard", "layout");
   redirect(LIST);
 }
+
+// Store links: the database function checks the role and the https:// rule, and logs the change.
+export async function saveStoreLinks(f: FormData) {
+  const { supabase, role } = await requireAdmin();
+  if (!canEdit(role)) fail(LIST, "forbidden");
+  const { error } = await supabase.rpc("set_store_links", { ios: str(f, "ios"), android: str(f, "android"), gallery: str(f, "gallery") });
+  if (error) redirect(`${LIST}?stores=error`);
+  revalidatePath("/", "layout");
+  redirect(`${LIST}?stores=saved`);
+}

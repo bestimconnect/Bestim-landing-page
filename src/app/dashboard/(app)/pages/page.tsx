@@ -2,11 +2,11 @@ import { Pager, pageOf, sizeOf } from "@/dashboard/pager";
 import { canEdit, link, one } from "@/dashboard/catalog";
 import { fmtDate, getDash } from "@/dashboard/i18n";
 import { Modal } from "@/dashboard/Modal";
-import { PendingLink } from "@/dashboard/Pending";
-import { savePage } from "@/dashboard/page-actions";
+import { savePage, saveStoreLinks } from "@/dashboard/page-actions";
+import { PendingLink, SubmitButton } from "@/dashboard/Pending";
 import { requireAdmin } from "@/dashboard/session";
 import type { SitePage } from "@/dashboard/types";
-import { btnSmall, CatalogForm, Chip, Field, InfoBanner, input, PageTitle, Table, td, th } from "@/dashboard/ui";
+import { btnLime, btnSmall, CatalogForm, Chip, Field, InfoBanner, input, PageTitle, Table, td, th } from "@/dashboard/ui";
 
 const PATH = "/dashboard/pages";
 const area = `${input} h-auto min-h-72 py-3 leading-7`;
@@ -25,6 +25,9 @@ export default async function PagesPage({ searchParams }: PageProps<"/dashboard/
   const slug = one(sp.modal) === "page-edit" && /^[a-z0-9-]{1,60}$/i.test(one(sp.id)) ? one(sp.id) : "";
   const { data: full } = slug ? await supabase.from("site_pages").select("*").eq("slug", slug).maybeSingle() : { data: null };
   const page = (full ?? undefined) as SitePage | undefined;
+  const { data: config } = await supabase.from("app_config").select("value").eq("key", "app_update").maybeSingle();
+  const links = (config?.value ?? {}) as Record<string, string | null>;
+  const stores = one(sp.stores);
 
   return (
     <>
@@ -54,6 +57,18 @@ export default async function PagesPage({ searchParams }: PageProps<"/dashboard/
           ))}
         </tbody>
       </Table>
+
+      <form action={saveStoreLinks} className="mt-6 grid gap-3 rounded-3xl border border-d-line bg-d-card p-5">
+        <h2 className="text-lg font-bold">{t.pages.storeTitle}</h2>
+        <p className="text-xs leading-5 text-d-muted">{t.pages.storeHint}</p>
+        {([["ios", "ios_url", t.pages.ios], ["android", "android_url", t.pages.android], ["gallery", "gallery_url", t.pages.gallery]] as const).map(([name, key, label]) => (
+          <Field key={name} label={label}>
+            <input name={name} type="url" dir="ltr" maxLength={300} placeholder="https://" defaultValue={links[key] ?? ""} disabled={!edit} className={input} />
+          </Field>
+        ))}
+        {stores && <p role="status" className={`text-sm font-semibold ${stores === "saved" ? "text-d-teal" : "text-d-danger"}`}>{stores === "saved" ? t.pages.storeSaved : t.pages.storeError}</p>}
+        {edit && <SubmitButton className={`${btnLime} justify-self-start`}>{t.pages.storeSave}</SubmitButton>}
+      </form>
 
       {page && (
         <Modal title={`${t.pages.modalEdit}: ${lang === "ar" ? page.title_ar : page.title_en}`} closeHref={PATH} closeLabel={t.catalog.close}>

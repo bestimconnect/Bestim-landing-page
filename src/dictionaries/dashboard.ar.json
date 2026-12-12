@@ -425,7 +425,15 @@
     "hidden": "مخفية",
     "updated": "آخر تحديث",
     "open": "افتح على الموقع",
-    "page": "الصفحة"
+    "page": "الصفحة",
+    "storeTitle": "روابط المتاجر",
+    "storeHint": "تظهر على أزرار التحميل في الموقع، ورابطا App Store وGoogle Play يستخدمهم التطبيق في رسالة التحديث. اترك الخانة فاضية لو التطبيق لسه مش على المتجر.",
+    "ios": "رابط App Store",
+    "android": "رابط Google Play",
+    "gallery": "رابط AppGallery",
+    "storeSave": "حفظ الروابط",
+    "storeSaved": "اتحفظت الروابط.",
+    "storeError": "ما اتحفظتش. اتأكد إن كل رابط بيبدأ بـ https://"
   },
   "team": {
     "nav": {

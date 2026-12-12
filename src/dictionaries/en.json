@@ -13,10 +13,7 @@
     "menu": "Menu"
   },
   "store": {
-    "soon": "Coming soon",
-    "appStoreTop": "Download on the",
-    "playTop": "Get it on",
-    "galleryTop": "Explore it on"
+    "soon": "Coming soon"
   },
   "receive": {
     "metaTitle": "Receive a vehicle history",
