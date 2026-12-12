@@ -332,5 +332,8 @@
         "body": "You choose what shows."
       }
     ]
+  },
+  "card": {
+    "save": "Save contact"
   }
 }
