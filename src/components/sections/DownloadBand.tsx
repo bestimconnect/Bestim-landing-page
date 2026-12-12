@@ -1,26 +1,26 @@
 import { Reveal } from "@/components/Motion";
-import { Phone } from "@/components/Phone";
 import { StoreBadges } from "@/components/StoreBadges";
-import type { Dictionary, Locale } from "@/lib/i18n";
-import { screen } from "@/screens";
+import type { Dictionary } from "@/lib/i18n";
 
-// The closing call to action on a lime panel: where every "Get the app" button lands.
-export function DownloadBand({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+// The closing call to action on a lime gradient: where every "Get the app" button lands.
+export function DownloadBand({ dict }: { dict: Dictionary }) {
   const t = dict.cta;
   return (
-    <section id="download" className="scroll-mt-28 px-4 pt-20 md:pt-32">
-      <div className="mx-auto grid max-w-6xl overflow-hidden rounded-[2rem] bg-lime md:min-h-[28rem] md:grid-cols-[1.1fr_0.9fr] md:rounded-[2.75rem]">
-        <Reveal className="self-center px-6 pt-10 md:px-14 md:py-16">
-          <h2 className="text-balance text-[2rem] leading-[1.2] font-extrabold md:text-[3.25rem] rtl:leading-[1.35]">{t.title}</h2>
-          <p className="mt-4 text-lg leading-8 md:text-xl">{t.body}</p>
+    <section id="download" className="scroll-mt-28 px-4 pt-24 md:pt-36">
+      <Reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] p-8 [background:linear-gradient(135deg,#e4ff6b,#d3f53d_45%,#b5dc2c)] md:rounded-[2.5rem] md:p-16">
+        <svg aria-hidden viewBox="0 0 520 520" className="absolute -end-28 -bottom-56 size-[32rem]" fill="none" stroke="#171b19" strokeOpacity="0.14" strokeWidth="2">
+          <circle cx="260" cy="260" r="250" />
+          <circle cx="260" cy="260" r="190" />
+          <circle cx="260" cy="260" r="130" />
+          <circle cx="260" cy="260" r="70" />
+        </svg>
+        <div className="relative">
+          <h2 className="max-w-[12em] text-balance text-[2.25rem] leading-[1.2] font-extrabold md:text-[3.5rem] rtl:leading-[1.35]">{t.title}</h2>
+          <p className="mt-4 max-w-[26em] text-lg leading-8 md:text-2xl md:leading-10">{t.body}</p>
           <StoreBadges dict={dict} className="mt-10" />
-        </Reveal>
-        <div className="relative h-80 md:h-auto">
-          <div className="absolute inset-x-0 -bottom-24 mx-auto w-52 md:w-64">
-            <Phone src={screen(lang, "home")} alt={t.alt} />
-          </div>
+          <p className="mt-4 text-sm">{t.note}</p>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

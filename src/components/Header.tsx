@@ -5,10 +5,10 @@ import { LangSwitch } from "./LangSwitch";
 
 export function Header({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const links = [
-    ["features", dict.nav.features],
-    ["how", dict.nav.how],
-    ["plans", dict.nav.plans],
-    ["faq", dict.nav.faq],
+    ["", dict.nav.homeLink],
+    ["/solutions", dict.nav.solutions],
+    ["/app", dict.nav.app],
+    ["/pricing", dict.nav.plans],
   ];
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
@@ -16,11 +16,10 @@ export function Header({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         <Link href={`/${lang}`} aria-label={dict.nav.home} className="shrink-0">
           <Image src="/brand/logo-word.png" alt="Bestim" width={900} height={194} priority className="h-6 w-auto" />
         </Link>
-        {/* ponytail: section links are hidden on phones (no hamburger); the page is one scroll. Add a menu if pages grow. */}
-        <ul className="hidden items-center gap-1 text-[15px] text-muted md:flex">
+              <ul className="hidden items-center gap-1 text-[15px] text-muted md:flex">
           {links.map(([id, label]) => (
             <li key={id}>
-              <Link href={`/${lang}#${id}`} className="rounded-full px-3.5 py-2 transition-colors hover:bg-paper hover:text-ink">
+              <Link href={`/${lang}${id}`} className="rounded-full px-3.5 py-2 transition-colors hover:bg-paper hover:text-ink">
                 {label}
               </Link>
             </li>

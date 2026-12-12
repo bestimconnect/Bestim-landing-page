@@ -38,6 +38,14 @@
     }
   }
 
+  /* Floating 3D car parts (art/Part.tsx). */
+  --animate-float: float 7s ease-in-out infinite;
+  @keyframes float {
+    50% {
+      transform: translateY(-16px);
+    }
+  }
+
   /* The timer line on the active feature tab (FeatureTabs.tsx). */
   --animate-progress: progress 6s linear both;
   @keyframes progress {
@@ -74,6 +82,7 @@ body {
     scroll-behavior: auto;
   }
   .animate-rise,
+  .animate-float,
   .animate-progress {
     animation: none;
   }
