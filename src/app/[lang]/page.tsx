@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { About } from "@/components/sections/About";
-import { Blocks } from "@/components/sections/Blocks";
-import { Contact } from "@/components/sections/Contact";
-import { DownloadBand } from "@/components/sections/DownloadBand";
+import { Company } from "@/components/sections/Company";
 import { Hero } from "@/components/sections/Hero";
-import { Numbers } from "@/components/sections/Numbers";
-import { ProblemList } from "@/components/sections/ProblemList";
-import { Serve } from "@/components/sections/Serve";
-import { Steps } from "@/components/sections/Steps";
-import { Values } from "@/components/sections/Values";
+import { Keep } from "@/components/sections/Keep";
+import { Plans } from "@/components/sections/Plans";
+import { Solve } from "@/components/sections/Solve";
 import { alternates, getDictionary, hasLocale } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
@@ -24,15 +19,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <Hero lang={lang} dict={dict} />
-      <Blocks dict={dict} />
-      <About dict={dict} />
-      <ProblemList lang={lang} dict={dict} />
-      <Serve dict={dict} />
-      <Values dict={dict} />
-      <Numbers dict={dict} />
-      <Steps lang={lang} dict={dict} />
-      <Contact dict={dict} />
-      <DownloadBand dict={dict} />
+      <Solve lang={lang} dict={dict} />
+      <Keep dict={dict} />
+      <Company dict={dict} />
+      <Plans lang={lang} dict={dict} />
     </>
   );
 }

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHead } from "@/components/PageHead";
-import { DownloadBand } from "@/components/sections/DownloadBand";
-import { Serve } from "@/components/sections/Serve";
+import { Company } from "@/components/sections/Company";
 import { SolutionsBento } from "@/components/sections/SolutionsBento";
 import { alternates, getDictionary, hasLocale } from "@/lib/i18n";
 
@@ -21,8 +20,7 @@ export default async function Solutions({ params }: PageProps<"/[lang]/solutions
     <>
       <PageHead {...dict.pages.solutions} />
       <SolutionsBento dict={dict} />
-      <Serve dict={dict} />
-      <DownloadBand dict={dict} />
+      <Company dict={dict} />
     </>
   );
 }

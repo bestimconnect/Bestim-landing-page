@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHead } from "@/components/PageHead";
-import { DownloadBand } from "@/components/sections/DownloadBand";
 import { Faq } from "@/components/sections/Faq";
 import { FeatureList } from "@/components/sections/FeatureList";
 import { Shots } from "@/components/sections/Shots";
+import { Keep } from "@/components/sections/Keep";
 import { alternates, getDictionary, hasLocale } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/app">): Promise<Metadata> {
@@ -22,9 +22,9 @@ export default async function AppPage({ params }: PageProps<"/[lang]/app">) {
     <>
       <PageHead {...dict.pages.app} />
       <Shots lang={lang} dict={dict} />
+      <Keep dict={dict} />
       <FeatureList dict={dict} />
       <Faq dict={dict} />
-      <DownloadBand dict={dict} />
     </>
   );
 }

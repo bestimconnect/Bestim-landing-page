@@ -33,31 +33,10 @@
     "invalid": "This link is incomplete. Ask the sender to share it with you again."
   },
   "hero": {
-    "title": "Bestim: the",
-    "mark": "trusted",
-    "end": " record of your car.",
+    "title": "Your car’s upkeep,",
     "body": "Bestim is an Egyptian app that keeps your car’s service history in one place: log it by voice, get reminded what’s next, and prove it’s real to a buyer.",
-    "phoneAlt": "Bestim home screen: the car, the next service, odometer and oil life",
-    "more": "See how it works"
-  },
-  "how": {
-    "eyebrow": "How it works",
-    "title": "Three steps and you’re done.",
-    "steps": [
-      {
-        "title": "Say it or search",
-        "body": "By voice or by typing. “I changed the oil” is enough."
-      },
-      {
-        "title": "Review and save",
-        "body": "Job, odometer and cost are filled in. Edit if you like and tap save."
-      },
-      {
-        "title": "Bestim reminds you",
-        "body": "We track each part’s health and tell you before it’s due."
-      }
-    ],
-    "more": "See inside the app"
+    "more": "See how it works",
+    "accent": "all in one place"
   },
   "plans": {
     "eyebrow": "Plans",
@@ -133,12 +112,6 @@
       }
     ]
   },
-  "cta": {
-    "title": "Start your car’s log today.",
-    "body": "Download Bestim and log your first service by voice.",
-    "alt": "Bestim home screen",
-    "note": "Coming soon on the App Store, Google Play and AppGallery"
-  },
   "footer": {
     "tagline": "Your car's history, trusted and effortless.",
     "product": "The app",
@@ -176,8 +149,6 @@
     ]
   },
   "story": {
-    "eyebrow": "Problems we fix",
-    "title": "Six problems every car owner knows.",
     "solution": "The fix",
     "items": [
       {
@@ -204,47 +175,6 @@
         "problem": "No internet at the workshop, and logging has to wait.",
         "solution": "Logging and search work offline, and the record uploads by itself when the internet is back."
       }
-    ],
-    "all": "See all solutions"
-  },
-  "what": {
-    "eyebrow": "What we do",
-    "title": "Four things, done right.",
-    "items": [
-      {
-        "title": "Log",
-        "body": "Say what you did and Bestim records it with the date and odometer."
-      },
-      {
-        "title": "Remind",
-        "body": "We track each part’s health and warn you before it’s due."
-      },
-      {
-        "title": "Count",
-        "body": "Yearly and monthly costs by category, on one screen."
-      },
-      {
-        "title": "Share",
-        "body": "A trusted record you hand to the buyer by QR code or link."
-      }
-    ]
-  },
-  "values": {
-    "eyebrow": "Our values",
-    "title": "What we stand by.",
-    "items": [
-      {
-        "title": "Arabic first",
-        "body": "Every word in the app is written Arabic first, and English too."
-      },
-      {
-        "title": "Your record is yours",
-        "body": "Nobody sees your records but you, unless you share them."
-      },
-      {
-        "title": "Simple",
-        "body": "Log in seconds, with no paper and no complexity."
-      }
     ]
   },
   "serve": {
@@ -268,11 +198,6 @@
         "body": "Every vehicle on one dashboard, with no device installed in the vehicle."
       }
     ]
-  },
-  "contact": {
-    "eyebrow": "Contact us",
-    "address": "Address",
-    "email": "Email"
   },
   "pages": {
     "solutions": {
@@ -367,5 +292,58 @@
       "Date",
       "Restore"
     ]
+  },
+  "ui": {
+    "note": "Changed the oil at 125,000 and paid EGP 1,200.",
+    "reminders": "Reminders",
+    "oil": "Oil change",
+    "left": "800 km left",
+    "tyres": "Tyres",
+    "month": "In 3 months",
+    "expenses": "This year",
+    "total": "14,144",
+    "health": "Part health",
+    "brakes": "Brakes",
+    "battery": "Battery",
+    "voice": "Listening…",
+    "said": "“I changed the oil”",
+    "share": "Trusted record",
+    "shareSub": "Scan to see the history"
+  },
+  "solve": {
+    "eyebrow": "Solutions",
+    "title": "A car owner’s biggest headaches, solved",
+    "items": [
+      "Remembers everything: each service with its date, odometer and receipt.",
+      "Reminds you before it’s due, by kilometres or days.",
+      "Buyers believe you: a trusted record with a QR code."
+    ]
+  },
+  "keep": {
+    "eyebrow": "Features",
+    "title": "Everything in one place",
+    "body": "No paper, and no relying on memory.",
+    "more": "and a lot more",
+    "items": [
+      {
+        "title": "Log by voice",
+        "body": "Say what you did, then just review."
+      },
+      {
+        "title": "Every part’s health",
+        "body": "A score for each part before it fails."
+      },
+      {
+        "title": "Clear expenses",
+        "body": "The year’s total and every month."
+      },
+      {
+        "title": "Share when you sell",
+        "body": "You choose what shows."
+      }
+    ]
+  },
+  "foot": {
+    "title": "Your record, ready before you need it"
   }
 }

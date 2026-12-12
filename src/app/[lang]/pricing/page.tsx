@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHead } from "@/components/PageHead";
-import { DownloadBand } from "@/components/sections/DownloadBand";
 import { Faq } from "@/components/sections/Faq";
 import { Plans } from "@/components/sections/Plans";
 import { RefundNote } from "@/components/sections/PricingExtras";
@@ -24,7 +23,6 @@ export default async function Pricing({ params }: PageProps<"/[lang]/pricing">) 
       <Plans lang={lang} dict={dict} bare />
       <RefundNote lang={lang} dict={dict} />
       <Faq dict={dict} items={dict.pricingFaq.items} />
-      <DownloadBand dict={dict} />
     </>
   );
 }
