@@ -1,16 +1,18 @@
-import { Art } from "@/components/art/Art";
 import { Pattern } from "@/components/art/Pattern";
+import { Cube, Ring, Sphere } from "@/components/art/Shapes";
 import { StoreBadges } from "@/components/StoreBadges";
 import type { Dictionary } from "@/lib/i18n";
 
-// One sentence about the company, store badges, one hero illustration (art/hero).
+// One sentence about the company, store badges, and a cluster of CSS 3D shapes on a gradient field.
 // Enters with CSS (animate-rise), so it shows before any JavaScript loads.
 export function Hero({ dict }: { dict: Dictionary }) {
   const t = dict.hero;
   return (
     <section className="relative isolate overflow-hidden px-4 pt-32 md:pt-40">
+      {/* Gradient field: soft lime and green glows, then the grid fades out below. */}
+      <div aria-hidden className="absolute inset-0 -z-20 [background:radial-gradient(60rem_40rem_at_85%_20%,rgb(211_245_61/0.45),transparent_60%),radial-gradient(40rem_30rem_at_10%_80%,rgb(76_154_74/0.22),transparent_60%)] rtl:[background:radial-gradient(60rem_40rem_at_15%_20%,rgb(211_245_61/0.45),transparent_60%),radial-gradient(40rem_30rem_at_90%_80%,rgb(76_154_74/0.22),transparent_60%)]" />
       <Pattern kind="grid" className="text-ink/[0.06] [mask-image:linear-gradient(to_bottom,black_50%,transparent)]" />
-      <div className="mx-auto grid max-w-6xl items-end gap-10 md:grid-cols-[1.2fr_0.8fr]">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1.2fr_0.8fr]">
         <div className="animate-rise pb-4 md:pb-20">
           <h1 className="text-balance text-[2.75rem] leading-[1.15] font-extrabold md:text-[5rem] rtl:leading-[1.3]">
             {t.title} <mark className="bg-transparent text-ink shadow-[inset_0_-0.32em_0_var(--color-lime)]">{t.mark}</mark>
@@ -19,7 +21,13 @@ export function Hero({ dict }: { dict: Dictionary }) {
           <p className="mt-6 max-w-[28em] text-lg leading-8 text-muted md:text-2xl md:leading-10">{t.body}</p>
           <StoreBadges dict={dict} className="mt-10" />
         </div>
-        <Art name="hero" className="aspect-[4/3] w-full animate-rise [animation-delay:150ms] md:mb-20" />
+        <div aria-hidden className="relative mx-auto h-72 w-full max-w-sm animate-rise [animation-delay:150ms] md:mb-20 md:h-[30rem]">
+          <Ring className="absolute inset-x-0 top-[26%] mx-auto w-[92%]" />
+          <Sphere className="absolute inset-x-0 top-[18%] mx-auto w-[58%] animate-float" />
+          <Cube size="6rem" className="absolute start-[2%] top-[4%] animate-float [animation-delay:-3s]" />
+          <Sphere className="absolute end-[6%] bottom-[8%] w-[16%] animate-float [animation-delay:-5s]" />
+          <Cube size="3.5rem" className="absolute start-[16%] bottom-[6%]" />
+        </div>
       </div>
     </section>
   );
