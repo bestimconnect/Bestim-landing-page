@@ -1,8 +1,10 @@
+import { Part } from "@/components/art/Part";
 import { Reveal } from "@/components/Motion";
 import { Eyebrow } from "@/components/SectionHeading";
 import type { Dictionary } from "@/lib/i18n";
 
-// Six problems as a plain two-column numbered list: problem, then the fix. Hairlines, no cards, no art.
+// Six problems as a plain two-column numbered list: problem, then the fix, each with its 3D part.
+const parts = ["oil", "inspection", "engine", "insurance", "fuel", "wrench"];
 export function Problems({ dict }: { dict: Dictionary }) {
   const t = dict.story;
   return (
@@ -16,8 +18,9 @@ export function Problems({ dict }: { dict: Dictionary }) {
           {t.items.map((item, i) => (
             <li key={item.problem} className="border-b border-line py-8">
               <Reveal delay={(i % 2) * 0.08} className="flex gap-5">
-                <span dir="ltr" className="w-8 shrink-0 pt-1 text-lg font-light text-muted">{String(i + 1).padStart(2, "0")}</span>
+                <Part name={parts[i]} className="w-20 shrink-0 self-start md:w-24" />
                 <div>
+                  <p dir="ltr" className="text-start text-sm font-light text-muted">{String(i + 1).padStart(2, "0")}</p>
                   <h3 className="text-balance text-2xl leading-snug font-extrabold rtl:leading-[1.5]">{item.problem}</h3>
                   <p className="mt-3 text-lg leading-8 text-muted">
                     <span className="font-bold text-ok">{t.solution}: </span>

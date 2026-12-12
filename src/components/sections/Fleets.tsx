@@ -1,6 +1,6 @@
 import { ArrowUpLeft, ArrowUpRight, Check } from "lucide-react";
 import { Pattern } from "@/components/art/Pattern";
-import { Cube, Sphere } from "@/components/art/Shapes";
+import { Part } from "@/components/art/Part";
 import { Reveal } from "@/components/Motion";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
@@ -13,8 +13,8 @@ export function Fleets({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     <section id="business" className="scroll-mt-28 px-4 pt-20 md:pt-32">
       <Reveal className="relative isolate mx-auto grid max-w-6xl overflow-hidden gap-10 rounded-[2rem] [background:linear-gradient(135deg,#2c4a38,#222e29_45%,#171b19)] p-8 text-paper md:grid-cols-[1.2fr_1fr] md:gap-16 md:rounded-[2.75rem] md:p-16">
         <Pattern kind="rings" className="text-paper/10" />
-        <Sphere className="pointer-events-none absolute -end-10 -top-10 -z-10 w-40 opacity-90 md:w-56" />
-        <Cube size="4rem" className="pointer-events-none absolute start-[46%] bottom-6 -z-10 hidden md:block" />
+        <Part name="gearbox" className="pointer-events-none absolute -end-6 -top-6 -z-10 w-40 opacity-90 md:w-56" />
+        <Part name="alternator" className="pointer-events-none absolute start-[44%] bottom-4 -z-10 hidden w-28 md:block" />
         <div>
           <p className="text-sm font-bold text-lime">{c.eyebrow}</p>
           <h2 className="mt-3 text-balance text-[2rem] leading-[1.2] font-extrabold md:text-[3rem] rtl:leading-[1.35]">{c.title}</h2>

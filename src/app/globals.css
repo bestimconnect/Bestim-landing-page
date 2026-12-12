@@ -38,20 +38,11 @@
     }
   }
 
-  /* Hero 3D shapes (art/Shapes.tsx). */
+  /* Floating 3D car parts (art/Part.tsx). */
   --animate-float: float 7s ease-in-out infinite;
   @keyframes float {
     50% {
       transform: translateY(-16px);
-    }
-  }
-  --animate-spin3d: spin3d 22s linear infinite;
-  @keyframes spin3d {
-    from {
-      transform: rotateX(-24deg) rotateY(0deg);
-    }
-    to {
-      transform: rotateX(-24deg) rotateY(360deg);
     }
   }
 
@@ -92,7 +83,6 @@ body {
   }
   .animate-rise,
   .animate-float,
-  .animate-spin3d,
   .animate-progress {
     animation: none;
   }
