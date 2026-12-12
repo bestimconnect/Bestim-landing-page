@@ -1,4 +1,5 @@
 import { ArrowUpLeft, ArrowUpRight, Check } from "lucide-react";
+import { Art } from "@/components/art/Art";
 import { Reveal } from "@/components/Motion";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
@@ -32,6 +33,7 @@ export function Fleets({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             </li>
           ))}
         </ul>
+        <Art name="fleets" className="aspect-[16/5] w-full border-paper/30 text-paper md:col-span-2" />
       </Reveal>
     </section>
   );

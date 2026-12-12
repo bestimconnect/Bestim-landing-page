@@ -198,7 +198,20 @@
       {
         "problem": "I don’t know what the car really costs me.",
         "solution": "Yearly total, a bar for every month and a category for every expense, in one place."
+      },
+      {
+        "problem": "No internet at the workshop, and logging has to wait.",
+        "solution": "Logging and search work offline, and the record uploads by itself when the internet is back."
       }
+    ]
+  },
+  "trust": {
+    "title": "Your record is yours.",
+    "items": [
+      "Private: only you see it unless you share it",
+      "Arabic first, English too",
+      "Works offline",
+      "Anything deleted comes back within 30 days"
     ]
   }
 }

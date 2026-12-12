@@ -1,11 +1,10 @@
-import { Phone } from "@/components/Phone";
+import { Art } from "@/components/art/Art";
 import { StoreBadges } from "@/components/StoreBadges";
-import type { Dictionary, Locale } from "@/lib/i18n";
-import { screen } from "@/screens";
+import type { Dictionary } from "@/lib/i18n";
 
-// One sentence about the company, store badges, one real app screen cropped off the bottom.
+// One sentence about the company, store badges, one hero illustration (art/hero).
 // Enters with CSS (animate-rise), so it shows before any JavaScript loads.
-export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+export function Hero({ dict }: { dict: Dictionary }) {
   const t = dict.hero;
   return (
     <section className="overflow-hidden px-4 pt-32 md:pt-40">
@@ -18,9 +17,7 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           <p className="mt-6 max-w-[28em] text-lg leading-8 text-muted md:text-2xl md:leading-10">{t.body}</p>
           <StoreBadges dict={dict} className="mt-10" />
         </div>
-        <div className="mx-auto h-[26rem] w-64 animate-rise overflow-hidden [mask-image:linear-gradient(to_bottom,black_70%,transparent)][animation-delay:150ms] md:h-[40rem] md:w-80">
-          <Phone src={screen(lang, "home")} alt={t.phoneAlt} priority />
-        </div>
+        <Art name="hero" className="aspect-[4/3] w-full animate-rise [animation-delay:150ms] md:mb-20" />
       </div>
     </section>
   );

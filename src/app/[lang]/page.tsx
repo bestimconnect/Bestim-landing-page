@@ -7,6 +7,7 @@ import { Fleets } from "@/components/sections/Fleets";
 import { Hero } from "@/components/sections/Hero";
 import { Plans } from "@/components/sections/Plans";
 import { Problems } from "@/components/sections/Problems";
+import { Trust } from "@/components/sections/Trust";
 import { Steps } from "@/components/sections/Steps";
 import { alternates, getDictionary, hasLocale } from "@/lib/i18n";
 
@@ -21,10 +22,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const dict = await getDictionary(lang);
   return (
     <>
-      <Hero lang={lang} dict={dict} />
+      <Hero dict={dict} />
       <Company dict={dict} />
       <Problems dict={dict} />
       <Steps dict={dict} />
+      <Trust dict={dict} />
       <Fleets lang={lang} dict={dict} />
       <Plans lang={lang} dict={dict} />
       <Faq dict={dict} />
