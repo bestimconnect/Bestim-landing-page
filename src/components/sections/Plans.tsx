@@ -6,9 +6,8 @@ import { PlansCards, type PlanCard } from "./PlansCards";
 
 // Plan cards (decisions Q121). Names, prices, the badge and every line come from the plans table, so the dashboard controls them.
 // A paid plan without a price says "Coming soon" (the store-badge wording); price 0 = free.
-export async function Plans({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+export async function Plans({ lang, dict, bare }: { lang: Locale; dict: Dictionary; bare?: boolean }) {
   const plans = await getPlans();
-  if (!plans.length) return null;
   const t = dict.plans;
   const ar = lang === "ar";
   const name = (i: number) => (ar ? plans[i].name_ar : plans[i].name_en);
@@ -24,11 +23,19 @@ export async function Plans({ lang, dict }: { lang: Locale; dict: Dictionary }) 
   const l = { free: t.free, perMonth: t.perMonth, perYear: t.perYear, popular: t.popular, monthly: t.monthly, yearly: t.yearly, save: t.save, soon: dict.store.soon, cta: dict.nav.download };
 
   return (
-    <section id="plans" className="scroll-mt-24 px-4 py-20 md:py-28">
+    <section id="plans" className={`px-4 ${bare ? "" : "pt-20 md:pt-32"}`}>
       <div className="mx-auto max-w-6xl">
-        <Reveal><SectionHeading {...t} /></Reveal>
-        <PlansCards cards={cards} href={`/${lang}#download`} l={l} />
-        <p className="mt-8 text-center text-sm text-muted">{t.note}</p>
+        {/* No plans (table empty or unreachable): the section shows nothing. */}
+        {plans.length > 0 && (
+          <>
+            {!bare && (
+              <Reveal>
+                <SectionHeading title={t.title} body={t.body} />
+              </Reveal>
+            )}
+            <PlansCards cards={cards} href={`/${lang}#download`} l={l} />
+          </>
+        )}
       </div>
     </section>
   );

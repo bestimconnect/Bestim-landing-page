@@ -17,7 +17,8 @@
     "plans": "Plans",
     "pages": "Pages",
     "ai": "AI costs",
-    "notifications": "Notifications"
+    "notifications": "Notifications",
+    "card": "Business card"
   },
   "login": {
     "title": "Welcome to the Bestim dashboard",
@@ -187,7 +188,9 @@
       "admin": "From the dashboard",
       "store": "From the store",
       "paymob": "Online payment"
-    }
+    },
+    "locked": "Locked",
+    "deletionRequested": "Asked to delete the account on"
   },
   "leads": {
     "title": "Demo requests",
@@ -222,6 +225,19 @@
     "voice": "Voice",
     "scan": "Odometer photo",
     "view_user": "Opened a user page",
+    "create_user": "Added a user",
+    "create_admin": "Added an admin",
+    "edit_user": "Edited a user",
+    "change_email": "Changed a user's email",
+    "suspend_user": "Suspended a user",
+    "unsuspend_user": "Resumed a user",
+    "delete_user": "Deleted a user",
+    "set_user_plan": "Changed a user's plan",
+    "set_admin_role": "Changed an admin's role",
+    "remove_admin": "Removed an admin",
+    "send_push": "Sent a notification",
+    "page_update": "Edited a site page",
+    "ai_settings": "Changed AI settings",
     "limitNote": "Showing the latest 100 entries.",
     "catalog_insert": "Added to the catalog",
     "catalog_update": "Changed in the catalog",
@@ -229,7 +245,12 @@
     "tbl_car_makes": "Brand",
     "tbl_car_models": "Model",
     "tbl_service_types": "Part",
-    "tbl_vehicle_types": "Car type"
+    "tbl_vehicle_types": "Car type",
+    "store_links_update": "Changed the store links",
+    "app_update_change": "Changed the app update message",
+    "tbl_plans": "Plan",
+    "tbl_plan_features": "Plan feature",
+    "business_card_update": "Changed the business card"
   },
   "catalog": {
     "save": "Save",
@@ -412,7 +433,23 @@
     "hidden": "Hidden",
     "updated": "Last updated",
     "open": "Open on the website",
-    "page": "Page"
+    "page": "Page",
+    "storeTitle": "Store links",
+    "storeHint": "Used by the download badges on the website; the App Store and Google Play links are also used by the app’s update message. Leave a box empty if the app isn’t in that store yet.",
+    "ios": "App Store link",
+    "android": "Google Play link",
+    "gallery": "AppGallery link",
+    "storeSave": "Save links",
+    "storeSaved": "Links saved.",
+    "storeError": "Not saved. Check the links and try again. Error:",
+    "updTitle": "App update message",
+    "updHint": "Versions older than this number see an “update the app” message. From the force date the message can’t be closed. 0.0.0 means nobody is asked. Make sure the version is in the stores before saving.",
+    "minVersion": "Oldest allowed version",
+    "requiredAfter": "Force the update from (optional)",
+    "confirmStores": "I checked this version is in the stores",
+    "updSave": "Save update message",
+    "updSaved": "Saved.",
+    "updError": "Not saved. Write the number like 1.2.0 and tick the check."
   },
   "team": {
     "nav": {
@@ -748,5 +785,37 @@
       "reason": "Reason"
     },
     "resend": "Resend"
+  },
+  "card": {
+    "title": "Business card",
+    "sub": "The page that opens when someone taps an NFC card.",
+    "info": "An empty field is hidden on the card. Write the NFC cards with: bestim-eg.com/card",
+    "open": "Open the card",
+    "openAr": "Open in Arabic",
+    "saved": "Saved. The card shows it now.",
+    "errSave": "Couldn’t save. Try again.",
+    "errPicture": "The picture must be PNG, JPG or WebP, under 2 MB.",
+    "person": "Person",
+    "name": "Name",
+    "job": "Job title",
+    "about": "About",
+    "appLine": "Line under the app name",
+    "contact": "Contact",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp (with country code, numbers only)",
+    "email": "Email",
+    "website": "Website",
+    "more": "More links",
+    "linkName": "Link name",
+    "linkUrl": "Link address",
+    "pictures": "Pictures",
+    "picturesHint": "Leave empty to keep the Bestim pictures.",
+    "logo": "Logo on the front",
+    "logo_back": "Logo on the back",
+    "photo": "Picture in About",
+    "useDefault": "Use the Bestim picture",
+    "save": "Save card",
+    "en": "English",
+    "ar": "Arabic"
   }
 }

@@ -49,23 +49,23 @@ export default async function LoginPage({ searchParams }: PageProps<"/dashboard/
         </p>
       </div>
 
-      <aside className="relative hidden min-w-0 flex-none basis-[calc(50%-0.5rem)] flex-col justify-between overflow-hidden rounded-screen bg-d-panel p-12 text-[#f5f7f5] lg:flex">
+      <aside className="relative hidden min-w-0 flex-none basis-[calc(50%-0.5rem)] flex-col justify-between overflow-hidden rounded-screen dots border border-d-line bg-d-card p-12 lg:flex">
         <Image
-          src="/brand/logo-mark-inverse.png"
+          src="/brand/logo-mark.png"
           alt=""
           width={512}
           height={401}
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-32 -end-28 h-auto w-140 opacity-14"
+          className="pointer-events-none absolute -bottom-32 -end-28 h-auto w-140 opacity-8"
         />
-        <Image src="/brand/logo-mark-inverse.png" alt="Bestim" width={512} height={401} priority className="relative h-11 w-auto self-start" />
+        <Image src="/brand/logo-mark.png" alt="Bestim" width={512} height={401} priority className="relative h-11 w-auto self-start" />
         <div className="relative">
           <h2 className="text-[44px] font-extrabold leading-snug">
             {t.login.panelTitle}
             <br />
-            <span className="text-lime">{t.login.panelAccent}</span>
+            <span className="text-d-muted">{t.login.panelAccent}</span>
           </h2>
-          <p className="mt-4 max-w-105 text-[17px] leading-7 text-[#b9c4be]">{t.login.panelText}</p>
+          <p className="mt-4 max-w-105 text-[17px] leading-7 text-d-muted">{t.login.panelText}</p>
         </div>
       </aside>
     </main>

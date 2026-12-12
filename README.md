@@ -1,13 +1,13 @@
 # bestim-landing
 
-The public website for Bestim: **https://bestim-eg.com** (Arabic first, English second). It explains the app, links to the stores, and hosts the pages the stores require: privacy, terms, support, and "delete my account".
+The public website for Bestim: **https://bestim-eg.com** (opens in English, with Arabic one click away; text is written Arabic first). It explains the app, links to the stores, and hosts the pages the stores require: privacy, terms, support, and "delete my account".
 
 Before changing anything, read `../CLAUDE.md`, `../docs/BRAND.md` and `../assets/brand/`.
 
 ## Run it
 ```bash
 npm install
-npm run dev      # http://localhost:3000 (opens the Arabic page)
+npm run dev      # http://localhost:3000 (opens the English page)
 npm run check    # Arabic and English text files must have the same entries
 npm run lint
 npm run build    # every page is built ahead of time, in both languages
@@ -31,7 +31,7 @@ npm run build    # every page is built ahead of time, in both languages
 - **Change wording:** edit both dictionary files, then `npm run check`.
 
 ## How it is built
-Next.js 16 (App Router) + TypeScript + Tailwind v4, hosted on Vercel. Pages are static (pre-built for `/ar` and `/en`; `/` redirects to `/ar`). Layout uses start/end classes so Arabic (right-to-left) mirrors automatically. The only animation library is `motion`, used in small client components (`src/components/Motion.tsx`, `sections/HowItWorks.tsx`); everything else renders on the server. No component library, no database, no analytics yet.
+Next.js 16 (App Router) + TypeScript + Tailwind v4, hosted on Vercel. Pages are static (pre-built for `/ar` and `/en`; `/` redirects to `/en`). Layout uses start/end classes so Arabic (right-to-left) mirrors automatically. The only animation library is `motion`, used in small client components (`src/components/Motion.tsx`, `sections/HowItWorks.tsx`); everything else renders on the server. No component library, no database, no analytics yet.
 
 Next.js changes between major versions: read `AGENTS.md` before writing code.
 

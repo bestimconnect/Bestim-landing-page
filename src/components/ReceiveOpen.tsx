@@ -20,7 +20,7 @@ export function ReceiveOpen({ body, open, invalid }: { body: string; open: strin
       {token && (
         <a
           href={`bestim://receive?token=${token}`}
-          className="mt-6 inline-block rounded-full bg-lime px-8 py-4 text-lg font-semibold text-ink shadow-glow transition-transform hover:-translate-y-0.5"
+          className="mt-6 inline-block rounded-full bg-panel px-8 py-4 text-lg font-semibold text-lime transition-transform hover:-translate-y-0.5"
         >
           {open}
         </a>

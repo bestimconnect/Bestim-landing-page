@@ -1,7 +1,7 @@
 import { site } from "./site";
 
-// Privacy, terms, support, delete-account and about: text lives in the site_pages table (edited in /dashboard/pages).
-export const pageSlugs = ["privacy", "terms", "support", "delete-account", "about"] as const;
+// Privacy, terms, support, delete-account, about and refund (Q185): text lives in the site_pages table (edited in /dashboard/pages).
+export const pageSlugs = ["privacy", "terms", "support", "delete-account", "about", "refund"] as const;
 
 export type SitePage = { title: string; body: string; updated: string };
 export type Block = { type: "h" | "p" | "ul"; text?: string; items?: string[] };

@@ -1,7 +1,7 @@
 "use server";
 
 import { createClient } from "@supabase/supabase-js";
-import { revalidatePath } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { UUID } from "./catalog";
 import { requireAdmin } from "./session";
@@ -15,11 +15,22 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ROLES = ["owner", "admin", "viewer"];
 const TEAMS = ["Shady", "Ahmed", "Daytwo"];
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
-const withParam = (url: string, k: string, v: string) => `${url}${url.includes("?") ? "&" : "?"}${k}=${v}`;
+// Drop an old saved/err first: redirecting to the URL already open is a no-op and the row kept its old status (#115).
+const withParam = (url: string, k: string, v: string) => {
+  const [path, query = ""] = url.split("?");
+  const q = new URLSearchParams(query);
+  q.delete("saved");
+  q.delete("err");
+  q.set(k, v);
+  return `${path}?${q}`;
+};
 function fail(here: string, code: string): never {
   redirect(withParam(here, "err", code));
 }
-const done = (here: string): never => redirect(withParam(here, "saved", "1"));
+const done = (here: string): never => {
+  refresh(); // the target can still equal the open URL (saved=1 from an earlier save): make the client re-render anyway
+  redirect(withParam(here, "saved", "1"));
+};
 
 async function begin(f: FormData, roles: string[]) {
   const a = await requireAdmin();

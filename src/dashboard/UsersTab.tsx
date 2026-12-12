@@ -34,7 +34,7 @@ export async function UsersTab({ sp, role, me, t, lang, supabase }: {
   const here = link(PATH, base);
   const open = (m: string, id?: string) => link(PATH, { ...base, modal: m, id });
   const row = rows.find((r) => r.id === one(sp.id));
-  const plans = modal === "user-plan" && row ? (((await supabase.from("plans").select("id,name_ar,name_en,is_default").order("sort")).data ?? []) as Plan[]) : [];
+  const plans = modal === "user-plan" && row ? (((await supabase.from("plans").select("id,name_ar,name_en,is_default,is_active").order("sort")).data ?? []) as Plan[]) : [];
   const planName = (id: string | null) => {
     if (!id) return "—";
     const p = plans.find((x) => x.id === id);
@@ -149,7 +149,9 @@ export async function UsersTab({ sp, role, me, t, lang, supabase }: {
             <Field label={t.user.planPick}>
               <select name="plan" defaultValue={row.plan_id ?? ""} className={input}>
                 <option value="">{t.user.planDefaultOption}</option>
-                {plans.map((p) => <option key={p.id} value={p.id}>{planName(p.id)}</option>)}
+                {plans.filter((p) => p.is_active || p.id === row.plan_id).map((p) => (
+                  <option key={p.id} value={p.id}>{planName(p.id)}{p.is_active ? "" : ` (${t.plans.hidden})`}</option>
+                ))}
               </select>
             </Field>
             <Field label={t.user.planExpires}><input name="expires" type="date" dir="ltr" className={input} /></Field>

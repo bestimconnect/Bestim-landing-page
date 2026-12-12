@@ -1,113 +1,51 @@
-import { Check, Droplet, Mic, TrendingUp } from "lucide-react";
-import type { ReactNode } from "react";
-import { Parallax } from "@/components/Motion";
-import { Phone } from "@/components/Phone";
-import { screen } from "@/screens";
+import Image from "next/image";
 import { StoreBadges } from "@/components/StoreBadges";
+import { screen, type ScreenName } from "@/screens";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
-// A small white card that floats beside the hero phone.
-function FloatCard({
-  icon,
-  tint,
-  title,
-  sub,
-}: {
-  icon: ReactNode;
-  tint: string;
-  title: string;
-  sub: string;
-}) {
-  return (
-    <div className="flex w-max max-w-64 items-center gap-3 rounded-metric bg-white p-3.5 pe-5 text-start shadow-float">
-      <span className={`grid size-11 shrink-0 place-items-center rounded-full ${tint}`}>{icon}</span>
-      <span>
-        <span className="block text-sm font-semibold">{title}</span>
-        <span className="block text-xs text-muted">{sub}</span>
-      </span>
-    </div>
-  );
-}
+// Dotted panel from the very top (the notch hangs into it), exactly one screen tall: three app screens with two
+// cards (what was said, what got written), then the message and the store badges under them.
+// The phones take whatever height the text leaves and are always cut at the bottom, fading into the panel.
+const fan: { name: ScreenName; className: string }[] = [
+  { name: "add", className: "mt-[5cqh] -me-2 w-[calc(var(--phone)*.9)] -rotate-6 rtl:rotate-6 md:me-4" },
+  { name: "voice", className: "relative z-10 w-(--phone)" },
+  { name: "home", className: "mt-[5cqh] -ms-2 w-[calc(var(--phone)*.9)] rotate-6 rtl:-rotate-6 md:ms-4" },
+];
+const card = "absolute z-20 rounded-2xl bg-card px-5 py-3 text-start text-sm shadow-float";
 
 export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = dict.hero;
   return (
-    <section className="relative overflow-clip px-4 pt-28 pb-20 md:pt-32">
-      {/* Soft brand glow behind the phones */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-52 -z-10 mx-auto h-[760px] max-w-6xl rounded-full bg-[radial-gradient(closest-side,rgb(211_245_61/0.6),rgb(8_115_111/0.12)_62%,transparent)] blur-2xl"
-      />
-
-      {/* The hero enters with a CSS animation (not Reveal) so it shows before any JavaScript loads. */}
-      <div className="mx-auto max-w-5xl animate-rise text-center">
-        <h1 className="text-balance text-[2.25rem] leading-[1.2] font-bold md:text-5xl lg:text-[3.5rem] rtl:leading-[1.45]">
-          <span className="block">{t.title1}</span>
-          <span className="block text-muted opacity-55">{t.title2}</span>
-        </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-muted">{t.body}</p>
-        <StoreBadges dict={dict} className="mt-8 justify-center" />
-      </div>
-
-      {/* Three phones, fanned: the home screen in front, expenses and the parts grid behind.
-          Positions use start/end and the tilt flips with rtl:, so the fan mirrors in Arabic. */}
-      <div className="relative isolate mx-auto mt-12 w-fit">
-        <Parallax distance={-24} className="absolute top-14 -start-44 -z-10 hidden md:block">
-          <Phone
-            src={screen(lang, "expenses")}
-            priority
-            className="w-64 -rotate-8 animate-rise [animation-delay:300ms] rtl:rotate-8"
-          />
-        </Parallax>
-        <Parallax distance={-24} className="absolute top-14 -end-44 -z-10 hidden md:block">
-          {/* Founder's pick (2026-11-02): the parts grid, same in both languages. */}
-          <Phone
-            src={screen(lang, "reminders")}
-            priority
-            className="w-64 rotate-8 animate-rise [animation-delay:400ms] rtl:-rotate-8"
-          />
-        </Parallax>
-        <Phone
-          src={screen(lang, "home")}
-          alt={t.phoneAlt}
-          priority
-          className="w-72 animate-rise [animation-delay:150ms] md:w-[22rem]"
-        />
-
-        {/* Floating cards. Phones and tablets: two cards on the front phone's edges.
-            Computers: all four, out on the edges of the side phones. */}
-        <Parallax distance={-50} className="absolute top-8 -start-6 z-10 scale-90 lg:top-6 lg:-start-[21rem] lg:scale-100">
-          <FloatCard
-            tint="bg-amber"
-            icon={<Droplet className="size-5 text-ink" />}
-            title={t.reminderTitle}
-            sub={t.reminderSub}
-          />
-        </Parallax>
-        <Parallax distance={-90} className="absolute top-2 -end-[21rem] z-10 hidden lg:block">
-          <FloatCard
-            tint="bg-sky"
-            icon={<TrendingUp className="size-5 text-ink" />}
-            title={t.expenseValue}
-            sub={t.expenseLabel}
-          />
-        </Parallax>
-        <Parallax distance={-70} className="absolute -end-6 -bottom-6 z-10 scale-90 lg:bottom-36 lg:end-auto lg:-start-[20rem] lg:scale-100">
-          <FloatCard
-            tint="bg-lime"
-            icon={<Check className="size-5 text-ink" strokeWidth={2.5} />}
-            title={t.savedTitle}
-            sub={t.savedSub}
-          />
-        </Parallax>
-        <Parallax distance={-40} className="absolute bottom-24 -end-[23rem] z-10 hidden lg:block">
-          <div className="flex max-w-64 items-start gap-3 rounded-metric bg-ink p-4 text-start text-paper shadow-float">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-lime">
-              <Mic className="size-4 text-ink" />
-            </span>
-            <span className="text-sm leading-6 font-medium">{t.voice}</span>
+    <section className="px-3">
+      <div className="dots relative flex h-svh min-h-[50rem] flex-col overflow-hidden rounded-b-[2.5rem] border border-t-0 border-line px-2 pt-22 text-center md:min-h-[36rem] md:px-4 md:pt-26">
+        <div className="relative mx-auto min-h-0 w-full max-w-5xl flex-1">
+          <div aria-hidden className="absolute inset-0 overflow-hidden [container-type:size] [mask-image:linear-gradient(to_bottom,black_75%,transparent)]">
+            <div className="flex items-start justify-center pt-4 [--phone:min(62cqh,11rem)] md:[--phone:min(62cqh,18rem)]">
+              {fan.map(({ name, className }) => (
+                <div key={name} className={`shrink-0 overflow-hidden rounded-[2.25rem] border-[7px] border-ink bg-card shadow-float ${className}`}>
+                  <Image src={screen(lang, name)} alt="" priority className="block h-auto w-full" sizes="(max-width: 768px) 190px, 260px" />
+                </div>
+              ))}
+            </div>
           </div>
-        </Parallax>
+          <p className={`${card} start-0 top-[12%] md:start-8 md:top-[28%]`}>
+            <span className="block text-muted">{t.saidLabel}</span>
+            <b className="block text-base">{t.said}</b>
+          </p>
+          <p className={`${card} end-0 bottom-2 md:end-8 md:bottom-[18%]`}>
+            <span className="block text-muted">{t.wroteLabel}</span>
+            <b className="block text-base">{t.wrote}</b>
+            <span className="block text-ok">{t.next}</span>
+          </p>
+        </div>
+
+        <div className="shrink-0 animate-rise pt-[min(1.5rem,2svh)] pb-[min(3rem,5svh)]">
+          <h1 className="mx-auto max-w-[18em] text-balance text-[clamp(2rem,min(10vw,6svh),2.6rem)] leading-[1.15] font-bold md:text-[clamp(2.25rem,min(4.6vw,6.8svh),3.5rem)] rtl:leading-[1.35]">
+            {t.title} <span className="block text-[#8a928e]">{t.accent}</span>
+          </h1>
+          <p className="mx-auto mt-[min(1.25rem,2svh)] max-w-[62em] text-balance text-base leading-7 text-muted">{t.body}</p>
+          <StoreBadges className="mt-[min(1.75rem,3svh)] justify-center" />
+        </div>
       </div>
     </section>
   );

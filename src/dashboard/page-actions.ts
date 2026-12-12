@@ -30,3 +30,32 @@ export async function savePage(f: FormData) {
   revalidatePath("/dashboard", "layout");
   redirect(LIST);
 }
+
+// A link as people paste it: spaces and invisible direction marks removed, https:// added or upgraded.
+const storeLink = (f: FormData, k: string) => {
+  const v = str(f, k).replace(/[\s\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, "");
+  return v && `https://${v.replace(/^https?:\/\//i, "")}`;
+};
+
+// Store links: the database function checks the role and the https:// rule, and logs the change.
+export async function saveStoreLinks(f: FormData) {
+  const { supabase, role } = await requireAdmin();
+  if (!canEdit(role)) fail(LIST, "forbidden");
+  const { error } = await supabase.rpc("set_store_links", { ios: storeLink(f, "ios"), android: storeLink(f, "android"), gallery: storeLink(f, "gallery") });
+  if (error) {
+    console.error("set_store_links", error.code, error.message);
+    redirect(`${LIST}?stores=error&why=${encodeURIComponent(error.code ?? "")}`);
+  }
+  revalidatePath("/", "layout");
+  redirect(`${LIST}?stores=saved`);
+}
+
+// "Please update" message in the app. Owner and admin only (the database checks again).
+export async function saveAppUpdate(f: FormData) {
+  const { supabase } = await requireAdmin();
+  const version = str(f, "min_version");
+  const { error } = str(f, "confirm") || version === "0.0.0"
+    ? await supabase.rpc("set_app_update", { min_version: version, required_after: str(f, "required_after") || null })
+    : { error: true };
+  redirect(`${LIST}?update=${error ? "error" : "saved"}`);
+}

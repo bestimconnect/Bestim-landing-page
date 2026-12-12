@@ -31,14 +31,14 @@ export default async function OverviewPage() {
         </h1>
       </header>
 
-      <section className="relative flex flex-wrap items-center justify-between gap-6 overflow-hidden rounded-screen bg-d-panel p-8 text-[#f5f7f5] md:px-11 md:py-10">
+      <section className="relative flex flex-wrap items-center justify-between gap-6 overflow-hidden rounded-screen dots border border-d-line bg-d-card p-8 shadow-card md:px-11 md:py-10">
         <div className="relative">
-          <p className="text-[15px] text-[#b9c4be]">{t.overview.heroLead}</p>
+          <p className="text-[15px] text-d-muted">{t.overview.heroLead}</p>
           <p className="mt-2 flex items-baseline gap-3.5">
-            <span className="text-7xl font-bold text-lime">{fmtNum(o.users)}</span>
+            <span className="text-7xl font-bold">{fmtNum(o.users)}</span>
             <span className="text-2xl font-bold">{t.overview.users}</span>
           </p>
-          <p className="mt-1.5 text-[15px] text-[#b9c4be]">
+          <p className="mt-1.5 text-[15px] text-d-muted">
             {fmtNum(o.users_7d)} {t.overview.newWeek} · {fmtNum(o.users_30d)} {t.overview.newMonth}
           </p>
         </div>
