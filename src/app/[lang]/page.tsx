@@ -19,7 +19,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <Hero lang={lang} dict={dict} />
-      <Solve lang={lang} dict={dict} />
+      <Solve dict={dict} />
       <Keep dict={dict} />
       <Company dict={dict} />
       <Plans lang={lang} dict={dict} />
