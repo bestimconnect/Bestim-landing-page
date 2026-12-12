@@ -5,6 +5,7 @@ import { Faq } from "@/components/sections/Faq";
 import { FeatureList } from "@/components/sections/FeatureList";
 import { Shots } from "@/components/sections/Shots";
 import { Keep } from "@/components/sections/Keep";
+import { StoreBadges } from "@/components/StoreBadges";
 import { alternates, getDictionary, hasLocale } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/app">): Promise<Metadata> {
@@ -20,7 +21,9 @@ export default async function AppPage({ params }: PageProps<"/[lang]/app">) {
   const dict = await getDictionary(lang);
   return (
     <>
-      <PageHead {...dict.pages.app} />
+      <PageHead {...dict.pages.app}>
+        <StoreBadges className="mt-8 justify-center" />
+      </PageHead>
       <Shots lang={lang} dict={dict} />
       <Keep dict={dict} />
       <FeatureList dict={dict} />

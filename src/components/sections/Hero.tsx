@@ -19,10 +19,7 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         <div aria-hidden className={`${float} end-12 bottom-10 -rotate-3 [animation-delay:-5s]`}><Health dict={dict} /><Tile className="ms-auto -mt-4 rotate-6"><Gauge className="size-9" /></Tile></div>
 
         <div className="relative animate-rise">
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-1.5 text-sm font-medium shadow-float">
-            <span aria-hidden className="size-2 rounded-full bg-ok" />
-            {t.badge}
-          </p>
+          <p className="inline-block rounded-full border border-line bg-card px-4 py-1.5 text-sm font-medium shadow-float">{t.badge}</p>
           <h1 className="mx-auto mt-7 max-w-[11em] text-balance text-[2.6rem] leading-[1.15] font-bold md:text-[4.5rem] rtl:leading-[1.35]">
             {t.title} <span className="block text-[#8a928e]">{t.accent}</span>
           </h1>
