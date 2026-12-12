@@ -5,7 +5,7 @@ import { LangSwitch } from "./LangSwitch";
 
 export function Header({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const links = [
-    ["features", dict.nav.features],
+    ["problems", dict.nav.features],
     ["how", dict.nav.how],
     ["plans", dict.nav.plans],
     ["faq", dict.nav.faq],

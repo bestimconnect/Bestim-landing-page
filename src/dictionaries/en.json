@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "Bestim: your car's service log, by voice",
-    "description": "Say what you did to your car. Bestim logs it with the date and odometer, reminds you what's next and tracks your costs. Share the history when you sell."
+    "title": "Bestim: the trusted record of your car",
+    "description": "Bestim is an Egyptian app that keeps your car’s service history in one place: log it by voice, get reminded what’s next, and share it with a buyer when you sell."
   },
   "nav": {
-    "features": "Features",
+    "features": "Problems we fix",
     "how": "How it works",
     "business": "For business",
     "faq": "FAQ",
@@ -34,61 +34,11 @@
     "invalid": "This link is incomplete. Ask the sender to share it with you again."
   },
   "hero": {
-    "pill": "On the App Store, Google Play and AppGallery",
-    "title": "Your car’s service log,",
-    "mark": "by voice",
-    "end": ".",
-    "body": "Say what you did to your car. Bestim logs it with the date and odometer, reminds you what’s next and tracks your costs. No paper, nothing forgotten.",
-    "meta": [
-      "Free to start",
-      "Works offline",
-      "Cars only"
-    ],
+    "title": "Bestim: the",
+    "mark": "trusted",
+    "end": " record of your car.",
+    "body": "Bestim is an Egyptian app that keeps your car’s service history in one place: log it by voice, get reminded what’s next, and prove it’s real to a buyer.",
     "phoneAlt": "Bestim home screen: the car, the next service, odometer and oil life"
-  },
-  "facts": [
-    {
-      "n": "980+",
-      "label": "car models to pick from"
-    },
-    {
-      "n": "3",
-      "label": "taps to log an oil change"
-    },
-    {
-      "n": "30",
-      "label": "days to restore anything deleted"
-    },
-    {
-      "n": "2",
-      "label": "languages: Arabic and English"
-    }
-  ],
-  "features": {
-    "eyebrow": "Features",
-    "title": "Everything your car needs, in one app.",
-    "tabs": [
-      {
-        "title": "Log by voice",
-        "body": "Tap the voice button and say what happened in plain words. Bestim picks out the job, odometer and cost. You review and save.",
-        "alt": "Bestim voice logging screen"
-      },
-      {
-        "title": "Or type it",
-        "body": "Search in plain words, “gasket” or “oil”. Date and odometer are filled in, and you’re done in 3 taps.",
-        "alt": "Add service screen: search and the parts list"
-      },
-      {
-        "title": "Health of every part",
-        "body": "Oil, brakes, tyres and battery, each with a health level, and a reminder before it fails.",
-        "alt": "Parts health screen with a level for each part"
-      },
-      {
-        "title": "Where your money goes",
-        "body": "Yearly total, monthly bars and categories show where your car’s money goes.",
-        "alt": "Expenses screen: yearly total and monthly bars"
-      }
-    ]
   },
   "how": {
     "eyebrow": "How it works",
@@ -107,42 +57,6 @@
         "body": "We track each part’s health and tell you before it’s due."
       }
     ]
-  },
-  "bento": {
-    "eyebrow": "Trust",
-    "title": "A history you can rely on.",
-    "fix": {
-      "title": "Corrections never erase the original",
-      "body": "Edit freely for 24 hours. After that a short reason is needed, and the original stays visible next to the edit.",
-      "before": "Original",
-      "after": "After correction",
-      "beforeValue": "124,000 km",
-      "afterValue": "125,000 km"
-    },
-    "deleted": {
-      "title": "Safe delete",
-      "body": "Anything you delete comes back from “Recently deleted” within 30 days, even your account.",
-      "alt": "Recently deleted screen with the restore button"
-    },
-    "share": {
-      "title": "Share it when you sell",
-      "body": "By QR code or link, and you choose what the buyer sees.",
-      "alt": "Share the car’s history with a buyer screen"
-    },
-    "passport": {
-      "title": "Your car’s passport",
-      "body": "All its details and history on one page.",
-      "alt": "Car passport screen"
-    },
-    "offline": {
-      "title": "Works offline",
-      "body": "Search and logging work, and records upload when you’re back online.",
-      "chips": [
-        "Search",
-        "Log",
-        "Auto upload"
-      ]
-    }
   },
   "plans": {
     "eyebrow": "Plans",
@@ -173,9 +87,14 @@
     "title": "Start free. Grow with your garage."
   },
   "connect": {
-    "eyebrow": "Bestim Connect",
-    "title": "Running a workshop or a fleet? Bestim Connect is for you.",
-    "body": "A dashboard for workshops and fleet owners: records verified under the workshop’s name, and every car in one place.",
+    "eyebrow": "For workshops and fleets",
+    "title": "More than one car? Bestim Connect.",
+    "body": "A dashboard for workshop and fleet owners, built on the same record.",
+    "points": [
+      "Every vehicle on one dashboard",
+      "Records verified under the workshop’s name",
+      "No device installed in the vehicle"
+    ],
     "cta": "Meet Bestim Connect"
   },
   "faq": {
@@ -232,5 +151,54 @@
     "about": "About Bestim",
     "address": "Obour City, Cairo",
     "contact": "Contact"
+  },
+  "company": {
+    "eyebrow": "About Bestim",
+    "title": "We fix a problem every car owner knows.",
+    "body": [
+      "Bestim is an Egyptian company building one app for one goal: every car owner should have a correct service record, without paper and without relying on memory.",
+      "We write Arabic first, the app works offline, and your record stays yours: you decide who sees it."
+    ],
+    "facts": [
+      {
+        "n": "981",
+        "label": "car models to pick from"
+      },
+      {
+        "n": "30",
+        "label": "days to restore anything deleted"
+      },
+      {
+        "n": "2",
+        "label": "languages: Arabic and English"
+      }
+    ]
+  },
+  "story": {
+    "eyebrow": "Problems we fix",
+    "title": "Five problems every car owner knows.",
+    "solution": "The fix",
+    "items": [
+      {
+        "problem": "I can’t remember when I last changed the oil.",
+        "solution": "Say “I changed the oil” and Bestim logs it with the date and odometer, then reminds you before the next one."
+      },
+      {
+        "problem": "Receipts get lost and the history is forgotten.",
+        "solution": "Every service is saved with its receipt photo, and anything deleted by mistake comes back from Deleted within 30 days."
+      },
+      {
+        "problem": "I’m not sure the odometer and dates are right.",
+        "solution": "We check each odometer reading and flag odd ones, and a correction never erases the original: it stays visible next to the edit."
+      },
+      {
+        "problem": "A buyer won’t believe the car’s history.",
+        "solution": "Share the record by QR code or link, and choose what the buyer can see."
+      },
+      {
+        "problem": "I don’t know what the car really costs me.",
+        "solution": "Yearly total, a bar for every month and a category for every expense, in one place."
+      }
+    ]
   }
 }

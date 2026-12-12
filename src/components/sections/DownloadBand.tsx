@@ -1,26 +1,19 @@
+import { Ticks } from "@/components/art/Ticks";
 import { Reveal } from "@/components/Motion";
-import { Phone } from "@/components/Phone";
 import { StoreBadges } from "@/components/StoreBadges";
-import type { Dictionary, Locale } from "@/lib/i18n";
-import { screen } from "@/screens";
+import type { Dictionary } from "@/lib/i18n";
 
-// The closing call to action on a lime panel: where every "Get the app" button lands.
-export function DownloadBand({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+// The closing call to action: where every "Get the app" button lands.
+export function DownloadBand({ dict }: { dict: Dictionary }) {
   const t = dict.cta;
   return (
-    <section id="download" className="scroll-mt-28 px-4 pt-20 md:pt-32">
-      <div className="mx-auto grid max-w-6xl overflow-hidden rounded-[2rem] bg-lime md:min-h-[28rem] md:grid-cols-[1.1fr_0.9fr] md:rounded-[2.75rem]">
-        <Reveal className="self-center px-6 pt-10 md:px-14 md:py-16">
-          <h2 className="text-balance text-[2rem] leading-[1.2] font-extrabold md:text-[3.25rem] rtl:leading-[1.35]">{t.title}</h2>
-          <p className="mt-4 text-lg leading-8 md:text-xl">{t.body}</p>
-          <StoreBadges dict={dict} className="mt-10" />
-        </Reveal>
-        <div className="relative h-80 md:h-auto">
-          <div className="absolute inset-x-0 -bottom-24 mx-auto w-52 md:w-64">
-            <Phone src={screen(lang, "home")} alt={t.alt} />
-          </div>
-        </div>
-      </div>
+    <section id="download" className="scroll-mt-28 px-4 pt-20 pb-4 md:pt-32">
+      <Reveal className="mx-auto max-w-6xl">
+        <Ticks className="mb-12 text-line" />
+        <h2 className="max-w-[14em] text-balance text-[2.5rem] leading-[1.15] font-extrabold md:text-[4.5rem] rtl:leading-[1.3]">{t.title}</h2>
+        <p className="mt-5 max-w-[26em] text-lg leading-8 text-muted md:text-2xl md:leading-10">{t.body}</p>
+        <StoreBadges dict={dict} className="mt-10" />
+      </Reveal>
     </section>
   );
 }

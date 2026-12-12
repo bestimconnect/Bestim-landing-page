@@ -11,7 +11,7 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     {
       title: t.product,
       links: [
-        [`/${lang}#features`, dict.nav.features],
+        [`/${lang}#problems`, dict.nav.features],
         [`/${lang}#how`, dict.nav.how],
         [`/${lang}#business`, dict.nav.business],
         [`/${lang}#faq`, dict.nav.faq],
