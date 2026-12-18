@@ -19,7 +19,8 @@
     "ai": "AI costs",
     "notifications": "Notifications",
     "card": "Business card",
-    "fuel": "Petrol prices"
+    "fuel": "Petrol prices",
+    "payments": "Payments"
   },
   "login": {
     "title": "Welcome to the Bestim dashboard",
@@ -253,7 +254,13 @@
     "tbl_plan_features": "Plan feature",
     "business_card_update": "Changed the business card",
     "fuel_price_set": "Changed a petrol price",
-    "plans_saved": "Plans saved"
+    "plans_saved": "Plans saved",
+    "payment_setting": "Changed a payment setting",
+    "payment_approved": "Approved a transfer",
+    "payment_rejected": "Rejected a transfer",
+    "payment_refunded": "Marked a payment refunded",
+    "coupon_saved": "Saved a coupon",
+    "coupon_deleted": "Deleted a coupon"
   },
   "catalog": {
     "save": "Save",
@@ -852,6 +859,84 @@
       "forbidden": "Only the owner and admins can change prices.",
       "price": "Enter a price above 0 (for example 19.25).",
       "save": "We couldn't save right now. Try again."
+    }
+  },
+  "payments": {
+    "title": "Payments",
+    "sub": "How people pay for Pro, on each platform",
+    "info": "Pro is switched on only when a payment is confirmed: by Paymob's secure message, or by you approving a bank transfer. The price, the sale and the coupon are always worked out on the server.",
+    "saved": "Saved.",
+    "liveOn": "A platform is set to LIVE: real money. The payment page refuses until the live keys are on the server.",
+    "platform": {
+      "ios": "iPhone",
+      "android": "Android",
+      "web": "Website"
+    },
+    "storeWarn": "Careful: Apple and Google require their own in-app billing for digital subscriptions. Turning payments on in the store app can get the app rejected. Keep Off unless you accept that risk.",
+    "provider": "How to pay",
+    "providers": {
+      "off": "Off (everything free)",
+      "paymob": "Paymob",
+      "manual": "Manual transfer"
+    },
+    "mode": "Mode",
+    "test": "Test (no real money)",
+    "liveMode": "Live (real money)",
+    "methods": {
+      "card": "Card",
+      "wallet": "Wallet",
+      "instapay": "InstaPay"
+    },
+    "confirm": "To choose Live with Paymob, type LIVE",
+    "save": "Save",
+    "manualTitle": "Manual transfer instructions",
+    "manualHint": "Shown to the user on the payment page: the account, InstaPay address or where to hand cash. Do not put anything secret here.",
+    "noteAr": "Instructions (Arabic)",
+    "noteEn": "Instructions (English)",
+    "pendingTitle": "Transfers waiting for you",
+    "pendingNone": "Nothing waiting.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "listTitle": "Latest payments",
+    "listNone": "No payments yet.",
+    "date": "Date",
+    "amount": "Amount",
+    "plan": "Plan",
+    "how": "How",
+    "status": "Status",
+    "egp": "EGP",
+    "year": "year",
+    "month": "month",
+    "refund": "Mark refunded",
+    "refundNote": "A refund returns the money in Paymob's own dashboard (or by hand for a transfer). Here the record is marked and the plan ends now.",
+    "statuses": {
+      "pending": "Waiting",
+      "paid": "Paid",
+      "failed": "Failed",
+      "cancelled": "Cancelled",
+      "refunded": "Refunded",
+      "rejected": "Rejected"
+    },
+    "couponsTitle": "Coupon codes",
+    "code": "Code",
+    "percent": "Percent off",
+    "allPlans": "All plans",
+    "max": "Max uses",
+    "from": "From",
+    "to": "Until",
+    "active": "Active",
+    "off": "Off",
+    "saveCoupon": "Save coupon",
+    "delete": "Delete",
+    "used": "used",
+    "couponsNone": "No coupons.",
+    "err": {
+      "save": "Could not save.",
+      "forbidden": "You cannot change payments.",
+      "methods": "Pick at least one payment method.",
+      "liveConfirm": "Type LIVE to switch Paymob to real money.",
+      "state": "That payment cannot be changed that way.",
+      "coupon": "Code: 3 to 20 letters or digits; percent 1 to 100."
     }
   }
 }
