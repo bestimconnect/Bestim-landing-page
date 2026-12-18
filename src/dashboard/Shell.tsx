@@ -23,6 +23,7 @@ export async function Shell({ email, role, children }: { email: string; role: st
     { href: "/dashboard/logs", label: t.nav.logs, icon: <List {...icon} /> },
     { href: "/dashboard/plans", label: t.nav.plans, icon: <WalletCards {...icon} /> },
     { href: "/dashboard/fuel", label: t.nav.fuel, icon: <Fuel {...icon} /> },
+    { href: "/dashboard/places", label: t.nav.places, icon: <MapPin {...icon} /> },
     { href: "/dashboard/payments", label: t.nav.payments, icon: <CreditCard {...icon} /> },
     { href: "/dashboard/ai", label: t.nav.ai, icon: <Sparkles {...icon} /> },
     { href: "/dashboard/notifications", label: t.nav.notifications, icon: <Bell {...icon} /> },
