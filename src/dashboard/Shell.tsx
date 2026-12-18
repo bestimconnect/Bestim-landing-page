@@ -1,4 +1,4 @@
-import { Activity, Bell, Bug, Car, FileText, IdCard, Languages, Layers, LayoutDashboard, List, ListChecks, LogOut, Mail, Plug, Sparkles, Users, WalletCards, Wrench } from "lucide-react";
+import { Activity, Bell, Bug, Car, FileText, Fuel, IdCard, Languages, Layers, LayoutDashboard, List, ListChecks, LogOut, Mail, Plug, Sparkles, Users, WalletCards, Wrench } from "lucide-react";
 import { cookies } from "next/headers";
 import Image from "next/image";
 import type { ReactNode } from "react";
@@ -22,6 +22,7 @@ export async function Shell({ email, role, children }: { email: string; role: st
     { href: "/dashboard/leads", label: t.nav.leads, icon: <Mail {...icon} /> },
     { href: "/dashboard/logs", label: t.nav.logs, icon: <List {...icon} /> },
     { href: "/dashboard/plans", label: t.nav.plans, icon: <WalletCards {...icon} /> },
+    { href: "/dashboard/fuel", label: t.nav.fuel, icon: <Fuel {...icon} /> },
     { href: "/dashboard/ai", label: t.nav.ai, icon: <Sparkles {...icon} /> },
     { href: "/dashboard/notifications", label: t.nav.notifications, icon: <Bell {...icon} /> },
     { heading: t.nav.content },

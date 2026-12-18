@@ -18,7 +18,8 @@
     "pages": "Pages",
     "ai": "AI costs",
     "notifications": "Notifications",
-    "card": "Business card"
+    "card": "Business card",
+    "fuel": "Petrol prices"
   },
   "login": {
     "title": "Welcome to the Bestim dashboard",
@@ -250,7 +251,8 @@
     "app_update_change": "Changed the app update message",
     "tbl_plans": "Plan",
     "tbl_plan_features": "Plan feature",
-    "business_card_update": "Changed the business card"
+    "business_card_update": "Changed the business card",
+    "fuel_price_set": "Changed a petrol price"
   },
   "catalog": {
     "save": "Save",
@@ -818,5 +820,22 @@
     "save": "Save card",
     "en": "English",
     "ar": "Arabic"
+  },
+  "fuel": {
+    "title": "Petrol prices",
+    "sub": "Used to estimate litres in the app",
+    "info": "Set the price per litre for each petrol grade. The app uses it to fill in the litres when someone logs a fuel expense (amount divided by price). Every change is kept in the history and in the audit log. Until a price is set, the app leaves litres empty.",
+    "grade": "Petrol",
+    "unit": "EGP / litre",
+    "price": "Price per litre (EGP)",
+    "save": "Save price",
+    "saved": "Price saved.",
+    "never": "No price set yet",
+    "history": "Recent changes",
+    "err": {
+      "forbidden": "Only the owner and admins can change prices.",
+      "price": "Enter a price above 0 (for example 19.25).",
+      "save": "We couldn't save right now. Try again."
+    }
   }
 }
