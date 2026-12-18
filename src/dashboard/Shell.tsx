@@ -1,4 +1,4 @@
-import { CreditCard, Activity, Bell, Bug, Car, FileText, Fuel, IdCard, Languages, Layers, LayoutDashboard, List, ListChecks, LogOut, Mail, Plug, Sparkles, Users, WalletCards, Wrench } from "lucide-react";
+import { CreditCard, Activity, Bell, Bug, Car, FileText, Fuel, IdCard, Languages, Layers, LayoutDashboard, MapPin, List, ListChecks, LogOut, Mail, Plug, Sparkles, Users, WalletCards, Wrench } from "lucide-react";
 import { cookies } from "next/headers";
 import Image from "next/image";
 import type { ReactNode } from "react";

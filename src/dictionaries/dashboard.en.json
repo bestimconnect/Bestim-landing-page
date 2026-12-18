@@ -20,7 +20,8 @@
     "notifications": "Notifications",
     "card": "Business card",
     "fuel": "Petrol prices",
-    "payments": "Payments"
+    "payments": "Payments",
+    "places": "Where people log"
   },
   "login": {
     "title": "Welcome to the Bestim dashboard",
@@ -938,5 +939,13 @@
       "state": "That payment cannot be changed that way.",
       "coupon": "Code: 3 to 20 letters or digits; percent 1 to 100."
     }
+  },
+  "places": {
+    "title": "Where people log",
+    "sub": "Areas of about 10 km, last 12 months",
+    "info": "Only people who switched on \"Add the place to my records\" in the app appear here. An area shows only when it has at least 3 records, so no one can be picked out.",
+    "none": "Nothing to show yet.",
+    "records": "records",
+    "people": "people"
   }
 }
