@@ -24,7 +24,7 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           <div className="flex flex-col justify-between gap-12 md:flex-row">
             <div>
               <Image src="/brand/logo-word.png" alt="Bestim" width={900} height={194} className="h-7 w-auto" />
-              <StoreBadges className="mt-8" />
+              <StoreBadges soon={dict.store.soon} className="mt-8" />
             </div>
             <div className="flex gap-12 md:gap-16">
               {columns.map((col) => (

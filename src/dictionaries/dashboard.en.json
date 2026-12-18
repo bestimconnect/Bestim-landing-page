@@ -1,4 +1,5 @@
 {
+  "notFound": { "title": "This page does not exist", "back": "Back to the dashboard" },
   "meta": {
     "title": "Dashboard"
   },
@@ -18,7 +19,10 @@
     "pages": "Pages",
     "ai": "AI costs",
     "notifications": "Notifications",
-    "card": "Business card"
+    "card": "Business card",
+    "fuel": "Petrol prices",
+    "payments": "Payments",
+    "places": "Where people log"
   },
   "login": {
     "title": "Welcome to the Bestim dashboard",
@@ -250,7 +254,15 @@
     "app_update_change": "Changed the app update message",
     "tbl_plans": "Plan",
     "tbl_plan_features": "Plan feature",
-    "business_card_update": "Changed the business card"
+    "business_card_update": "Changed the business card",
+    "fuel_price_set": "Changed a petrol price",
+    "plans_saved": "Plans saved",
+    "payment_setting": "Changed a payment setting",
+    "payment_approved": "Approved a transfer",
+    "payment_rejected": "Rejected a transfer",
+    "payment_refunded": "Marked a payment refunded",
+    "coupon_saved": "Saved a coupon",
+    "coupon_deleted": "Deleted a coupon"
   },
   "catalog": {
     "save": "Save",
@@ -288,7 +300,9 @@
       "planDefault": "There must always be one default plan. Make another plan the default first.",
       "planInUse": "Users are on this plan. Move them to another plan or hide it instead of deleting.",
       "pageText": "Enter a title in both languages (up to 80 characters). Each text can be up to 60,000 characters.",
-      "planPopular": "Only one plan can have the \"Most popular\" badge."
+      "planPopular": "Only one plan can have the \"Most popular\" badge.",
+      "saleDates": "A sale needs a start day and an end day, and the end cannot be before the start.",
+      "salePrice": "A sale price must be above 0 and below the normal price."
     },
     "view": "View"
   },
@@ -342,7 +356,8 @@
     "fields": "Extra fields in the record",
     "fieldsNote": "Separate with commas, for example: Brand, Notes",
     "modalNew": "New part",
-    "modalEdit": "Edit part"
+    "modalEdit": "Edit part",
+    "legacyNote": "Heads up: this list is the older parts table. The app's reminders now take their intervals from its newer list of 228 jobs, so changing a number here does not change a new car's reminders yet."
   },
   "types": {
     "title": "Car types",
@@ -417,7 +432,20 @@
     "lockTitle": "When a plan doesn't include it",
     "lockHide": "Hide it completely (otherwise it shows locked with a Subscribe button)",
     "lockAr": "Message in Arabic (optional)",
-    "lockEn": "Message in English (optional)"
+    "lockEn": "Message in English (optional)",
+    "sale": {
+      "title": "Sale",
+      "monthly": "Sale price per month",
+      "yearly": "Sale price per year",
+      "from": "Starts (Cairo day)",
+      "to": "Ends (end of this day)",
+      "nameAr": "Sale name (Arabic)",
+      "nameEn": "Sale name (English)",
+      "hint": "Leave both prices empty for no sale. The percentage is worked out from the two prices (rounded down). The first payment only; renewals use the normal price.",
+      "soon": "not started yet",
+      "live": "live now",
+      "over": "ended"
+    }
   },
   "pages": {
     "title": "Pages",
@@ -758,6 +786,7 @@
       "body_ar": "Message (Arabic)",
       "title_en": "Title (English)",
       "body_en": "Message (English)",
+      "noPicked": "No one chosen yet",
       "hintEn": "English is optional: when empty, English-language users see the Arabic text.",
       "audience": "Send to",
       "all": "All users",
@@ -817,5 +846,108 @@
     "save": "Save card",
     "en": "English",
     "ar": "Arabic"
+  },
+  "fuel": {
+    "title": "Petrol prices",
+    "sub": "Used to estimate litres in the app",
+    "info": "Set the price per litre for each petrol grade. The app uses it to fill in the litres when someone logs a fuel expense (amount divided by price). Every change is kept in the history and in the audit log. Until a price is set, the app leaves litres empty.",
+    "grade": "Petrol",
+    "unit": "EGP / litre",
+    "price": "Price per litre (EGP)",
+    "save": "Save price",
+    "saved": "Price saved.",
+    "never": "No price set yet",
+    "history": "Recent changes",
+    "err": {
+      "forbidden": "Only the owner and admins can change prices.",
+      "price": "Enter a price above 0 (for example 19.25).",
+      "save": "We couldn't save right now. Try again."
+    }
+  },
+  "payments": {
+    "title": "Payments",
+    "sub": "How people pay for Pro, on each platform",
+    "info": "Pro is switched on only when a payment is confirmed: by Paymob's secure message, or by you approving a bank transfer. The price, the sale and the coupon are always worked out on the server.",
+    "saved": "Saved.",
+    "liveOn": "A platform is set to LIVE: real money. The payment page refuses until the live keys are on the server.",
+    "platform": {
+      "ios": "iPhone",
+      "android": "Android",
+      "web": "Website"
+    },
+    "storeWarn": "Careful: Apple and Google require their own in-app billing for digital subscriptions. Turning payments on in the store app can get the app rejected. Keep Off unless you accept that risk.",
+    "provider": "How to pay",
+    "providers": {
+      "off": "Off (everything free)",
+      "paymob": "Paymob",
+      "manual": "Manual transfer"
+    },
+    "mode": "Mode",
+    "test": "Test (no real money)",
+    "liveMode": "Live (real money)",
+    "methods": {
+      "card": "Card",
+      "wallet": "Wallet",
+      "instapay": "InstaPay"
+    },
+    "confirm": "To choose Live with Paymob, type LIVE",
+    "save": "Save",
+    "manualTitle": "Manual transfer instructions",
+    "manualHint": "Shown to the user on the payment page: the account, InstaPay address or where to hand cash. Do not put anything secret here.",
+    "noteAr": "Instructions (Arabic)",
+    "noteEn": "Instructions (English)",
+    "pendingTitle": "Transfers waiting for you",
+    "pendingNone": "Nothing waiting.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "listTitle": "Latest payments",
+    "listNone": "No payments yet.",
+    "date": "Date",
+    "amount": "Amount",
+    "plan": "Plan",
+    "how": "How",
+    "status": "Status",
+    "egp": "EGP",
+    "year": "year",
+    "month": "month",
+    "refund": "Mark refunded",
+    "refundNote": "A refund returns the money in Paymob's own dashboard (or by hand for a transfer). Here the record is marked and the plan ends now.",
+    "statuses": {
+      "pending": "Waiting",
+      "paid": "Paid",
+      "failed": "Failed",
+      "cancelled": "Cancelled",
+      "refunded": "Refunded",
+      "rejected": "Rejected"
+    },
+    "couponsTitle": "Coupon codes",
+    "code": "Code",
+    "percent": "Percent off",
+    "allPlans": "All plans",
+    "max": "Max uses",
+    "from": "From",
+    "to": "Until",
+    "active": "Active",
+    "off": "Off",
+    "saveCoupon": "Save coupon",
+    "delete": "Delete",
+    "used": "used",
+    "couponsNone": "No coupons.",
+    "err": {
+      "save": "Could not save.",
+      "forbidden": "You cannot change payments.",
+      "methods": "Pick at least one payment method.",
+      "liveConfirm": "Type LIVE to switch Paymob to real money.",
+      "state": "That payment cannot be changed that way.",
+      "coupon": "Code: 3 to 20 letters or digits; percent 1 to 100."
+    }
+  },
+  "places": {
+    "title": "Where people log",
+    "sub": "Areas of about 10 km, last 12 months",
+    "info": "Only people who switched on \"Add the place to my records\" in the app appear here. An area shows only when it has at least 3 records, so no one can be picked out.",
+    "none": "Nothing to show yet.",
+    "records": "records",
+    "people": "people"
   }
 }

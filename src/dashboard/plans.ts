@@ -11,11 +11,11 @@ export const ENTITLEMENTS = [
   { key: "share_history", kind: "boolean", group: "features", live: true },
   { key: "export", kind: "boolean", group: "features", live: true },
   { key: "widgets", kind: "boolean", group: "features", live: true },
+  { key: "family_garage", kind: "boolean", group: "features", live: true },
   { key: "year_insights", kind: "boolean", group: "coming", live: false },
   { key: "custom_reminders", kind: "boolean", group: "coming", live: false },
   { key: "sale_report", kind: "boolean", group: "coming", live: false },
-  { key: "family_garage", kind: "boolean", group: "coming", live: false },
-  { key: "priority_support", kind: "boolean", group: "coming", live: false },
+    { key: "priority_support", kind: "boolean", group: "coming", live: false },
 ] as const;
 
 export const GROUPS = ["limits", "features", "coming"] as const;

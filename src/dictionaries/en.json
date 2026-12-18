@@ -59,13 +59,16 @@
       "receipt_photos": "Receipt photos",
       "share_history": "Share your car's history",
       "export": "Export records",
-      "widgets": "Home screen widgets"
+      "widgets": "Home screen widgets",
+      "family_garage": "Family car (up to 5 people)"
     },
     "monthly": "Monthly",
     "yearly": "Yearly",
     "save": "Save {n}%",
     "same": "Same features as {plan}",
-    "title": "Start free. Grow with your garage."
+    "title": "Start free. Grow with your garage.",
+    "off": "{n}% off",
+    "until": "until {date}"
   },
   "connect": {
     "title": "More than one car? Bestim Connect.",

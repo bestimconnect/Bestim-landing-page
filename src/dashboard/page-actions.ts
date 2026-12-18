@@ -34,14 +34,18 @@ export async function savePage(f: FormData) {
 // A link as people paste it: spaces and invisible direction marks removed, https:// added or upgraded.
 const storeLink = (f: FormData, k: string) => {
   const v = str(f, k).replace(/[\s\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, "");
-  return v && `https://${v.replace(/^https?:\/\//i, "")}`;
+  const url = v && `https://${v.replace(/^https?:\/\//i, "")}`;
+  // R3-023: only a real store address is kept ("link Bestim" pasted together would be a broken address that opens a 404 page).
+  return url && !/^https:\/\/(apps\.apple\.com|itunes\.apple\.com|play\.google\.com|appgallery\.huawei\.com|appgallery\.cloud\.huawei\.com)\/[^\s]+$/i.test(url) ? null : url;
 };
 
 // Store links: the database function checks the role and the https:// rule, and logs the change.
 export async function saveStoreLinks(f: FormData) {
   const { supabase, role } = await requireAdmin();
   if (!canEdit(role)) fail(LIST, "forbidden");
-  const { error } = await supabase.rpc("set_store_links", { ios: storeLink(f, "ios"), android: storeLink(f, "android"), gallery: storeLink(f, "gallery") });
+  const links = { ios: storeLink(f, "ios"), android: storeLink(f, "android"), gallery: storeLink(f, "gallery") };
+  if (Object.values(links).some((v) => v === null)) redirect(`${LIST}?stores=error&why=bad_link`);
+  const { error } = await supabase.rpc("set_store_links", links as { ios: string; android: string; gallery: string });
   if (error) {
     console.error("set_store_links", error.code, error.message);
     redirect(`${LIST}?stores=error&why=${encodeURIComponent(error.code ?? "")}`);

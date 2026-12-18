@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Phone } from "@/components/Phone";
 import { StoreBadges } from "@/components/StoreBadges";
 import { screen, type ScreenName } from "@/screens";
 import type { Dictionary, Locale } from "@/lib/i18n";
@@ -22,9 +22,7 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           <div aria-hidden className="absolute inset-0 overflow-hidden [container-type:size] [mask-image:linear-gradient(to_bottom,black_75%,transparent)]">
             <div className="flex items-start justify-center pt-4 [--phone:min(62cqh,11rem)] md:[--phone:min(62cqh,18rem)]">
               {fan.map(({ name, className }) => (
-                <div key={name} className={`shrink-0 overflow-hidden rounded-[2.25rem] border-[7px] border-ink bg-card shadow-float ${className}`}>
-                  <Image src={screen(lang, name)} alt="" priority className="block h-auto w-full" sizes="(max-width: 768px) 190px, 260px" />
-                </div>
+                <Phone key={name} src={screen(lang, name)} priority sizes="(max-width: 768px) 190px, 290px" className={`shrink-0 ${className}`} />
               ))}
             </div>
           </div>
@@ -44,7 +42,7 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             {t.title} <span className="block text-[#8a928e]">{t.accent}</span>
           </h1>
           <p className="mx-auto mt-[min(1.25rem,2svh)] max-w-[62em] text-balance text-base leading-7 text-muted">{t.body}</p>
-          <StoreBadges className="mt-[min(1.75rem,3svh)] justify-center" />
+          <StoreBadges soon={dict.store.soon} className="mt-[min(1.75rem,3svh)] justify-center" />
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Phone } from "@/components/Phone";
 import { screen, type ScreenName } from "@/screens";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
@@ -11,9 +11,7 @@ export function Shots({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       <ol className="mx-auto flex max-w-6xl justify-between gap-4 overflow-x-auto border-y border-line pt-14 pb-8">
         {names.map((n, i) => (
           <li key={n} className={`flex shrink-0 flex-col items-center gap-3.5 ${i % 2 ? "mt-14" : ""}`}>
-            <div className="w-32 overflow-hidden rounded-[1.6rem] border-[5px] border-ink bg-card md:w-40">
-              <Image src={screen(lang, n)} alt="" className="block h-auto w-full" sizes="160px" />
-            </div>
+            <Phone src={screen(lang, n)} sizes="180px" className="w-36 md:w-44" />
             <p className="text-base font-bold">
               <span dir="ltr" className="me-2 text-muted">{i + 1}</span>
               {dict.appPage.shots[i]}

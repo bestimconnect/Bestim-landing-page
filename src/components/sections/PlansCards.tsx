@@ -7,9 +7,10 @@ import { Reveal } from "@/components/Motion";
 
 export type PlanCard = {
   id: string; name: string; desc: string; popular: boolean;
+  sale: { monthly: number | null; yearly: number | null; ends: string; name: string } | null;
   monthly: number | null; yearly: number | null; caption: string; lines: string[];
 };
-type Labels = { free: string; perMonth: string; perYear: string; popular: string; monthly: string; yearly: string; save: string; soon: string; cta: string };
+type Labels = { free: string; perMonth: string; perYear: string; popular: string; monthly: string; yearly: string; save: string; off: string; until: string; soon: string; cta: string };
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 
@@ -22,12 +23,23 @@ export function PlansCards({ cards, href, l }: { cards: PlanCard[]; href: string
   const price = (c: PlanCard) => {
     if (c.monthly === 0) return <span className="text-5xl font-light">{l.free}</span>;
     if (c.monthly == null) return <span className="inline-block rounded-full bg-lime px-4 py-1.5 text-sm font-semibold text-ink">{l.soon}</span>;
-    const n = on && c.yearly != null ? c.yearly : c.monthly;
+    const was = on && c.yearly != null ? c.yearly : c.monthly;
+    const s = on && c.yearly != null ? c.sale?.yearly : c.sale?.monthly;
+    const sale = s != null && s > 0 && s < was ? s : null; // same rule as the app: floor((price - sale) / price * 100)
+    const off = sale ? Math.floor(((was - sale) / was) * 100) : 0;
+    const n = sale ?? was;
     const cut = c.yearly != null ? Math.round(100 - (c.yearly / (c.monthly * 12)) * 100) : 0;
     return (
       <>
         <span className="text-5xl font-light" dir="ltr">{fmt(n)}</span>
         <span className="ms-2 text-base opacity-65">{on && c.yearly != null ? l.perYear : l.perMonth}</span>
+        {sale && (
+          <span className="mt-2 block text-sm">
+            <span className="line-through opacity-65" dir="ltr">{fmt(was)}</span>
+            {off > 0 && <span className="ms-2 rounded-full bg-lime px-2.5 py-0.5 text-xs font-semibold text-ink">{l.off.replace("{n}", String(off))}</span>}
+            <span className="ms-2 opacity-65">{[c.sale?.name, l.until.replace("{date}", c.sale!.ends)].filter(Boolean).join(" · ")}</span>
+          </span>
+        )}
         {on && cut > 0 && <span className="ms-3 rounded-full bg-lime px-2.5 py-0.5 align-middle text-xs font-semibold text-ink">{l.save.replace("{n}", String(cut))}</span>}
       </>
     );
