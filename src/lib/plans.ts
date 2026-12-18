@@ -29,7 +29,7 @@ export async function getPlans(): Promise<PlanRow[]> {
 
 const LIMITS = ["max_cars", "max_logs", "voice_per_day", "scans_per_day"] as const;
 // Only features the app already has: the proposed switches in the dashboard stay off the website until they are built.
-const FEATURES = ["receipt_photos", "share_history", "export", "widgets"] as const;
+const FEATURES = ["receipt_photos", "share_history", "export", "widgets", "family_garage"] as const;
 
 /** What a plan adds over the one before it (every line for the first plan). */
 export function planLines(t: { limit: Record<string, string>; feature: Record<string, string>; unlimited: string }, p: PlanRow, prev?: PlanRow) {
