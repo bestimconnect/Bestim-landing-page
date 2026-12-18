@@ -19,9 +19,7 @@ function SalePreview({ p, t }: { p: Plan; t: Dict }) {
   const pct = (price: number | null, sale: number | null) => (price && sale && sale < price ? Math.floor(((price - sale) / price) * 100) : null);
   const m = pct(p.price_monthly, p.sale_price_monthly), y = pct(p.price_yearly, p.sale_price_yearly);
   if (!m && !y) return null;
-  const now = Date.now();
-  const state = !p.sale_starts_at || !p.sale_ends_at ? "" : now < +new Date(p.sale_starts_at) ? t.plans.sale.soon : now < +new Date(p.sale_ends_at) ? t.plans.sale.live : t.plans.sale.over;
-  return <p className="text-xs font-semibold text-d-teal">{[m ? `${t.plans.sale.monthly}: ${p.price_monthly} → ${p.sale_price_monthly} (-${m}%)` : "", y ? `${t.plans.sale.yearly}: ${p.price_yearly} → ${p.sale_price_yearly} (-${y}%)` : "", state].filter(Boolean).join(" · ")}</p>;
+  return <p className="text-xs font-semibold text-d-teal">{[m ? `${t.plans.sale.monthly}: ${p.price_monthly} → ${p.sale_price_monthly} (-${m}%)` : "", y ? `${t.plans.sale.yearly}: ${p.price_yearly} → ${p.sale_price_yearly} (-${y}%)` : "", ""].filter(Boolean).join(" · ")}</p>;
 }
 
 export default async function PlansPage({ searchParams }: PageProps<"/dashboard/plans">) {
