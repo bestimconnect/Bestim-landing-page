@@ -135,6 +135,7 @@ export default async function PartsPage({ searchParams }: PageProps<"/dashboard/
             <p className="text-xs leading-5 text-d-muted">{t.parts.picsNote}</p>
             <Field label={t.catalog.nameAr}><input name="name_ar" required maxLength={60} defaultValue={part?.name_ar} className={input} /></Field>
             <Field label={t.catalog.nameEn}><input name="name_en" dir="ltr" required maxLength={60} defaultValue={part?.name_en} className={input} /></Field>
+            <p className="text-xs leading-5 text-d-muted">{t.parts.legacyNote}</p>
             <div className="grid gap-3 sm:grid-cols-3">
               <Field label={t.parts.intervalKm}>
                 <input name="km" type="number" min={0} step={1} dir="ltr" defaultValue={part?.default_interval_km ?? ""} className={input} />

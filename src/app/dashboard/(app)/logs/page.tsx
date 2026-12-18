@@ -9,7 +9,7 @@ import { Chip, EmptyState, PageTitle, TabNav, Table, td, th } from "@/dashboard/
 const USER_ACTIONS = ["view_user", "create_user", "create_admin", "edit_user", "change_email", "suspend_user", "unsuspend_user", "set_user_plan", "set_admin_role", "remove_admin"];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-type Audit = { id: number; created_at: string; action: string; target: string | null; detail: { admin_email?: string; name?: string } | null };
+type Audit = { id: number; admin_id: string | null; created_at: string; action: string; target: string | null; detail: { admin_email?: string; name?: string } | null };
 type Ai = { id: number; created_at: string; user_id: string | null; kind: "voice" | "scan"; ok: boolean; ms: number | null };
 
 export default async function LogsPage({ searchParams }: PageProps<"/dashboard/logs">) {
@@ -40,6 +40,9 @@ export default async function LogsPage({ searchParams }: PageProps<"/dashboard/l
   async function AuditTable() {
     const { data, count } = await supabase.from("admin_audit_log").select("*", { count: "exact" }).order("created_at", { ascending: false }).range(...range);
     const rows = (data ?? []) as Audit[];
+    // R3-026: the database functions saved admin_id but not the email in detail, so older and newer rows read the email from the admins list.
+    const { data: admins } = await supabase.rpc("admin_list_admins");
+    const emailOf = new Map(((admins ?? []) as { user_id: string; email: string }[]).map((a) => [a.user_id, a.email]));
     if (!rows.length && page > 1) redirect(`/dashboard/logs?tab=${tab}`);
     if (!rows.length) return <EmptyState>{t.logs.empty}</EmptyState>;
     return (
@@ -52,7 +55,7 @@ export default async function LogsPage({ searchParams }: PageProps<"/dashboard/l
             {rows.map((r) => (
               <tr key={r.id}>
                 <td className={td}>{fmtDate(lang, r.created_at, true)}</td>
-                <td className={td} dir="ltr">{r.detail?.admin_email ?? "—"}</td>
+                <td className={td} dir="ltr">{r.detail?.admin_email ?? (r.admin_id && emailOf.get(r.admin_id)) ?? "—"}</td>
                 <td className={td}>
                   <Chip tone="sky">{(t.logs as Record<string, string>)[r.action] ?? r.action}</Chip>
                 </td>

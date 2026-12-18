@@ -1,4 +1,5 @@
 import { CirclePause, CirclePlay, Pencil, ShieldPlus, Trash2, WalletCards } from "lucide-react";
+import { ConfirmForm } from "./ConfirmForm";
 import { link, one } from "./catalog";
 import { fmtDate, fmtNum, type DashDict, type DashLang } from "./i18n";
 import { Modal } from "./Modal";
@@ -96,14 +97,14 @@ export async function UsersTab({ sp, role, me, t, lang, supabase }: {
                     <PendingLink spinner={false} href={open("user-edit", r.id)} className={iconBtn} title={u.edit} aria-label={u.edit}><Pencil {...ic} /></PendingLink>
                     <PendingLink spinner={false} href={open("user-plan", r.id)} className={iconBtn} title={u.changePlan} aria-label={u.changePlan}><WalletCards {...ic} /></PendingLink>
                     {r.id !== me && !r.admin_role && (
-                      <form action={suspendUser} className="inline-flex">
+                      <ConfirmForm action={suspendUser} className="inline-flex" ask={`${r.suspended ? u.resume : u.suspend}: ${r.email ?? r.full_name ?? ""}?`}>
                         <input type="hidden" name="here" value={here} />
                         <input type="hidden" name="id" value={r.id} />
                         <input type="hidden" name="to" value={r.suspended ? "0" : "1"} />
                         <SubmitButton className={iconBtn} title={r.suspended ? u.resume : u.suspend} aria-label={r.suspended ? u.resume : u.suspend}>
                           {r.suspended ? <CirclePlay {...ic} /> : <CirclePause {...ic} />}
                         </SubmitButton>
-                      </form>
+                      </ConfirmForm>
                     )}
                     {isOwner && !r.admin_role && <PendingLink spinner={false} href={open("user-admin", r.id)} className={iconBtn} title={u.makeAdmin} aria-label={u.makeAdmin}><ShieldPlus {...ic} /></PendingLink>}
                     {isOwner && r.id !== me && !r.admin_role && <PendingLink spinner={false} href={open("user-delete", r.id)} className={`${iconBtn} hover:!text-d-danger`} title={u.delete} aria-label={u.delete}><Trash2 {...ic} /></PendingLink>}

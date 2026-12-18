@@ -342,7 +342,8 @@
     "fields": "Extra fields in the record",
     "fieldsNote": "Separate with commas, for example: Brand, Notes",
     "modalNew": "New part",
-    "modalEdit": "Edit part"
+    "modalEdit": "Edit part",
+    "legacyNote": "Heads up: this list is the older parts table. The app's reminders now take their intervals from its newer list of 228 jobs, so changing a number here does not change a new car's reminders yet."
   },
   "types": {
     "title": "Car types",
