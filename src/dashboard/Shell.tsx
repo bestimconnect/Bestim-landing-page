@@ -65,7 +65,7 @@ export async function Shell({ email, role, children }: { email: string; role: st
 
         <Nav items={items} />
 
-        <div className="flex flex-wrap items-center gap-x-1 gap-y-2 md:mt-auto md:flex-col md:items-stretch md:gap-1 md:border-t md:border-d-line md:pt-5">
+        <div className="flex flex-wrap items-center gap-x-1 gap-y-2 md:mt-auto md:flex-col md:flex-nowrap md:items-stretch md:gap-1 md:border-t md:border-d-line md:pt-5">
           <div
             title={`${email} · ${roleLabel}`}
             className="flex min-w-0 items-center gap-3 rounded-2xl bg-d-paper p-2.5 md:mb-2 md:group-data-[collapsed=true]:justify-center md:group-data-[collapsed=true]:bg-transparent md:group-data-[collapsed=true]:p-0"
@@ -73,7 +73,7 @@ export async function Shell({ email, role, children }: { email: string; role: st
             <Avatar text={email} className="size-11 bg-lime text-lg text-ink" />
             <div className={`min-w-0 ${hideWhenCollapsed}`}>
               <p className="truncate text-sm font-bold">{name}</p>
-              <p dir="ltr" className="truncate text-xs text-d-muted rtl:text-end">{email}</p>
+              <p dir="ltr" className="break-all text-xs text-d-muted rtl:text-end">{email}</p>
               <span className="mt-1 inline-block rounded-full bg-lime px-2.5 py-0.5 text-[11px] font-semibold text-ink">{roleLabel}</span>
             </div>
           </div>

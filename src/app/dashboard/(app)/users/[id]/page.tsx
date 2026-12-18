@@ -170,7 +170,7 @@ export default async function UserPage({ params, searchParams }: PageProps<"/das
             <tbody>
               {logs.rows.map((l, i) => (
                 <tr key={i}>
-                  <td className={`${td} font-semibold`}>{l.title}</td>
+                  <td className={`${td} font-semibold`}>{(lang === "en" && l.title_en) || l.title}</td>
                   <td className={td}>{fmtDate(lang, l.service_date)}</td>
                   <td className={td}>{l.cost != null ? `${fmtNum(l.cost)} ${l.currency}` : "—"}</td>
                   <td className={td}>

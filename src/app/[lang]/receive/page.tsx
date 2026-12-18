@@ -32,7 +32,7 @@ export default async function ReceivePage({ params }: PageProps<"/[lang]/receive
 
       <section className="mt-12">
         <h2 className="text-2xl font-semibold">{t.noApp}</h2>
-        <StoreBadges className="mt-6" />
+        <StoreBadges soon={dict.store.soon} className="mt-6" />
       </section>
 
       <section className="mt-12">

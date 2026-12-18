@@ -7,7 +7,7 @@ import { searchUsers, sendPush } from "./push-actions";
 import { btnLime, Field, input } from "./ui";
 
 type Picked = { id: string; name: string; email: string };
-type Labels = Record<"title_ar" | "body_ar" | "title_en" | "body_en" | "audience" | "all" | "selected" | "search" | "none" | "confirm" | "send" | "hintEn" | "tap" | "screen" | "link" | "linkPh", string> & { screens: Record<string, string> };
+type Labels = Record<"title_ar" | "body_ar" | "title_en" | "body_en" | "audience" | "all" | "selected" | "search" | "none" | "noPicked" | "confirm" | "send" | "hintEn" | "tap" | "screen" | "link" | "linkPh", string> & { screens: Record<string, string> };
 type Tap = "none" | "screen" | "link";
 export type Prefill = { title_ar: string; body_ar: string; title_en: string; body_en: string; action: Tap; screen: string; link: string; audience: "all" | "selected"; picked: Picked[] };
 
@@ -76,7 +76,7 @@ export function ComposeForm({ l, total, from }: { l: Labels; total: number; from
               </ul>
             )}
             <div className="flex flex-wrap gap-2">
-              {picked.length === 0 && <span className="text-sm text-d-muted">{l.none}</span>}
+              {picked.length === 0 && <span className="text-sm text-d-muted">{l.noPicked}</span>}
               {picked.map((p) => (
                 <span key={p.id} className="inline-flex items-center gap-1.5 rounded-full bg-d-mint px-3 py-1.5 text-sm font-semibold">
                   <input type="hidden" name="user" value={p.id} />

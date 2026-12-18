@@ -1,4 +1,5 @@
 {
+  "notFound": { "title": "This page does not exist", "back": "Back to the dashboard" },
   "meta": {
     "title": "Dashboard"
   },
@@ -785,6 +786,7 @@
       "body_ar": "Message (Arabic)",
       "title_en": "Title (English)",
       "body_en": "Message (English)",
+      "noPicked": "No one chosen yet",
       "hintEn": "English is optional: when empty, English-language users see the Arabic text.",
       "audience": "Send to",
       "all": "All users",

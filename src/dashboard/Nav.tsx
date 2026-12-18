@@ -2,14 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 // Client component only so the current page can be highlighted.
 export type NavItem = { href: string; label: string; icon: ReactNode; exact?: boolean } | { heading: string };
 export function Nav({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
+  // On a phone the menu is one scrolling row: bring the open page into view.
+  const list = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    list.current?.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [pathname]);
   return (
-    <ul className="flex gap-1 overflow-x-auto md:flex-col">
+    <ul ref={list} className="flex gap-1 overflow-x-auto md:flex-col">
       {items.map((item) => {
         if ("heading" in item) {
           return (

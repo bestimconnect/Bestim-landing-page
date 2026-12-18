@@ -35,7 +35,7 @@ export async function UsersTab({ sp, role, me, t, lang, supabase }: {
   const here = link(PATH, base);
   const open = (m: string, id?: string) => link(PATH, { ...base, modal: m, id });
   const row = rows.find((r) => r.id === one(sp.id));
-  const plans = modal === "user-plan" && row ? (((await supabase.from("plans").select("id,name_ar,name_en,is_default,is_active").order("sort")).data ?? []) as Plan[]) : [];
+  const plans = ((await supabase.from("plans").select("id,name_ar,name_en,is_default,is_active").order("sort")).data ?? []) as Plan[];
   const planName = (id: string | null) => {
     if (!id) return "—";
     const p = plans.find((x) => x.id === id);
@@ -83,7 +83,7 @@ export async function UsersTab({ sp, role, me, t, lang, supabase }: {
                   </PendingLink>
                 </td>
                 <td className={td}><span dir="ltr" className="inline-block max-w-56 truncate align-middle">{r.email ?? "—"}</span></td>
-                <td className={td}>{r.plan_id ?? "—"}</td>
+                <td className={td}>{planName(r.plan_id)}</td>
                 <td className={td}>
                   <Chip tone={r.suspended ? "blush" : "mint"}>{r.suspended ? u.suspended : u.active}</Chip>
                   {r.admin_role && <span className="ms-2"><Chip tone="sky">{roleName(r.admin_role)}</Chip></span>}

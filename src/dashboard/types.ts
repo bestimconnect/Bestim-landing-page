@@ -53,7 +53,7 @@ export type UserDetail = {
   corrections: number;
   vehicles: { make: string; model: string; year: number | null; odometer: number | null; unit: string; primary: boolean; locked: boolean }[];
   deletion_requested_at: string | null;
-  recent_logs: { title: string; service_date: string; cost: number | null; currency: string; source: string; status: string }[];
+  recent_logs: { title: string; title_en?: string | null; service_date: string; cost: number | null; currency: string; source: string; status: string }[];
   ai_days: { day: string; count: number; scans: number }[];
   plan_id: string | null;
   plan_source: string | null;

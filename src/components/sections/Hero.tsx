@@ -44,7 +44,7 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             {t.title} <span className="block text-[#8a928e]">{t.accent}</span>
           </h1>
           <p className="mx-auto mt-[min(1.25rem,2svh)] max-w-[62em] text-balance text-base leading-7 text-muted">{t.body}</p>
-          <StoreBadges className="mt-[min(1.75rem,3svh)] justify-center" />
+          <StoreBadges soon={dict.store.soon} className="mt-[min(1.75rem,3svh)] justify-center" />
         </div>
       </div>
     </section>
