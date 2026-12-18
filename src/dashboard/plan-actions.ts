@@ -28,7 +28,7 @@ async function begin(f: FormData) {
 
 // Database refusals (plans.sql) -> the friendly codes in catalog.err.
 const dbCode = (e: { code?: string; message?: string }) =>
-  e.message?.includes("plans_max") ? "planMax" : e.message?.includes("plans_default_required") ? "planDefault" : e.code === "23503" ? "planInUse" : e.code === "23505" ? "dup" : "save";
+  e.message?.includes("plans_sale_rules") ? "salePrice" : e.message?.includes("plans_max") ? "planMax" : e.message?.includes("plans_default_required") ? "planDefault" : e.code === "23503" ? "planInUse" : e.code === "23505" ? "dup" : "save";
 
 export async function savePlan(f: FormData) {
   const { supabase, here } = await begin(f);
@@ -97,10 +97,24 @@ export async function savePlans(f: FormData) {
     for (const e of ENTITLEMENTS) {
       entitlements[e.key] = e.kind === "boolean" ? f.get(`${id}.${e.key}`) === "on" : whole(`${id}.${e.key}`, 10_000_000);
     }
+    // Sale (item 7): two prices below the normal ones plus two dates (Cairo days). The percent is never typed; the app works it out.
+    const sm = whole(`${id}.sale_price_monthly`, 1_000_000), sy = whole(`${id}.sale_price_yearly`, 10_000_000);
+    const d1 = str(f, `${id}.sale_start`), d2 = str(f, `${id}.sale_end`);
+    const okDay = (d: string) => /^\d{4}-\d{2}-\d{2}$/.test(d);
+    const pm = whole(`${id}.price_monthly`, 1_000_000), py = whole(`${id}.price_yearly`, 10_000_000);
+    const saleOn = sm != null || sy != null;
+    if (saleOn && (!okDay(d1) || !okDay(d2) || d2 < d1)) fail(here, "saleDates");
+    if ((sm != null && (sm <= 0 || pm == null || sm >= pm)) || (sy != null && (sy <= 0 || py == null || sy >= py))) fail(here, "salePrice");
+    const sale = {
+      sale_price_monthly: sm, sale_price_yearly: sy,
+      sale_starts_at: saleOn ? `${d1}T00:00:00${cairoOffset(d1)}` : null,
+      sale_ends_at: saleOn ? `${d2}T23:59:59${cairoOffset(d2)}` : null,
+      sale_name_ar: saleOn ? text(`${id}.sale_name_ar`, 60).slice(0, 60) : "", sale_name_en: saleOn ? text(`${id}.sale_name_en`, 60).slice(0, 60) : "",
+    };
     return {
       id,
       body: {
-        ...row, entitlements,
+        ...row, ...sale, entitlements,
         price_monthly: whole(`${id}.price_monthly`, 1_000_000), price_yearly: whole(`${id}.price_yearly`, 10_000_000),
         trial_days: whole(`${id}.trial_days`, 90) ?? 0,
         is_active: f.get(`${id}.is_active`) === "on", is_popular: popular[0] === id, is_default: str(f, "default") === id,
@@ -113,6 +127,7 @@ export async function savePlans(f: FormData) {
     if (error) fail(here, dbCode(error));
     if (!data?.length) fail(here, "forbidden");
   }
+  await supabase.rpc("admin_log", { p_action: "plans_saved", p_target: "plans", p_detail: Object.fromEntries(rows.map((r) => [r.id, { price: [r.body.price_monthly, r.body.price_yearly], sale: [r.body.sale_price_monthly, r.body.sale_price_yearly], ends: r.body.sale_ends_at }])) });
 
   // Lock rules: a row only exists while it says something (hidden, or a message).
   const keep: { id: string; hidden: boolean; msg_ar: string; msg_en: string }[] = [];

@@ -65,7 +65,9 @@
     "yearly": "Yearly",
     "save": "Save {n}%",
     "same": "Same features as {plan}",
-    "title": "Start free. Grow with your garage."
+    "title": "Start free. Grow with your garage.",
+    "off": "{n}% off",
+    "until": "until {date}"
   },
   "connect": {
     "title": "More than one car? Bestim Connect.",

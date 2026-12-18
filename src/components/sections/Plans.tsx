@@ -16,11 +16,12 @@ export async function Plans({ lang, dict, bare }: { lang: Locale; dict: Dictiona
     return {
       id: p.id, name: name(i), desc: ar ? p.desc_ar : p.desc_en, popular: p.is_popular,
       monthly: p.price_monthly, yearly: p.price_yearly,
+      sale: p.sale ? { monthly: p.sale.monthly, yearly: p.sale.yearly, ends: new Date(p.sale.ends).toLocaleDateString(ar ? "ar-EG-u-nu-latn" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Cairo" }), name: (JSON.parse(p.sale.name) as string[])[ar ? 0 : 1] } : null,
       caption: i > 0 ? t[lines.length ? "everything" : "same"].replace("{plan}", name(i - 1)) : t.includes,
       lines,
     };
   });
-  const l = { free: t.free, perMonth: t.perMonth, perYear: t.perYear, popular: t.popular, monthly: t.monthly, yearly: t.yearly, save: t.save, soon: dict.store.soon, cta: dict.nav.download };
+  const l = { free: t.free, perMonth: t.perMonth, perYear: t.perYear, popular: t.popular, monthly: t.monthly, yearly: t.yearly, save: t.save, off: t.off, until: t.until, soon: dict.store.soon, cta: dict.nav.download };
 
   return (
     <section id="plans" className={`px-4 ${bare ? "" : "pt-20 md:pt-32"}`}>

@@ -73,6 +73,12 @@ export type Plan = {
   price_monthly: number | null;
   price_yearly: number | null;
   trial_days: number;
+  sale_price_monthly: number | null;
+  sale_price_yearly: number | null;
+  sale_starts_at: string | null;
+  sale_ends_at: string | null;
+  sale_name_ar: string;
+  sale_name_en: string;
   entitlements: Record<string, number | boolean | null>;
 };
 

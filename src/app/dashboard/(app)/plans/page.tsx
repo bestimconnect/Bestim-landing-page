@@ -11,6 +11,19 @@ import { btnLime, CatalogForm, Chip, EmptyState, Field, Flash, InfoBanner, input
 const PATH = "/dashboard/plans";
 type Dict = Awaited<ReturnType<typeof getDash>>["t"];
 
+// Cairo calendar day of a stored time ("" when none).
+const cairoDay = (iso: string | null) => (iso ? new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date(iso)) : "");
+
+// What the sale will look like: the percent is worked out here exactly as the app does it (rounded down).
+function SalePreview({ p, t }: { p: Plan; t: Dict }) {
+  const pct = (price: number | null, sale: number | null) => (price && sale && sale < price ? Math.floor(((price - sale) / price) * 100) : null);
+  const m = pct(p.price_monthly, p.sale_price_monthly), y = pct(p.price_yearly, p.sale_price_yearly);
+  if (!m && !y) return null;
+  const now = Date.now();
+  const state = !p.sale_starts_at || !p.sale_ends_at ? "" : now < +new Date(p.sale_starts_at) ? t.plans.sale.soon : now < +new Date(p.sale_ends_at) ? t.plans.sale.live : t.plans.sale.over;
+  return <p className="text-xs font-semibold text-d-teal">{[m ? `${t.plans.sale.monthly}: ${p.price_monthly} → ${p.sale_price_monthly} (-${m}%)` : "", y ? `${t.plans.sale.yearly}: ${p.price_yearly} → ${p.sale_price_yearly} (-${y}%)` : "", state].filter(Boolean).join(" · ")}</p>;
+}
+
 export default async function PlansPage({ searchParams }: PageProps<"/dashboard/plans">) {
   const { supabase, role } = await requireAdmin();
   const { t, lang } = await getDash();
@@ -72,6 +85,19 @@ export default async function PlansPage({ searchParams }: PageProps<"/dashboard/
                     <Field label={t.plans.priceYearly}><input name={`${p.id}.price_yearly`} type="number" min={0} dir="ltr" defaultValue={num(p.price_yearly)} className={input} /></Field>
                   </div>
                   <p className="-mt-1 text-xs text-d-muted">{t.plans.priceHint}</p>
+                  <div className="grid gap-2.5 rounded-2xl bg-d-paper p-3">
+                    <p className="text-sm font-bold">{t.plans.sale.title}</p>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <Field label={t.plans.sale.monthly}><input name={`${p.id}.sale_price_monthly`} type="number" min={1} dir="ltr" defaultValue={num(p.sale_price_monthly)} className={input} /></Field>
+                      <Field label={t.plans.sale.yearly}><input name={`${p.id}.sale_price_yearly`} type="number" min={1} dir="ltr" defaultValue={num(p.sale_price_yearly)} className={input} /></Field>
+                      <Field label={t.plans.sale.from}><input name={`${p.id}.sale_start`} type="date" dir="ltr" defaultValue={cairoDay(p.sale_starts_at)} className={input} /></Field>
+                      <Field label={t.plans.sale.to}><input name={`${p.id}.sale_end`} type="date" dir="ltr" defaultValue={cairoDay(p.sale_ends_at)} className={input} /></Field>
+                      <Field label={t.plans.sale.nameAr}><input name={`${p.id}.sale_name_ar`} maxLength={60} defaultValue={p.sale_name_ar} className={input} /></Field>
+                      <Field label={t.plans.sale.nameEn}><input name={`${p.id}.sale_name_en`} dir="ltr" maxLength={60} defaultValue={p.sale_name_en} className={input} /></Field>
+                    </div>
+                    <p className="text-xs text-d-muted">{t.plans.sale.hint}</p>
+                    <SalePreview p={p} t={t} />
+                  </div>
                   <Field label={t.plans.trialDays}><input name={`${p.id}.trial_days`} type="number" min={0} max={90} dir="ltr" defaultValue={p.trial_days} className={input} /></Field>
                   <label className="flex items-center justify-between text-sm font-semibold">{t.plans.active}<input type="checkbox" name={`${p.id}.is_active`} defaultChecked={p.is_active} className="size-5 accent-d-teal" /></label>
                   <label className="flex items-center justify-between text-sm font-semibold">{t.plans.popular}<input type="checkbox" name={`${p.id}.is_popular`} defaultChecked={p.is_popular} className="size-5 accent-d-teal" /></label>
