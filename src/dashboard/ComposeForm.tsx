@@ -8,12 +8,17 @@ import { btnLime, Field, input } from "./ui";
 
 type Picked = { id: string; name: string; email: string };
 type Labels = Record<"title_ar" | "body_ar" | "title_en" | "body_en" | "audience" | "all" | "selected" | "search" | "none" | "noPicked" | "confirm" | "send" | "hintEn" | "tap" | "screen" | "link" | "linkPh", string> & { screens: Record<string, string> };
+type When = Record<"when" | "now" | "schedule" | "repeat" | "start" | "time" | "everyN" | "monthDay" | "end" | "max" | "save" | "cairo", string> & { repeats: Record<string, string>; days: string[] };
 type Tap = "none" | "screen" | "link";
-export type Prefill = { title_ar: string; body_ar: string; title_en: string; body_en: string; action: Tap; screen: string; link: string; audience: "all" | "selected"; picked: Picked[] };
+export type Prefill = { title_ar: string; body_ar: string; title_en: string; body_en: string; action: Tap; screen: string; link: string; audience: "all" | "selected"; picked: Picked[];
+  schedule?: { id: string; repeat: string; every_n: number | null; week_days: number[]; month_day: number | null; at_time: string; start_date: string; end_date: string | null; max_count: number | null } };
 
 // The compose form: Arabic text (required), English text (optional), everyone or chosen users. Chosen users are looked up by
 // name or email and kept as tags (hidden inputs named "user"). Sending to everyone needs the box that shows the user count.
-export function ComposeForm({ l, total, from }: { l: Labels; total: number; from?: Prefill }) {
+export function ComposeForm({ l, w, total, from }: { l: Labels; w: When; total: number; from?: Prefill }) {
+  const s = from?.schedule;
+  const [when, setWhen] = useState<"now" | "schedule">(s ? "schedule" : "now");
+  const [repeat, setRepeat] = useState(s?.repeat ?? "once");
   const [audience, setAudience] = useState<"all" | "selected">(from?.audience ?? "selected"); // starts on the safe choice
   const [picked, setPicked] = useState<Picked[]>(from?.picked ?? []);
   const [hits, setHits] = useState<Picked[]>([]);
@@ -93,7 +98,49 @@ export function ComposeForm({ l, total, from }: { l: Labels; total: number; from
           </label>
         )}
       </fieldset>
-      <SubmitButton className={`${btnLime} justify-self-start`}>{l.send}</SubmitButton>
+      <fieldset className="grid gap-3 rounded-3xl border border-d-line p-4">
+        <legend className="px-2 text-[13px] font-semibold">{w.when}</legend>
+        <div className="flex gap-2">
+          {(["now", "schedule"] as const).map((a) => (
+            <label key={a} className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold ${when === a ? "border-transparent bg-d-ink text-white" : "border-d-line bg-d-card"}`}>
+              <input type="radio" name="when" value={a} checked={when === a} onChange={() => setWhen(a)} className="sr-only" />
+              {w[a]}
+            </label>
+          ))}
+        </div>
+        {when === "schedule" && (
+          <div className="grid gap-3 sm:grid-cols-2">
+            {s && <input type="hidden" name="schedule_id" value={s.id} />}
+            <Field label={w.repeat}>
+              <select name="repeat" value={repeat} onChange={(e) => setRepeat(e.target.value)} className={input}>
+                {Object.entries(w.repeats).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              </select>
+            </Field>
+            <Field label={`${w.time} (${w.cairo})`}><input type="time" name="at_time" required defaultValue={s?.at_time.slice(0, 5)} className={input} /></Field>
+            <Field label={w.start}><input type="date" name="start_date" required defaultValue={s?.start_date} className={input} /></Field>
+            {repeat === "every_n" && <Field label={w.everyN}><input type="number" name="every_n" required min={1} max={365} defaultValue={s?.every_n ?? 2} className={input} /></Field>}
+            {repeat === "monthly" && <Field label={w.monthDay}><input type="number" name="month_day" required min={1} max={31} defaultValue={s?.month_day ?? 1} className={input} /></Field>}
+            {repeat === "weekly" && (
+              <div className="flex flex-wrap gap-2 sm:col-span-2">
+                {/* Saturday first; the value is the database's day number (0 = Sunday). */}
+                {[6, 0, 1, 2, 3, 4, 5].map((d) => (
+                  <label key={d} className="flex items-center gap-1.5 rounded-full border border-d-line px-3 py-2 text-sm font-semibold">
+                    <input type="checkbox" name="week_day" value={d} defaultChecked={s?.week_days.includes(d)} />
+                    {w.days[d]}
+                  </label>
+                ))}
+              </div>
+            )}
+            {repeat !== "once" && (
+              <>
+                <Field label={w.end}><input type="date" name="end_date" defaultValue={s?.end_date ?? ""} className={input} /></Field>
+                <Field label={w.max}><input type="number" name="max_count" min={1} defaultValue={s?.max_count ?? ""} className={input} /></Field>
+              </>
+            )}
+          </div>
+        )}
+      </fieldset>
+      <SubmitButton className={`${btnLime} justify-self-start`}>{when === "schedule" ? w.save : l.send}</SubmitButton>
     </form>
   );
 }

@@ -5,8 +5,8 @@
 export const ENTITLEMENTS = [
   { key: "max_cars", kind: "number", group: "limits", live: true },
   { key: "max_logs", kind: "number", group: "limits", live: true },
-  { key: "voice_per_day", kind: "number", group: "limits", live: true },
-  { key: "scans_per_day", kind: "number", group: "limits", live: true },
+  { key: "voice_per_month", kind: "number", group: "limits", live: true },
+  { key: "scans_per_month", kind: "number", group: "limits", live: true },
   { key: "receipt_photos", kind: "boolean", group: "features", live: true },
   { key: "share_history", kind: "boolean", group: "features", live: true },
   { key: "export", kind: "boolean", group: "features", live: true },

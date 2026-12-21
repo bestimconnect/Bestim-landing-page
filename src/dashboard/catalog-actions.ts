@@ -10,7 +10,7 @@ import { requireAdmin } from "./session";
 type Db = Awaited<ReturnType<typeof requireAdmin>>["supabase"];
 type Pic = { col: string; field: string; dir: string; tag?: string };
 
-const SAFE = /^\/dashboard\/(cars|parts|types)(\?[\w=&%.+-]*)?$/;
+const SAFE = /^\/dashboard\/(cars|parts|types|reminders)(\?[\w=&%.+-]*)?$/;
 const safe = (v: FormDataEntryValue | null, fallback = "/dashboard") => (typeof v === "string" && SAFE.test(v) ? v : fallback);
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 function fail(here: string, code: string): never {
@@ -196,4 +196,19 @@ export async function deleteRow(f: FormData) {
   if (files.length) await supabase.storage.from("catalog").remove(files); // best effort
   revalidatePath("/dashboard", "layout");
   redirect(list);
+}
+
+export async function saveJobInterval(f: FormData) {
+  const { supabase, here } = await begin(f);
+  const id = idOf(f);
+  const mode = str(f, "mode");
+  const km = mode === "km" || mode === "both" ? num(f, "km") : null;
+  const months = mode === "time" || mode === "both" ? num(f, "months") : null;
+  // A chosen rule needs its number; NaN and 0 are refused too.
+  const bad = !id || !["both", "km", "time", "off"].includes(mode) || ((mode === "km" || mode === "both") && !km) || ((mode === "time" || mode === "both") && !months);
+  if (bad) fail(here, "number");
+  const { error } = await supabase.rpc("admin_set_job_interval", { p_job: id, p_km: km, p_months: months });
+  if (error) fail(here, "save");
+  revalidatePath("/dashboard", "layout");
+  redirect(here);
 }

@@ -357,7 +357,7 @@
     "fieldsNote": "Separate with commas, for example: Brand, Notes",
     "modalNew": "New part",
     "modalEdit": "Edit part",
-    "legacyNote": "Heads up: this list is the older parts table. The app's reminders now take their intervals from its newer list of 228 jobs, so changing a number here does not change a new car's reminders yet."
+    "legacyNote": "This is the older parts table. To change when the app reminds, use Reminder rules."
   },
   "types": {
     "title": "Car types",
@@ -401,8 +401,8 @@
     "ent": {
       "max_cars": "Max cars",
       "max_logs": "Max records",
-      "voice_per_day": "Voice records per day",
-      "scans_per_day": "Odometer scans per day",
+      "voice_per_month": "Voice records per month",
+      "scans_per_month": "Odometer scans per month",
       "receipt_photos": "Receipt photos",
       "share_history": "Share history",
       "export": "Export history",
@@ -779,7 +779,9 @@
       "save": "We couldn't send it. Try again.",
       "badLink": "The link must start with https://",
       "tokens": "Couldn't look up the phones. Try again.",
-      "noPhones": "Saved in the app, but no phone is registered for push (or notifications are off)."
+      "noPhones": "Saved in the app, but no phone is registered for push (or notifications are off).",
+      "schedule": "Check the date, time and repeat settings.",
+      "past": "That time has already passed. Pick a later one."
     },
     "form": {
       "title_ar": "Title (Arabic)",
@@ -813,7 +815,61 @@
       "waiting": "Waiting {n}",
       "reason": "Reason"
     },
-    "resend": "Resend"
+    "resend": "Resend",
+    "schedule": {
+      "when": "When",
+      "now": "Send now",
+      "schedule": "Schedule",
+      "repeat": "Repeats",
+      "start": "Start date",
+      "time": "Time",
+      "cairo": "Cairo",
+      "everyN": "Every how many days",
+      "monthDay": "Day of the month",
+      "end": "End date (optional)",
+      "max": "Stop after this many sends (optional)",
+      "save": "Save schedule",
+      "repeats": {
+        "once": "Once",
+        "daily": "Every day",
+        "every_n": "Every N days",
+        "weekly": "Certain days of the week",
+        "monthly": "Every month"
+      },
+      "days": [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "list": "Scheduled",
+      "next": "Next send",
+      "count": "Times sent",
+      "status": "Status",
+      "statuses": {
+        "active": "Active",
+        "paused": "Paused",
+        "finished": "Finished"
+      },
+      "edit": "Edit",
+      "ops": {
+        "pause": "Pause",
+        "resume": "Resume",
+        "now": "Send now",
+        "delete": "Delete"
+      },
+      "ask": {
+        "pause": "Pause this schedule?",
+        "resume": "Resume this schedule?",
+        "now": "Send one extra message now?",
+        "delete": "Delete this schedule for good?"
+      },
+      "saved": "Schedule saved.",
+      "scheduledMark": "scheduled"
+    }
   },
   "card": {
     "title": "Business card",
@@ -944,10 +1000,47 @@
   },
   "places": {
     "title": "Where people log",
-    "sub": "Areas of about 10 km, last 12 months",
-    "info": "Only people who switched on \"Add the place to my records\" in the app appear here. An area shows only when it has at least 3 records, so no one can be picked out.",
+    "sub": "Where records are saved",
+    "info": "Only records of people who allowed location in the app appear here. Each point is rounded to about 100 m and never shows who saved it.",
     "none": "Nothing to show yet.",
     "records": "records",
-    "people": "people"
+    "people": "people",
+    "forbidden": "Only the owner and admins can open this page.",
+    "period": "Period",
+    "type": "Type",
+    "periods": {
+      "30": "Last 30 days",
+      "90": "Last 3 months",
+      "365": "Last 12 months"
+    },
+    "types": {
+      "all": "All",
+      "visit": "Visits",
+      "expense": "Expenses"
+    },
+    "areas": "Busiest areas (about 10 km, 3 records or more, last 12 months)",
+    "map": {
+      "clusters": "Clusters",
+      "heatmap": "Heatmap",
+      "records": "Records",
+      "people": "People",
+      "dates": "Dates"
+    }
+  },
+  "reminders": {
+    "title": "Reminders",
+    "sub": "How each job reminds: by km, by time, or whichever comes first. This is the default for every car; owners can change it for their own car.",
+    "search": "Search all jobs",
+    "find": "Search",
+    "mode": "Remind by",
+    "modes": {
+      "both": "km or time (first)",
+      "km": "km only",
+      "time": "time only",
+      "off": "no reminder"
+    },
+    "empty": "No jobs found.",
+    "err": "Could not save. Fill the number for the rule you chose.",
+    "open": "Reminder rules"
   }
 }

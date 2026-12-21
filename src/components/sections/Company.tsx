@@ -1,12 +1,10 @@
-import { Building2, Car, Wrench } from "lucide-react";
+import { Car, Wrench } from "lucide-react";
 import { Reveal } from "@/components/Motion";
 import { SectionHeading } from "@/components/SectionHeading";
-import { SectionLink } from "@/components/SectionLink";
 import type { Dictionary } from "@/lib/i18n";
-import { site } from "@/lib/site";
 
-// The company: who we are, three numbers, who we serve. The only place the site points to Bestim Connect.
-const icons = [Car, Wrench, Building2];
+// The company: who we are, three numbers, who we serve.
+const icons = [Car, Wrench];
 
 export function Company({ dict }: { dict: Dictionary }) {
   const t = dict.company;
@@ -14,7 +12,7 @@ export function Company({ dict }: { dict: Dictionary }) {
     <section id="about" className="scroll-mt-28 px-4 pt-24 md:pt-32">
       <div className="mx-auto max-w-5xl">
         <Reveal><SectionHeading title={dict.serve.title} body={t.body[0]} /></Reveal>
-        <ul className="mt-12 grid gap-4 md:grid-cols-3">
+        <ul className="mt-12 grid gap-4 md:grid-cols-2">
           {dict.serve.items.map((x, i) => {
             const Icon = icons[i];
             return (
@@ -34,7 +32,6 @@ export function Company({ dict }: { dict: Dictionary }) {
             </div>
           ))}
         </dl>
-        <p className="mt-8 text-center"><SectionLink href={site.connectUrl} external>{dict.connect.cta}</SectionLink></p>
       </div>
     </section>
   );

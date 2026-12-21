@@ -48,7 +48,7 @@ export async function Shell({ email, role, children }: { email: string; role: st
     <div className="min-h-[125dvh] md:flex">
       <aside
         data-collapsed={collapsed}
-        className="group flex shrink-0 flex-col gap-3 border-d-line bg-d-card p-4 shadow-card transition-[width] duration-200 max-md:border-b md:sticky md:top-3 md:m-3 md:me-0 md:h-[calc(125dvh-1.5rem)] md:rounded-[1.75rem] md:border md:w-65 md:gap-6 md:overflow-y-auto md:px-5 md:py-7 md:data-[collapsed=true]:w-21 md:data-[collapsed=true]:px-3"
+        className="group flex shrink-0 flex-col gap-3 border-d-line bg-d-card p-4 shadow-card transition-[width] duration-200 max-md:border-b md:sticky md:top-3 md:m-3 md:me-0 md:h-[calc(125dvh-1.5rem)] md:rounded-[1.75rem] md:border md:w-70 md:gap-3 md:overflow-y-auto md:overflow-x-hidden md:px-5 md:py-4 md:[scrollbar-width:none] md:data-[collapsed=true]:w-21 md:data-[collapsed=true]:px-3"
       >
         <div className="flex items-center justify-between gap-2 md:group-data-[collapsed=true]:flex-col md:group-data-[collapsed=true]:gap-4">
           <Image src="/brand/logo-word.png" alt="Bestim" width={900} height={194} priority className={`h-6 w-auto md:ms-2 md:h-7 ${hideWhenCollapsed}`} />
