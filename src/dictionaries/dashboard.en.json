@@ -357,7 +357,7 @@
     "fieldsNote": "Separate with commas, for example: Brand, Notes",
     "modalNew": "New part",
     "modalEdit": "Edit part",
-    "legacyNote": "Heads up: this list is the older parts table. The app's reminders now take their intervals from its newer list of 228 jobs, so changing a number here does not change a new car's reminders yet."
+    "legacyNote": "This is the older parts table. To change when the app reminds, use Reminder rules."
   },
   "types": {
     "title": "Car types",
@@ -949,5 +949,21 @@
     "none": "Nothing to show yet.",
     "records": "records",
     "people": "people"
+  },
+  "reminders": {
+    "title": "Reminders",
+    "sub": "How each job reminds: by km, by time, or whichever comes first. This is the default for every car; owners can change it for their own car.",
+    "search": "Search all jobs",
+    "find": "Search",
+    "mode": "Remind by",
+    "modes": {
+      "both": "km or time (first)",
+      "km": "km only",
+      "time": "time only",
+      "off": "no reminder"
+    },
+    "empty": "No jobs found.",
+    "err": "Could not save. Fill the number for the rule you chose.",
+    "open": "Reminder rules"
   }
 }
