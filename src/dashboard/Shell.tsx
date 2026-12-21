@@ -1,4 +1,4 @@
-import { Activity, Bell, Bug, Car, FileText, IdCard, Languages, Layers, LayoutDashboard, List, ListChecks, LogOut, Mail, Plug, Sparkles, Users, WalletCards, Wrench } from "lucide-react";
+import { CreditCard, Activity, Bell, Bug, Car, FileText, Fuel, IdCard, Languages, Layers, LayoutDashboard, MapPin, List, ListChecks, LogOut, Mail, Plug, Sparkles, Users, WalletCards, Wrench } from "lucide-react";
 import { cookies } from "next/headers";
 import Image from "next/image";
 import type { ReactNode } from "react";
@@ -22,6 +22,9 @@ export async function Shell({ email, role, children }: { email: string; role: st
     { href: "/dashboard/leads", label: t.nav.leads, icon: <Mail {...icon} /> },
     { href: "/dashboard/logs", label: t.nav.logs, icon: <List {...icon} /> },
     { href: "/dashboard/plans", label: t.nav.plans, icon: <WalletCards {...icon} /> },
+    { href: "/dashboard/fuel", label: t.nav.fuel, icon: <Fuel {...icon} /> },
+    { href: "/dashboard/places", label: t.nav.places, icon: <MapPin {...icon} /> },
+    { href: "/dashboard/payments", label: t.nav.payments, icon: <CreditCard {...icon} /> },
     { href: "/dashboard/ai", label: t.nav.ai, icon: <Sparkles {...icon} /> },
     { href: "/dashboard/notifications", label: t.nav.notifications, icon: <Bell {...icon} /> },
     { heading: t.nav.content },
@@ -45,7 +48,7 @@ export async function Shell({ email, role, children }: { email: string; role: st
     <div className="min-h-[125dvh] md:flex">
       <aside
         data-collapsed={collapsed}
-        className="group flex shrink-0 flex-col gap-3 border-d-line bg-d-card p-4 shadow-card transition-[width] duration-200 max-md:border-b md:sticky md:top-3 md:m-3 md:me-0 md:h-[calc(125dvh-1.5rem)] md:rounded-[1.75rem] md:border md:w-65 md:gap-6 md:overflow-y-auto md:px-5 md:py-7 md:data-[collapsed=true]:w-21 md:data-[collapsed=true]:px-3"
+        className="group flex shrink-0 flex-col gap-3 border-d-line bg-d-card p-4 shadow-card transition-[width] duration-200 max-md:border-b md:sticky md:top-3 md:m-3 md:me-0 md:h-[calc(125dvh-1.5rem)] md:rounded-[1.75rem] md:border md:w-70 md:gap-3 md:overflow-y-auto md:overflow-x-hidden md:px-5 md:py-4 md:[scrollbar-width:none] md:data-[collapsed=true]:w-21 md:data-[collapsed=true]:px-3"
       >
         <div className="flex items-center justify-between gap-2 md:group-data-[collapsed=true]:flex-col md:group-data-[collapsed=true]:gap-4">
           <Image src="/brand/logo-word.png" alt="Bestim" width={900} height={194} priority className={`h-6 w-auto md:ms-2 md:h-7 ${hideWhenCollapsed}`} />
@@ -62,7 +65,7 @@ export async function Shell({ email, role, children }: { email: string; role: st
 
         <Nav items={items} />
 
-        <div className="flex flex-wrap items-center gap-x-1 gap-y-2 md:mt-auto md:flex-col md:items-stretch md:gap-1 md:border-t md:border-d-line md:pt-5">
+        <div className="flex flex-wrap items-center gap-x-1 gap-y-2 md:mt-auto md:flex-col md:flex-nowrap md:items-stretch md:gap-1 md:border-t md:border-d-line md:pt-5">
           <div
             title={`${email} · ${roleLabel}`}
             className="flex min-w-0 items-center gap-3 rounded-2xl bg-d-paper p-2.5 md:mb-2 md:group-data-[collapsed=true]:justify-center md:group-data-[collapsed=true]:bg-transparent md:group-data-[collapsed=true]:p-0"
@@ -70,7 +73,7 @@ export async function Shell({ email, role, children }: { email: string; role: st
             <Avatar text={email} className="size-11 bg-lime text-lg text-ink" />
             <div className={`min-w-0 ${hideWhenCollapsed}`}>
               <p className="truncate text-sm font-bold">{name}</p>
-              <p dir="ltr" className="truncate text-xs text-d-muted rtl:text-end">{email}</p>
+              <p dir="ltr" className="break-all text-xs text-d-muted rtl:text-end">{email}</p>
               <span className="mt-1 inline-block rounded-full bg-lime px-2.5 py-0.5 text-[11px] font-semibold text-ink">{roleLabel}</span>
             </div>
           </div>

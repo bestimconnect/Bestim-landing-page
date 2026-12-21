@@ -13,6 +13,8 @@ npm run lint
 npm run build    # every page is built ahead of time, in both languages
 ```
 
+**Which database:** only the real site (Vercel Production) uses the live one. `npm run dev` and Vercel previews use the test one, so the server key `SUPABASE_SERVICE_ROLE_KEY` must be the matching one: live key under Production, test key under Preview and in `.env.local`.
+
 ## Where things are
 | What | Where |
 |---|---|

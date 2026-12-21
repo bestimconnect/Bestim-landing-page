@@ -5,17 +5,17 @@
 export const ENTITLEMENTS = [
   { key: "max_cars", kind: "number", group: "limits", live: true },
   { key: "max_logs", kind: "number", group: "limits", live: true },
-  { key: "voice_per_day", kind: "number", group: "limits", live: true },
-  { key: "scans_per_day", kind: "number", group: "limits", live: true },
+  { key: "voice_per_month", kind: "number", group: "limits", live: true },
+  { key: "scans_per_month", kind: "number", group: "limits", live: true },
   { key: "receipt_photos", kind: "boolean", group: "features", live: true },
   { key: "share_history", kind: "boolean", group: "features", live: true },
   { key: "export", kind: "boolean", group: "features", live: true },
   { key: "widgets", kind: "boolean", group: "features", live: true },
+  { key: "family_garage", kind: "boolean", group: "features", live: true },
   { key: "year_insights", kind: "boolean", group: "coming", live: false },
   { key: "custom_reminders", kind: "boolean", group: "coming", live: false },
   { key: "sale_report", kind: "boolean", group: "coming", live: false },
-  { key: "family_garage", kind: "boolean", group: "coming", live: false },
-  { key: "priority_support", kind: "boolean", group: "coming", live: false },
+    { key: "priority_support", kind: "boolean", group: "coming", live: false },
 ] as const;
 
 export const GROUPS = ["limits", "features", "coming"] as const;

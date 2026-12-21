@@ -47,11 +47,11 @@ export default async function AiPage({ searchParams }: PageProps<"/dashboard/ai"
   const peak = Math.max(...days.map(([, v]) => v), 0.0001);
 
   // Top users this month (owner/admin only; viewers get an empty list from the database).
-  const byUser = new Map<string, { name: string; voice: number; scan: number; cost: number }>();
+  const byUser = new Map<string, { name: string; email: string | null; voice: number; scan: number; cost: number }>();
   const ppl = (people.data ?? { total: 0, rows: [] }) as { total: number; rows: AiUser[] };
   for (const r of ppl.rows) {
     const k = r.user_id ?? "gone";
-    const row = byUser.get(k) ?? { name: r.name, voice: 0, scan: 0, cost: 0 };
+    const row = byUser.get(k) ?? { name: r.name, email: r.email, voice: 0, scan: 0, cost: 0 };
     row[r.kind] += r.calls;
     row.cost += cost(r, prices);
     byUser.set(k, row);
@@ -164,7 +164,10 @@ export default async function AiPage({ searchParams }: PageProps<"/dashboard/ai"
           <tbody>
             {top.map((r, i) => (
               <tr key={i}>
-                <td className={td}>{r.name}</td>
+                <td className={td}>
+                  {r.name}
+                  {r.email && r.email !== r.name && <span dir="ltr" className="block text-xs text-d-muted rtl:text-end">{r.email}</span>}
+                </td>
                 <td className={td}>{fmtNum(r.voice)}</td>
                 <td className={td}>{fmtNum(r.scan)}</td>
                 <td className={td}><bdi>{money(r.cost)}</bdi></td>

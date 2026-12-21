@@ -22,7 +22,7 @@ export default async function AppPage({ params }: PageProps<"/[lang]/app">) {
   return (
     <>
       <PageHead {...dict.pages.app}>
-        <StoreBadges className="mt-8 justify-center" />
+        <StoreBadges soon={dict.store.soon} className="mt-8 justify-center" />
       </PageHead>
       <Shots lang={lang} dict={dict} />
       <Keep dict={dict} />
