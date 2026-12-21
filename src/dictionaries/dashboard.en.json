@@ -779,7 +779,9 @@
       "save": "We couldn't send it. Try again.",
       "badLink": "The link must start with https://",
       "tokens": "Couldn't look up the phones. Try again.",
-      "noPhones": "Saved in the app, but no phone is registered for push (or notifications are off)."
+      "noPhones": "Saved in the app, but no phone is registered for push (or notifications are off).",
+      "schedule": "Check the date, time and repeat settings.",
+      "past": "That time has already passed. Pick a later one."
     },
     "form": {
       "title_ar": "Title (Arabic)",
@@ -813,7 +815,61 @@
       "waiting": "Waiting {n}",
       "reason": "Reason"
     },
-    "resend": "Resend"
+    "resend": "Resend",
+    "schedule": {
+      "when": "When",
+      "now": "Send now",
+      "schedule": "Schedule",
+      "repeat": "Repeats",
+      "start": "Start date",
+      "time": "Time",
+      "cairo": "Cairo",
+      "everyN": "Every how many days",
+      "monthDay": "Day of the month",
+      "end": "End date (optional)",
+      "max": "Stop after this many sends (optional)",
+      "save": "Save schedule",
+      "repeats": {
+        "once": "Once",
+        "daily": "Every day",
+        "every_n": "Every N days",
+        "weekly": "Certain days of the week",
+        "monthly": "Every month"
+      },
+      "days": [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "list": "Scheduled",
+      "next": "Next send",
+      "count": "Times sent",
+      "status": "Status",
+      "statuses": {
+        "active": "Active",
+        "paused": "Paused",
+        "finished": "Finished"
+      },
+      "edit": "Edit",
+      "ops": {
+        "pause": "Pause",
+        "resume": "Resume",
+        "now": "Send now",
+        "delete": "Delete"
+      },
+      "ask": {
+        "pause": "Pause this schedule?",
+        "resume": "Resume this schedule?",
+        "now": "Send one extra message now?",
+        "delete": "Delete this schedule for good?"
+      },
+      "saved": "Schedule saved.",
+      "scheduledMark": "scheduled"
+    }
   },
   "card": {
     "title": "Business card",
