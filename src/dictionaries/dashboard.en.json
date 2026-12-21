@@ -1000,11 +1000,32 @@
   },
   "places": {
     "title": "Where people log",
-    "sub": "Areas of about 10 km, last 12 months",
-    "info": "Only people who switched on \"Add the place to my records\" in the app appear here. An area shows only when it has at least 3 records, so no one can be picked out.",
+    "sub": "Where records are saved",
+    "info": "Only records of people who allowed location in the app appear here. Each point is rounded to about 100 m and never shows who saved it.",
     "none": "Nothing to show yet.",
     "records": "records",
-    "people": "people"
+    "people": "people",
+    "forbidden": "Only the owner and admins can open this page.",
+    "period": "Period",
+    "type": "Type",
+    "periods": {
+      "30": "Last 30 days",
+      "90": "Last 3 months",
+      "365": "Last 12 months"
+    },
+    "types": {
+      "all": "All",
+      "visit": "Visits",
+      "expense": "Expenses"
+    },
+    "areas": "Busiest areas (about 10 km, 3 records or more, last 12 months)",
+    "map": {
+      "clusters": "Clusters",
+      "heatmap": "Heatmap",
+      "records": "Records",
+      "people": "People",
+      "dates": "Dates"
+    }
   },
   "reminders": {
     "title": "Reminders",
