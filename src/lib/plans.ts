@@ -27,7 +27,7 @@ export async function getPlans(): Promise<PlanRow[]> {
   }
 }
 
-const LIMITS = ["max_cars", "max_logs", "voice_per_day", "scans_per_day"] as const;
+const LIMITS = ["max_cars", "max_logs", "voice_per_month", "scans_per_month"] as const;
 // Only features the app already has: the proposed switches in the dashboard stay off the website until they are built.
 const FEATURES = ["receipt_photos", "share_history", "export", "widgets", "family_garage"] as const;
 

@@ -52,8 +52,8 @@
     "limit": {
       "max_cars": "السيارات",
       "max_logs": "السجلات",
-      "voice_per_day": "تسجيلات بالصوت في الشهر",
-      "scans_per_day": "قراءات العداد بالكاميرا في الشهر"
+      "voice_per_month": "تسجيلات بالصوت في الشهر",
+      "scans_per_month": "قراءات العداد بالكاميرا في الشهر"
     },
     "feature": {
       "receipt_photos": "صور الفواتير",

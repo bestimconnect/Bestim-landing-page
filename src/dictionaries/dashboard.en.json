@@ -401,8 +401,8 @@
     "ent": {
       "max_cars": "Max cars",
       "max_logs": "Max records",
-      "voice_per_day": "Voice records per day",
-      "scans_per_day": "Odometer scans per day",
+      "voice_per_month": "Voice records per month",
+      "scans_per_month": "Odometer scans per month",
       "receipt_photos": "Receipt photos",
       "share_history": "Share history",
       "export": "Export history",

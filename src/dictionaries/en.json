@@ -52,8 +52,8 @@
     "limit": {
       "max_cars": "Cars",
       "max_logs": "Records",
-      "voice_per_day": "Voice records per day",
-      "scans_per_day": "Odometer scans per day"
+      "voice_per_month": "Voice records per month",
+      "scans_per_month": "Odometer scans per month"
     },
     "feature": {
       "receipt_photos": "Receipt photos",
